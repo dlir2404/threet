@@ -264,3 +264,10 @@ Match the layout, spacing, colour palette and typography from them.
   - `src/background/index.ts`
   - `scripts/{build.mjs,package.mjs}`
   - `README.md`, `ui/Guide.tsx`
+
+## Implementation progress and additional user constraints
+
+- Phases 1–5 implemented in separate commits: shared skin infrastructure, popup, Excel, Docs, Slack.
+- Slack channel and DM labels are configurable in the popup. Defaults and boss messages are fictional. Never derive workspace names, channels, users, avatars or messages from the user's saved Slack page. Use that page only for layout; redact private values in comparison images.
+- Phase 6 is pending the legal document-page reference. The homepage is saved locally; the document URL still returns a Cloudflare challenge. Keep the unfinished skin out of the picker.
+- Phase 7 is partially complete for the four available skins. See `skins-checklist.md` for completed checks and the pending live manual matrix.

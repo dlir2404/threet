@@ -4,7 +4,7 @@
 
 # threet
 
-**Read Threads, Reddit, and voz.vn in a Google Sheets disguise: feeds, threads, and replies as rows in a spreadsheet, right on the site.**
+**Read Threads, Reddit, and voz.vn in an office-app disguise, right on the site.**
 
 ![status: alpha](https://img.shields.io/badge/status-alpha-orange)
 ![browser: Chrome](https://img.shields.io/badge/browser-Chrome%20(MV3)-lightgrey)
@@ -22,11 +22,28 @@
 
 ## About
 
-threet is a Chrome extension for reading Threads without looking like you are reading Threads. On threads.com it covers the page with a working copy of the Google Sheets interface (title bar, menus, toolbar, formula bar, grid, sheet tabs), and fills the grid with what the real Threads page underneath is showing: one post per row, replies and quoted posts on their own rows, threads and sub-threads as extra sheet tabs.
+threet is a Chrome extension that displays Threads, Reddit and voz.vn through an office-style interface. Sheets and Excel show posts as rows; Google Docs shows paragraphs; Slack shows messages and threads. They share the same loaded posts, search, navigation, media viewer and keyboard controls.
 
-It is inspired by [Stealth Reader](https://thedeceiver.site), which does the same for novels. The name is *threads* + *sheet*. The Sheets look is the first skin; others (Docs, Excel, an editor) may follow.
+It is inspired by [Stealth Reader](https://thedeceiver.site), which does the same for novels. The name is *threads* + *sheet*.
 
-There is no API key or threet backend: posts are parsed and displayed locally in your browser, using your existing Threads session. Loading threads and previewing media still makes requests to Threads and its media hosts.
+There is no API key or threet backend. Posts are parsed locally using your existing session on the supported site. Opening threads, searching voz and viewing media still makes requests to that site and its media hosts.
+
+## Skins
+
+The skin picker is **unreleased**; build the current source to try it. Published releases may still have the original Sheets-only toolbar action.
+
+| Skin | Reading layout | Boss key |
+|---|---|---|
+| Google Sheets | Grid, formula bar, worksheet tabs | Fictional budget |
+| Excel | Green title bar, ribbon, grid, worksheet tabs | Fictional budget |
+| Google Docs | Document page, document tabs and outline | Fictional review policy |
+| Slack | Channels, messages and thread replies | Fictional planning conversation |
+
+Click the threet icon or the in-page **Giao diện** menu to switch without reloading. Each skin remembers its own document/workspace title, and the browser title and favicon follow it. The popup also toggles the current tab and opens the guide.
+
+For Slack, expand **Channels & Direct messages** in the popup and enter one name per line. Channel names label the open list tabs in order; extra channel names and DM names are decorative. Additional list tabs receive generic names. These settings do not connect to Slack or send messages. Defaults and boss conversations are fictional; no saved Slack workspace, channel, user, avatar or message is bundled.
+
+A legal-document-library skin is planned; it is not selectable yet.
 
 ## Install
 
@@ -37,6 +54,7 @@ threet is not on the Chrome Web Store yet. Install the prebuilt extension from [
 3. Open `chrome://extensions` and turn on **Developer mode**.
 4. Click **Load unpacked** and select the extracted folder containing `manifest.json`.
 5. Open [threads.com](https://www.threads.com), [reddit.com](https://www.reddit.com), or [voz.vn](https://voz.vn) as usual.
+6. In current source builds, click the threet icon to pick a skin and set its title.
 
 Keep that folder after installation: Chrome loads the extension from it. To update, replace its contents with the new release's files, click **Reload** on the extension in `chrome://extensions`, and reload your Threads, Reddit, and voz tabs. Unpacked extensions can't update themselves, so threet checks GitHub Releases once a day and shows a dialog with the download link and these steps when a new version is out.
 
@@ -76,12 +94,12 @@ Open threads.com (or a supported site above). The sheet appears immediately (the
 - Move with the arrow keys; the formula bar shows the full text of the selected cell. Press **Space** to read a long post inside its cell.
 - Press **Enter** on a post to open its thread as a new sheet tab; **Enter** on a reply opens that sub-thread. **Backspace** closes the tab and goes back.
 - Scroll to the bottom (or press **m**) to load more; **r** fetches new posts.
-- Someone walks by: **Esc** switches to a boring "Q4 Budget" sheet. **Esc** again to come back.
+- Someone walks by: **Esc** switches to fictional work content for the current skin. **Esc** again to come back.
 - **⌥T** (Alt+T) turns the sheet off and shows the real page: the feed, or the thread you were on.
 
 ## Features
 
-- **Looks like Sheets.** The browser tab reads `<title> - Google Sheets` with a Sheets icon; the doc title and column titles are editable (double-click) and remembered; columns resize; zoom works.
+- **Office skins.** Switch between Sheets, Excel, Docs and Slack. Titles and favicons follow the active skin. Sheets/Excel keep editable columns and the formula bar; Docs/Slack show full post text.
 - **Feed as rows.** Author, time, topic (as a dropdown chip), text, likes, replies, reposts, shares, attachments, and post ID. Replies Threads surfaces under a post become `5.1`; quoted posts get their own `5.q` row.
 - **Threads and sub-threads as sheet tabs.** Ancestors in grey, the post in bold, replies numbered by depth (`2.1.1`). Right-click a tab for Delete / Rename / Move, just like Sheets.
 - **Nothing skipped while scrolling.** Threads renders only the posts near the screen; threet walks the list step by step so every post lands in the sheet.
@@ -110,7 +128,7 @@ Open threads.com (or a supported site above). The sheet appears immediately (the
 | `⌥T` | Turn the sheet off / on |
 | `F1` · `?` · `⌘/` | Guide and shortcuts |
 
-Clicking the extension icon also toggles the sheet.
+Clicking the extension icon opens the skin picker and current-tab toggle. In Docs/Slack, ↑/↓ select posts; horizontal movement and the in-cell reader (Space/F2) are unused because the full text is already visible.
 
 ## How it works
 
@@ -118,16 +136,16 @@ Clicking the extension icon also toggles the sheet.
  threads.com tab
  ├── the real Threads page        ← driver: watches the DOM, scrolls to load more
  ├── thread iframes (≤ 3, hidden) ← one per open thread sheet, same origin, inert
- └── <threet-root> shadow DOM     ← the Sheets UI, covering everything
+ └── <threet-root> shadow DOM     ← the active skin, covering everything
           ▲
-          └── parser → store → sheet model → grid
+          └── site adapter → store → shared row model → skin
 ```
 
 - **Parser** reads posts from the live DOM without relying on Threads' generated class names: `data-pressable-container`, permalinks with `<time>`, `dir="auto"` text runs, and the like/reply/repost/share button group.
 - **Driver** follows the page's client-side routing, walks the virtualised list to load more, and keeps every post it has seen, even after Threads unmounts it.
 - **Thread sheets** are backed by a same-origin `<iframe>` of the thread page, laid out under the sheet, so opening a thread never navigates the feed underneath. Threads normally refuses to be framed (`X-Frame-Options: DENY`, and an error page for `Sec-Fetch-Dest: iframe`); a [`declarativeNetRequest`](https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest) rule lifts that **only for frames that threads.com opens itself**, so other sites still cannot frame Threads. If a frame does not render within 8 seconds, threet falls back to navigating the page.
 - **Other sites.** Reddit thread sheets use the same hidden-iframe approach (Reddit allows same-origin framing, so no header rule is needed). voz.vn is a classic paginated forum, so threet fetches the next page or a thread with your cookies and parses it with `DOMParser`; the real page never navigates. Search is the one exception: Cloudflare only lets the search form through as a real navigation, so threet submits it into a hidden same-origin iframe, the same request the site's own search box makes.
-- **UI** is Preact in a shadow root, styled after the current Sheets design; icons are Material Symbols and the UI font is Google Sans.
+- **UI** is Preact in a shadow root. Skins render the shared row model; search, paging, quote jumps and overlays remain shared. Skin layouts and marks are written from scratch. Reference pages stay in ignored fixtures and are never bundled.
 
 ## Privacy and safety
 
@@ -145,7 +163,8 @@ Clicking the extension icon also toggles the sheet.
 - [x] Boss key, show original, in-app guide
 - [ ] Reply and like from the sheet (comments as Sheets comments)
 - [ ] Profiles and search as sheets
-- [ ] More skins: Google Docs, Excel, VS Code
+- [x] Google Docs, Excel and Slack skins (current source)
+- [ ] Legal-document-library skin (awaiting document reference)
 - [ ] Settings page; Chrome Web Store release
 
 ## Development
@@ -158,19 +177,22 @@ npm run typecheck
 
 - `dist-dev/` includes a debug bridge to the **threet-debug** MCP server (`mcp/server.mjs`, declared in `.mcp.json`), so an agent such as Claude Code can inspect state, read the live DOM, evaluate JS, take screenshots, send input, and reload the extension in your Chrome. It only accepts connections from a `chrome-extension://` origin carrying the token in `.threet-dev-token` (generated, gitignored). `dist/` contains none of it.
 - `node scripts/preview.mjs [saved-page.html] --dist dist-dev` serves a saved Threads page (scripts stripped) with the built overlay for offline checks; `node scripts/smoke-mcp.mjs` smoke-tests the MCP server.
-- Eight parser tests run against a page you save yourself to `test/fixtures/feed-home.html`. Fixtures contain other people's posts, so they are gitignored. On a fresh clone, those eight tests are skipped; the remaining ten tests run without the fixture. Check the skipped count before treating a passing run as full parser coverage.
-- Automated tests currently cover parser helpers, the saved feed fixture, the Reddit and voz.vn parsers (synthetic markup), store merging, and sheet row modeling. Navigation, iframe fallback, keyboard interactions, and the UI still need manual checks in Chrome against live Threads. GitHub Actions runs typecheck, tests, and production packaging on pull requests, pushes to `main`, and version tags; the private fixture tests are skipped in CI.
+- Eight parser tests run against a page you save yourself to `test/fixtures/feed-home.html`. Fixtures contain other people's posts, so they are gitignored. On a fresh clone, those eight tests are skipped; the remaining tests use synthetic data and run without the fixture. Check the skipped count before treating a passing run as full parser coverage.
+- Automated tests currently cover parser helpers, the saved feed fixture, the Reddit and voz.vn parsers (synthetic markup), store merging, sheet row modeling, settings migration, and cross-skin keyboard behavior. Navigation, iframe fallback, keyboard interactions, and the UI still need manual checks in Chrome against live Threads, Reddit and voz. See [the skin check matrix](docs/skins-checklist.md). GitHub Actions runs typecheck, tests, and production packaging on pull requests, pushes to `main`, and version tags; the private fixture tests are skipped in CI.
 
 Source layout:
 
 ```text
-src/content/parser.ts   DOM → posts, groups, thread rows
+src/sites/             per-site parsing and routing
 src/content/driver.ts   page routing, loading more, navigation fallbacks
 src/content/frames.ts   thread iframes
 src/content/store.ts    tabs, lists, threads, settings
 src/content/sheet.ts    posts → columns and rows
-src/content/ui/         the Sheets UI (Preact)
-src/background/         toolbar toggle; dev-only debug link
+src/content/ui/         shared find, pager, media, guide and overlays
+src/content/skins/      Sheets, Excel, Docs and Slack renderers
+src/popup/              skin picker, titles and per-tab toggle
+src/shared/settings.ts  defaults and migration
+src/background/         release checks; dev-only debug link
 mcp/server.mjs          dev-only MCP server
 ```
 

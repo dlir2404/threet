@@ -21,7 +21,7 @@ export const GUIDE: Section[] = [
     body: () => (
       <>
         <p>
-          <b>threet</b> phủ một bảng tính lên trang {site().name}. Nội dung lấy trực tiếp từ trang {site().name} thật bên dưới,
+          <b>threet</b> phủ giao diện làm việc lên trang {site().name}. Nội dung lấy trực tiếp từ trang {site().name} thật bên dưới,
           nên bạn vẫn đăng nhập và đọc như bình thường, chỉ là nhìn giống đang làm việc. Hiện hỗ trợ Threads, Reddit và voz.vn.
         </p>
         <ul>
@@ -61,7 +61,8 @@ export const GUIDE: Section[] = [
     body: () => (
       <ul>
         <li><b>Di chuyển:</b> <K>↑</K> <K>↓</K> <K>←</K> <K>→</K> hoặc <K>j</K> <K>k</K> <K>h</K> <K>l</K>, <K>PageUp</K>/<K>PageDown</K> nhảy 10 hàng.</li>
-        <li><b>Đọc hết một bài dài:</b> <K>Space</K> / <K>F2</K> / double-click ô Description, nội dung mở ra ngay tại ô. Hoặc <K>⌘⇧U</K> để mở rộng thanh công thức.</li>
+        <li><b>Docs/Slack:</b> ↑/↓ chọn bài; nội dung hiện đầy đủ nên Space/F2 và di chuyển ngang không dùng. Trích dẫn, tìm kiếm, ảnh và phân trang dùng như trong bảng.</li>
+        <li><b>Đọc hết một bài dài trong Sheets/Excel:</b> <K>Space</K> / <K>F2</K> / double-click ô Description, nội dung mở ra ngay tại ô. Hoặc <K>⌘⇧U</K> để mở rộng thanh công thức.</li>
         <li><b>Mở thread / thread con:</b> <K>Enter</K> (hoặc bấm Ticket ID). Thread mở thành một tab sheet mới: bài cha màu xám, bài chính in đậm, trả lời đánh số theo cấp.</li>
         <li><b>Trong thread</b> chọn một trả lời rồi <K>Enter</K> để đi sâu vào thread con của nó.</li>
         <li><b>Quay lại:</b> <K>Backspace</K> hoặc <K>u</K>: đóng tab hiện tại, về tab trước (vẫn giữ chỗ đang đọc).</li>
@@ -88,9 +89,9 @@ export const GUIDE: Section[] = [
     title: 'Ẩn mình',
     body: () => (
       <ul>
-        <li><b>Boss key</b> <K>Esc</K>: chuyển ngay sang bảng ngân sách “Q4 Budget” với số liệu giả. Bấm <K>Esc</K> lần nữa để quay lại. Trong chế độ này các phím khác bị vô hiệu, bấm nhầm cũng không lộ.</li>
-        <li><b>Tắt / bật hẳn bảng tính</b> <K>⌥T</K> (hoặc bấm icon extension): hiện lại trang {site().name} thật, đúng trang đang xem (feed, hoặc chính thread của tab đó). Bấm <K>⌥T</K> lần nữa để quay lại bảng.</li>
-        <li>Tab trình duyệt luôn mang tên <b>“tên tài liệu - Google Sheets”</b> và icon Sheets.</li>
+        <li><b>Boss key</b> <K>Esc</K>: chuyển ngay sang nội dung công việc hư cấu: bảng ngân sách (Sheets/Excel), quy trình (Docs), hoặc hội thoại kế hoạch (Slack). Bấm <K>Esc</K> lần nữa để quay lại. Trong chế độ này các phím khác bị vô hiệu, bấm nhầm cũng không lộ.</li>
+        <li><b>Tắt / bật hẳn bảng tính</b> <K>⌥T</K> (hoặc dùng công tắc trong popup khi bấm icon extension): hiện lại trang {site().name} thật, đúng trang đang xem (feed, hoặc chính thread của tab đó). Bấm <K>⌥T</K> lần nữa để quay lại bảng.</li>
+        <li>Tiêu đề và favicon của tab trình duyệt đổi theo giao diện đang chọn. Mỗi giao diện nhớ tên tài liệu/workspace riêng.</li>
         <li><K>p</K> bật/tắt xem trước ảnh khi rê chuột (tắt đi nếu ngồi chỗ đông người).</li>
         <li>Zoom bằng <K>⌘+</K> <K>⌘-</K> hoặc ô <b>100%</b> trên thanh công cụ.</li>
       </ul>

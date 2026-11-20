@@ -8,23 +8,27 @@ import { site } from '../site';
 export function useSelScroll(s: State, model: SheetModel) {
   const ref = useRef<HTMLDivElement>(null);
   const sel = currentSel();
-  useEffect(() => { ref.current?.focus({preventScroll: true}); }, []);
+  useEffect(() => {
+    ref.current?.focus({ preventScroll: true });
+  }, []);
   useLayoutEffect(() => {
     const sc = ref.current;
     const row = sc?.querySelector<HTMLElement>(`[data-row="${sel.r}"]`);
     if (!sc || !row) return;
-    const a = sc.getBoundingClientRect(), b = row.getBoundingClientRect();
+    const a = sc.getBoundingClientRect(),
+      b = row.getBoundingClientRect();
     if (b.top < a.top + 12) sc.scrollTop += b.top - a.top - 12;
     else if (b.bottom > a.bottom - 12) sc.scrollTop += Math.min(b.bottom - a.bottom + 12, b.top - a.top - 12);
   }, [sel.r, s.active, s.boss, s.settings.zoom]);
   const onScroll = () => {
     const sc = ref.current;
-    if (!sc || site().mode === 'pages' || s.boss || s.loading || !model.pageable || !model.rows.length) return;
+    if (!sc || site().mode === 'pages' || s.boss || s.loading || !model.pageable || !model.rows.length)
+      return;
     if (sc.scrollHeight - sc.scrollTop - sc.clientHeight < 200) actions.loadMore(true);
   };
   useEffect(() => {
     const timer = setTimeout(onScroll, 400);
     return () => clearTimeout(timer);
   }, [s.active, s.loading, model.rows.length, s.boss]);
-  return {ref, onScroll};
+  return { ref, onScroll };
 }

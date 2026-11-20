@@ -1,4 +1,4 @@
-import { SKIN_IDS, skinInfo } from '../../../shared/skins';
+import { AVAILABLE_SKIN_IDS, skinInfo } from '../../../shared/skins';
 import { site } from '../../site';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { actions } from '../../actions';
@@ -10,7 +10,7 @@ const SEP: MenuItem = { sep: true };
 
 function menus(s: State): Record<string, MenuItem[]> {
   return {
-    'Giao diện': SKIN_IDS.map(id=>({label:skinInfo[id].name, checked:id===s.settings.skin, action:()=>actions.setSkin(id)})),
+    'Giao diện': AVAILABLE_SKIN_IDS.map(id=>({label:skinInfo[id].name, checked:id===s.settings.skin, action:()=>actions.setSkin(id)})),
     File: [
       dummy('New', undefined, { sub: true }), dummy('Open', '⌘O'), dummy('Import'), dummy('Make a copy'), SEP,
       dummy('Share', undefined, { sub: true }), dummy('Email', undefined, { sub: true }), dummy('Download', undefined, { sub: true }), SEP,
@@ -47,6 +47,7 @@ function menus(s: State): Record<string, MenuItem[]> {
 export function TitleBar({ s }: { s: State }) {
   const [title, setTitle] = useState(s.settings.skinTitles[s.settings.skin]);
   const input = useRef<HTMLInputElement>(null);
+  const cancelled = useRef(false);
   useEffect(() => setTitle(s.settings.skinTitles[s.settings.skin]), [s.settings.skinTitles[s.settings.skin]]);
   useEffect(() => {
     actions.focusTitle = () => {
@@ -55,6 +56,7 @@ export function TitleBar({ s }: { s: State }) {
     };
   }, []);
   const commit = () => {
+    if (cancelled.current) {cancelled.current=false; return;}
     const t = title.trim() || 'Untitled spreadsheet';
     setTitle(t);
     actions.setTitle(t);
@@ -75,7 +77,7 @@ export function TitleBar({ s }: { s: State }) {
             onBlur={commit}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === 'Escape') {
-                if (e.key === 'Escape') setTitle(s.settings.skinTitles[s.settings.skin]);
+                if (e.key === 'Escape') { cancelled.current=true; setTitle(s.settings.skinTitles[s.settings.skin]); }
                 (e.target as HTMLInputElement).blur();
                 actions.focusGrid();
               }

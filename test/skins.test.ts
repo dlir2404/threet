@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SKIN_IDS, skinInfo } from '../src/shared/skins';
-import { normalizeSettings } from '../src/shared/settings';
+import { normalizeSettings, patchSettings } from '../src/shared/settings';
 import { store } from '../src/content/store';
 import { buildModel } from '../src/content/sheet';
 import { setSite } from '../src/content/site';
@@ -8,29 +8,63 @@ import { threads } from '../src/sites/threads';
 
 describe('skin settings', () => {
   it('migrates the legacy title and column keys without losing other preferences', () => {
-    const s = normalizeSettings({title: 'My tracker', zoom:1.5, colWidths:{text:600}});
+    const s = normalizeSettings({ title: 'My tracker', zoom: 1.5, colWidths: { text: 600 } });
     expect(s.skinTitles.sheets).toBe('My tracker');
     expect(s.skinTitles.docs).toBe('Quarterly planning');
     expect(s.zoom).toBe(1.5);
     expect(s.colWidths['threads.text']).toBe(600);
   });
   it('keeps per-skin titles and falls back safely for an unknown skin', () => {
-    const s = normalizeSettings(); s.skinTitles.docs = 'My doc';
+    const s = normalizeSettings();
+    s.skinTitles.docs = 'My doc';
     expect(normalizeSettings(s).skinTitles.docs).toBe('My doc');
-    expect(normalizeSettings({...s, skin:'unknown' as never}).skin).toBe('sheets');
+    expect(normalizeSettings({ ...s, skin: 'unknown' as never }).skin).toBe('sheets');
     expect(Object.keys(skinInfo)).toEqual([...SKIN_IDS]);
   });
   it('builds the same rows regardless of skin, including find filtering', () => {
     setSite(threads);
-    const s = {...store.state, settings:normalizeSettings(), lists:{'/':{keys:['example'],groups:{example:{posts:[{code:'example',path:'/example',author:'Example',text:'Planning',media:[],counts:{},badges:[]}]}}}}, find:{query:'planning',user:'',filter:true}};
+    const s = {
+      ...store.state,
+      settings: normalizeSettings(),
+      lists: {
+        '/': {
+          keys: ['example'],
+          groups: {
+            example: {
+              posts: [
+                {
+                  code: 'example',
+                  path: '/example',
+                  author: 'Example',
+                  text: 'Planning',
+                  media: [],
+                  counts: {},
+                  badges: [],
+                },
+              ],
+            },
+          },
+        },
+      },
+      find: { query: 'planning', user: '', filter: true },
+    };
     const baseline = buildModel(s);
     expect(baseline.rows).toHaveLength(1);
-    for (const skin of SKIN_IDS) expect(buildModel({...s, settings:{...s.settings,skin}})).toEqual(baseline);
+    for (const skin of SKIN_IDS)
+      expect(buildModel({ ...s, settings: { ...s.settings, skin } })).toEqual(baseline);
+  });
+  it('merges a popup title change without overwriting other skin names or preferences', () => {
+    const latest = normalizeSettings({ zoom: 1.25 });
+    latest.skinTitles.excel = 'Budget.xlsx';
+    const next = patchSettings(latest, { skinTitles: { docs: 'Notes' } });
+    expect(next.skinTitles.excel).toBe('Budget.xlsx');
+    expect(next.skinTitles.docs).toBe('Notes');
+    expect(next.zoom).toBe(1.25);
   });
   it('uses synthetic Slack defaults and accepts only bounded lists of names', () => {
-    const s = normalizeSettings({slackChannels:['  roadmap  ','',123] as never,slackDMs:[]});
+    const s = normalizeSettings({ slackChannels: ['  roadmap  ', '', 123] as never, slackDMs: [] });
     expect(s.slackChannels).toEqual(['roadmap']);
     expect(s.slackDMs).toEqual([]);
-    expect(normalizeSettings().slackChannels).toEqual(['general','project-updates','planning']);
+    expect(normalizeSettings().slackChannels).toEqual(['general', 'project-updates', 'planning']);
   });
 });

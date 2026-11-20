@@ -1,1 +1,190 @@
-.skin-excel{--sel:#217346;--sel-hdr:#e2efda;--sel-hdr-ink:#217346;--cell-font:Calibri,'Segoe UI',Arial,sans-serif;--hdr-line:#d4d4d4;--hdr-bg:#f3f3f3;background:#fff;font-family:Calibri,'Segoe UI',Arial,sans-serif}.excel-title{height:48px;flex:none;display:flex;align-items:center;gap:12px;padding:0 20px;background:#217346;color:white}.excel-title .skin-mark{height:25px;width:23px}.excel-title .skin-title{width:230px;font-size:14px}.excel-title>button svg{width:19px;height:19px}.excel-autosave{border:1px solid #fff9;border-radius:20px;padding:2px 10px;font-size:11px}.excel-search{display:flex;align-items:center;gap:10px;background:#fff3;padding:7px 14px;border-radius:4px;width:min(340px,30vw);margin:auto;font-size:13px}.excel-search svg{width:17px;height:17px}.excel-avatar{border-radius:50%;background:#fff;color:#217346;width:28px;height:28px;text-align:center;padding-top:6px}.skin-excel>.reading-menus{padding:4px 12px;border-bottom:1px solid #ddd;background:#f9f9f9}.skin-excel .reading-menus>button:nth-child(2){color:#217346;font-weight:700;border-bottom:2px solid #217346}.excel-ribbon{display:flex;height:108px;flex:none;background:#fafafa;border-bottom:1px solid #ddd;padding:7px 8px;gap:8px;overflow:hidden}.excel-ribbon section{display:flex;flex-direction:column;padding:0 12px 0 4px;border-right:1px solid #d3d3d3;gap:6px;flex:none}.excel-ribbon section>div{display:flex;align-items:center;gap:8px}.excel-ribbon section>div>div{display:flex;flex-direction:column;gap:5px}.excel-ribbon button{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:2px}.excel-ribbon button:hover{background:#e3e9e5}.excel-ribbon svg{width:18px;height:18px}.excel-ribbon .paste{display:flex;flex-direction:column}.excel-ribbon .paste svg{width:29px;height:29px}.excel-ribbon small{font-size:11px;color:#777;text-align:center;margin-top:auto}.excel-field{padding:4px 8px;border:1px solid #ddd;background:#fff;font-size:12px;min-width:54px}.skin-excel .fbar{height:29px;margin:4px 0;border:1px solid #ddd}.skin-excel .fx:before{content:'×  ✓ ';font:15px Arial;color:#666}.skin-excel .fx{width:76px}.skin-excel .r:not(.frozen){height:20px}.skin-excel .r:not(.frozen) .c{min-height:20px;height:20px}.skin-excel .r.frozen{height:auto}.skin-excel .tabs{background:#f4f4f4;height:33px}.skin-excel .stab{border-radius:0;font-size:12px}.skin-excel .stab.on{border-bottom:3px solid #217346;background:#fff;color:#217346}.excel-status{height:25px;display:flex;gap:10px;align-items:center;padding:0 12px;background:#f3f3f3;font-size:12px;border-top:1px solid #ddd}.excel-count{margin-left:auto;margin-right:30px}.excel-status input{width:100px;accent-color:#217346;height:12px}
+.skin-excel {
+  --sel: #217346;
+  --sel-hdr: #e2efda;
+  --sel-hdr-ink: #217346;
+  --cell-font: Calibri, 'Segoe UI', Arial, sans-serif;
+  --hdr-line: #d4d4d4;
+  --hdr-bg: #f3f3f3;
+  background: #fff;
+  font-family: Calibri, 'Segoe UI', Arial, sans-serif;
+}
+.excel-title {
+  height: 48px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  background: #217346;
+  color: white;
+}
+.excel-title .skin-mark {
+  height: 25px;
+  width: 23px;
+}
+.excel-title .skin-title {
+  width: 230px;
+  font-size: 14px;
+}
+.excel-title > button svg {
+  width: 19px;
+  height: 19px;
+}
+.excel-autosave {
+  border: 1px solid #fff9;
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 11px;
+}
+.excel-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff3;
+  padding: 7px 14px;
+  border-radius: 4px;
+  width: min(340px, 30vw);
+  margin: auto;
+  font-size: 13px;
+}
+.excel-search svg {
+  width: 17px;
+  height: 17px;
+}
+.excel-avatar {
+  border-radius: 50%;
+  background: #fff;
+  color: #217346;
+  width: 28px;
+  height: 28px;
+  text-align: center;
+  padding-top: 6px;
+}
+.skin-excel > .reading-menus {
+  padding: 4px 12px;
+  border-bottom: 1px solid #ddd;
+  background: #f9f9f9;
+}
+.skin-excel .reading-menus > button:nth-child(2) {
+  color: #217346;
+  font-weight: 700;
+  border-bottom: 2px solid #217346;
+}
+.excel-ribbon {
+  display: flex;
+  height: 108px;
+  flex: none;
+  background: #fafafa;
+  border-bottom: 1px solid #ddd;
+  padding: 7px 8px;
+  gap: 8px;
+  overflow: hidden;
+}
+.excel-ribbon section {
+  display: flex;
+  flex-direction: column;
+  padding: 0 12px 0 4px;
+  border-right: 1px solid #d3d3d3;
+  gap: 6px;
+  flex: none;
+}
+.excel-ribbon section > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.excel-ribbon section > div > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.excel-ribbon button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  padding: 2px;
+}
+.excel-ribbon button:hover {
+  background: #e3e9e5;
+}
+.excel-ribbon svg {
+  width: 18px;
+  height: 18px;
+}
+.excel-ribbon .paste {
+  display: flex;
+  flex-direction: column;
+}
+.excel-ribbon .paste svg {
+  width: 29px;
+  height: 29px;
+}
+.excel-ribbon small {
+  font-size: 11px;
+  color: #777;
+  text-align: center;
+  margin-top: auto;
+}
+.excel-field {
+  padding: 4px 8px;
+  border: 1px solid #ddd;
+  background: #fff;
+  font-size: 12px;
+  min-width: 54px;
+}
+.skin-excel .fbar {
+  height: 29px;
+  margin: 4px 0;
+  border: 1px solid #ddd;
+}
+.skin-excel .fx:before {
+  content: '×  ✓ ';
+  font: 15px Arial;
+  color: #666;
+}
+.skin-excel .fx {
+  width: 76px;
+}
+.skin-excel .r:not(.frozen) {
+  height: 20px;
+}
+.skin-excel .r:not(.frozen) .c {
+  min-height: 20px;
+  height: 20px;
+}
+.skin-excel .r.frozen {
+  height: auto;
+}
+.skin-excel .tabs {
+  background: #f4f4f4;
+  height: 33px;
+}
+.skin-excel .stab {
+  border-radius: 0;
+  font-size: 12px;
+}
+.skin-excel .stab.on {
+  border-bottom: 3px solid #217346;
+  background: #fff;
+  color: #217346;
+}
+.excel-status {
+  height: 25px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 0 12px;
+  background: #f3f3f3;
+  font-size: 12px;
+  border-top: 1px solid #ddd;
+}
+.excel-count {
+  margin-left: auto;
+  margin-right: 30px;
+}
+.excel-status input {
+  width: 100px;
+  accent-color: #217346;
+  height: 12px;
+}

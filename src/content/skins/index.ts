@@ -7,16 +7,35 @@ import excelCss from './excel/excel.css';
 import type { JSX } from 'preact';
 import type { State } from '../store';
 import type { SheetModel } from '../sheet';
-import { SKIN_IDS, skinInfo, type SkinId } from '../../shared/skins';
+import { SKIN_IDS, skinFavicon, skinInfo, type SkinId } from '../../shared/skins';
 import { SHEETS_FAVICON } from '../ui/common';
 import { SheetsApp } from './sheets/App';
 import sheetsCss from './sheets/sheets.css';
 export { SKIN_IDS, type SkinId } from '../../shared/skins';
-export interface Skin { id: SkinId; name: string; defaultTitle: string; favicon: string; css: string; App: (p: {s: State; model: SheetModel}) => JSX.Element; grid: boolean }
-export const skins = Object.fromEntries(SKIN_IDS.map(id => [id, { id, ...skinInfo[id], favicon: SHEETS_FAVICON, css: sheetsCss, App: SheetsApp }])) as unknown as Record<SkinId, Skin>;
+export interface Skin {
+  id: SkinId;
+  name: string;
+  defaultTitle: string;
+  favicon: string;
+  css: string;
+  App: (p: { s: State; model: SheetModel }) => JSX.Element;
+  grid: boolean;
+}
+export const skins = Object.fromEntries(
+  SKIN_IDS.map((id) => [
+    id,
+    {
+      id,
+      ...skinInfo[id],
+      favicon: id === 'sheets' ? SHEETS_FAVICON : skinFavicon(id),
+      css: sheetsCss,
+      App: SheetsApp,
+    },
+  ]),
+) as unknown as Record<SkinId, Skin>;
 
-skins.excel = {...skins.excel, App: ExcelApp, css:sheetsCss+excelCss};
+skins.excel = { ...skins.excel, App: ExcelApp, css: sheetsCss + excelCss };
 
-skins.docs = {...skins.docs, App: DocsApp, css:docsCss};
+skins.docs = { ...skins.docs, App: DocsApp, css: docsCss };
 
-skins.slack = {...skins.slack, App: SlackApp, css:slackCss};
+skins.slack = { ...skins.slack, App: SlackApp, css: slackCss };

@@ -1,0 +1,42 @@
+# Skin verification
+
+Current source: Sheets, Excel, Google Docs and Slack. The legal-library renderer is pending its required document-page reference; its card is hidden until it is implemented.
+
+## Completed automated checks
+
+- TypeScript and unit tests: settings migration, title merging, skin-independent row model, non-grid selection bounds, horizontal navigation, opening posts after a grid-to-document switch.
+- Headless Chrome, synthetic content: all four skins with each of the Threads, Reddit and voz adapters. Checked selection, find, boss content replacing source content, lightbox, Alt+T, thread rendering, and the voz pager editor.
+- Production content script in an isolated browser: startup, storage-driven skin switches, unique favicons, browser titles, restoring the original page title, toggle/status/help messages.
+- Popup in Chrome: skin selection, per-skin title persistence, preserving unrelated preferences, custom channel/DM names, toggle and help. Fixed a race where a storage notification could overwrite an in-progress text edit.
+- Visual references and comparisons remain under ignored `test/fixtures/skins/`. Excel uses Microsoft's official ribbon screenshots; Docs uses a public document. Slack comparison images redact reference text and avatars. Source/demo data is independently written.
+
+These browser checks use synthetic data. They do not verify the current DOM, authenticated navigation or media playback of live sites.
+
+## Live manual matrix (not yet run for these changes)
+
+Run each row with Sheets, Excel, Docs and Slack on an authenticated tab.
+
+| Check | Threads | Reddit | voz |
+|---|---|---|---|
+| Feed and thread layout, ↑/↓ scroll selection | Pending | Pending | Pending |
+| Enter opens post, Backspace returns | Pending | Pending | Pending |
+| Automatic loading at end | Pending | Pending | N/A: one page at a time |
+| ⌘F find, author match, filtering | Pending | Pending | Pending: search form and current-page hits |
+| Page controls, comma/period/g, latest-page opening | N/A | N/A | Pending |
+| Quote click/q jump and return | Pending where available | Pending where available | Pending |
+| Images, video, lightbox close | Pending | Pending | Pending |
+| Esc boss key, Alt+T, focus when returning | Pending | Pending | Pending |
+| Live popup switch, names, title/favicon restoration | Pending | Pending | Pending |
+
+## Privacy and packaging
+
+- No reference HTML, screenshots, resource directories or workspace data may be staged or packaged.
+- Slack default channels, users and messages are fictional. User-entered names are stored locally; there is no Slack account connection.
+- Production permissions remain `storage` and `declarativeNetRequestWithHostAccess`.
+- Package includes popup HTML/JS/CSS; no debug bridge or debugger permission.
+
+## Remaining plan work
+
+- Obtain the detailed legal document reference required by `skins-plan.md`, implement phase 6, and compare list/detail views against the references.
+- Complete the live manual matrix, then finish phase 7 for all five skins.
+- No push, tag or release is part of this work.
