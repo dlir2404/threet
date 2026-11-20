@@ -21,9 +21,6 @@
 }
 .menubar .mi:hover, .menubar .mi.open { background: var(--hover); }
 .title-right { display: flex; align-items: center; gap: 4px; margin-top: 4px; flex: none; }
-.round-btn { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--ink2); }
-.round-btn:hover { background: var(--hover); }
-.round-btn svg { width: 24px; height: 24px; }
 .meet-btn { display: flex; align-items: center; height: 40px; padding: 0 2px 0 10px; border-radius: 20px; color: var(--ink2); }
 .meet-btn:hover { background: var(--hover); }
 .meet-btn svg { width: 24px; height: 24px; }
