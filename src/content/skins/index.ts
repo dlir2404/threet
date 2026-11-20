@@ -1,3 +1,5 @@
+import { SlackApp } from './slack/App';
+import slackCss from './slack/slack.css';
 import { DocsApp } from './docs/App';
 import docsCss from './docs/docs.css';
 import { ExcelApp } from './excel/App';
@@ -16,3 +18,5 @@ export const skins = Object.fromEntries(SKIN_IDS.map(id => [id, { id, ...skinInf
 skins.excel = {...skins.excel, App: ExcelApp, css:sheetsCss+excelCss};
 
 skins.docs = {...skins.docs, App: DocsApp, css:docsCss};
+
+skins.slack = {...skins.slack, App: SlackApp, css:slackCss};

@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useSyncExternalStore } from 'preact/compat';
 import { store, type MenuItemLike, type State } from '../store';
 import { icons, type IconName } from './icons';
 
+const subscribe = (notify: () => void) => store.subscribe(notify);
+const snapshot = () => store.state;
 export function useStore(): State {
-  const [, force] = useState(0);
-  useEffect(() => store.subscribe(() => force((x) => x + 1)), []);
-  return store.state;
+  return useSyncExternalStore(subscribe, snapshot);
 }
 
 export function I({ n, class: cls }: { n: IconName; class?: string }) {
