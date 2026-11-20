@@ -74,7 +74,7 @@ export const actions = {
     const sel = currentSel();
     if (sel.r === 0) return actions.editHeader(sel.c);
     const row = m.rows[sel.r - 1];
-    const col = m.columns[sel.c];
+    const col = m.columns[skinInfo[store.state.settings.skin].grid ? sel.c : textColumn()];
     if (!row?.post || store.state.boss) return;
     if (col?.key === 'media' && row.post.media.length) {
       actions.openMedia(row.post.media, 0, row.post.code);
