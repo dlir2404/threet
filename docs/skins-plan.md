@@ -9,7 +9,7 @@ Do this in phases and commit after each phase (tests + `npx tsc --noEmit` green,
 
 ## Non-goals and constraints
 
-- **No real logos or brand assets.** Draw marks from scratch, as `SheetsLogo` in
+- **No real logos or brand assets, except the explicitly approved Slack interface glyphs.** Draw other marks from scratch, as `SheetsLogo` in
   `src/content/ui/common.tsx` does. The legal-library skin uses a generic name ("Thư Viện Văn Bản",
   renamable) and its own drawn logo, never the real site's logo or files.
 - **Shared behaviour.** Data, keys, find bar, pager, quote jumps, boss key, lightbox, update dialog
@@ -271,3 +271,5 @@ Match the layout, spacing, colour palette and typography from them.
 - Slack channel and DM labels are configurable in the popup. Defaults and boss messages are fictional. Never derive workspace names, channels, users, avatars or messages from the user's saved Slack page. Use that page only for layout; redact private values in comparison images.
 - Phase 6 is pending the legal document-page reference. The homepage is saved locally; the document URL still returns a Cloudflare challenge. Keep the unfinished skin out of the picker.
 - Phase 7 is partially complete for the four available skins. See `skins-checklist.md` for completed checks and the pending live manual matrix.
+
+- User-approved exception: reuse Slack interface icons for closer visual matching. Only allowlisted SVG path geometry may be included, with attribution; the restriction on workspace names, channels, users, avatars and messages remains. Slack now follows the supplied navy/dark theme rather than the initial purple/light specification.

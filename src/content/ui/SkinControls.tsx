@@ -1,13 +1,24 @@
+import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { actions } from '../actions';
 import type { State } from '../store';
 import { AVAILABLE_SKIN_IDS, skinInfo } from '../../shared/skins';
 import { I, openMenu } from './common';
 
-export function SkinMenu({ s }: { s: State }) {
+export function SkinMenu({
+  s,
+  children,
+  above = false,
+}: {
+  s: State;
+  children?: ComponentChildren;
+  above?: boolean;
+}) {
   return (
     <button
       class="skin-switch mi"
+      aria-label="Giao diện"
+      title="Giao diện"
       onMouseDown={(e) => {
         e.preventDefault();
         openMenu(
@@ -17,11 +28,11 @@ export function SkinMenu({ s }: { s: State }) {
             action: () => actions.setSkin(id),
           })),
           e.currentTarget,
-          { id: 'skin' },
+          { id: 'skin', above },
         );
       }}
     >
-      Giao diện ▾
+      {children ?? 'Giao diện ▾'}
     </button>
   );
 }

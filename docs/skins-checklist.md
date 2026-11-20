@@ -12,6 +12,13 @@ Current source: Sheets, Excel, Google Docs and Slack. The legal-library renderer
 
 These browser checks use synthetic data. They do not verify the current DOM, authenticated navigation or media playback of live sites.
 
+## Slack visual refinement
+
+- Uses the supplied navy/dark reference: 345 px sidebar, 28 px channel rows, 49 px header, 15 px message text with 22.5 px line height, and the compact dark composer.
+- Reuses 49 allowlisted Slack SVG interface glyphs with attribution. Only path geometry is retained; no workspace labels, avatars or message content are copied.
+- Headless Chrome checks passed at 1512×752 (reference viewport), 1024×768 and 480×800: no horizontal message overflow, footer skin menu stays on screen and switches correctly, thread and boss views render.
+- Re-ran the four-skin/three-adapter synthetic interaction checks, production title/favicon/messages and popup settings tests after the refinement.
+
 ## Live manual matrix (not yet run for these changes)
 
 Run each row with Sheets, Excel, Docs and Slack on an authenticated tab.

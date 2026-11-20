@@ -62,21 +62,22 @@
   padding: 4px 7px;
 }
 .preview-slack {
-  background: #fff;
+  background: #1a1d21;
 }
 .preview-slack .preview-top {
   height: 10px;
-  background: #3f0e40;
+  background: #00344c;
 }
 .preview-slack .preview-side {
   position: absolute;
   top: 10px;
   bottom: 0;
   width: 30%;
-  background: #5d365e;
+  background: #0b222e;
 }
 .preview-slack .preview-paper {
   margin-left: 35%;
+  background: #1a1d21;
 }
 .preview-law .preview-top {
   background: #fff1db;
@@ -88,4 +89,8 @@
 }
 .skin-card:focus-visible {
   outline: 3px solid #1a73e8;
+}
+
+.preview-slack .preview-paper i {
+  border-bottom-color: #4a5055;
 }

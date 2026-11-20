@@ -28,6 +28,8 @@ for (const [pkg, name] of [
   copyFileSync(join(root, 'node_modules', pkg, 'LICENSE'), join(dist, 'licenses', `${name}.txt`));
 }
 
+copyFileSync(join(root, 'assets/slack-icons-NOTICE.txt'), join(dist, 'licenses/slack-icons.txt'));
+
 const output = join(root, 'build', 'release');
 mkdirSync(output, { recursive: true });
 const archive = join(output, `threet-v${version}.zip`);

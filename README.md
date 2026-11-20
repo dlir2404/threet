@@ -37,7 +37,7 @@ The skin picker is **unreleased**; build the current source to try it. Published
 | Google Sheets | Grid, formula bar, worksheet tabs | Fictional budget |
 | Excel | Green title bar, ribbon, grid, worksheet tabs | Fictional budget |
 | Google Docs | Document page, document tabs and outline | Fictional review policy |
-| Slack | Channels, messages and thread replies | Fictional planning conversation |
+| Slack | Dark navy sidebar, channels, messages and thread replies | Fictional planning conversation |
 
 Click the threet icon or the in-page **Giao diện** menu to switch without reloading. Each skin remembers its own document/workspace title, and the browser title and favicon follow it. The popup also toggles the current tab and opens the guide.
 
@@ -145,7 +145,7 @@ Clicking the extension icon opens the skin picker and current-tab toggle. In Doc
 - **Driver** follows the page's client-side routing, walks the virtualised list to load more, and keeps every post it has seen, even after Threads unmounts it.
 - **Thread sheets** are backed by a same-origin `<iframe>` of the thread page, laid out under the sheet, so opening a thread never navigates the feed underneath. Threads normally refuses to be framed (`X-Frame-Options: DENY`, and an error page for `Sec-Fetch-Dest: iframe`); a [`declarativeNetRequest`](https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest) rule lifts that **only for frames that threads.com opens itself**, so other sites still cannot frame Threads. If a frame does not render within 8 seconds, threet falls back to navigating the page.
 - **Other sites.** Reddit thread sheets use the same hidden-iframe approach (Reddit allows same-origin framing, so no header rule is needed). voz.vn is a classic paginated forum, so threet fetches the next page or a thread with your cookies and parses it with `DOMParser`; the real page never navigates. Search is the one exception: Cloudflare only lets the search form through as a real navigation, so threet submits it into a hidden same-origin iframe, the same request the site's own search box makes.
-- **UI** is Preact in a shadow root. Skins render the shared row model; search, paging, quote jumps and overlays remain shared. Skin layouts and marks are written from scratch. Reference pages stay in ignored fixtures and are never bundled.
+- **UI** is Preact in a shadow root. Skins render the shared row model; search, paging, quote jumps and overlays remain shared. Skin layouts are written from scratch. Slack uses selected web-client SVG interface glyphs; attribution is included in [the icon notice](assets/slack-icons-NOTICE.txt) and the ZIP. Reference pages and workspace content stay in ignored fixtures and are never bundled.
 
 ## Privacy and safety
 
@@ -233,7 +233,7 @@ Please report vulnerabilities privately through [GitHub security advisories](htt
 
 ## Disclaimer
 
-threet is an independent project. It is not affiliated with, endorsed by, or sponsored by Google or Meta. Google Sheets is a trademark of Google LLC; Threads is a trademark of Meta Platforms, Inc. The Sheets-like interface is recreated from scratch; no code or assets from Google Sheets are included. The icon set and UI font are Google's open-source releases, used under their licenses below.
+threet is an independent project. It is not affiliated with, endorsed by, or sponsored by Google or Meta. Google Sheets is a trademark of Google LLC; Threads is a trademark of Meta Platforms, Inc. The Sheets-like interface is recreated from scratch; no code or assets from Google Sheets are included. Material Symbols and Google Sans are Google's open-source releases, used under their licenses below. Slack interface glyph attribution is recorded separately in [the Slack icon notice](assets/slack-icons-NOTICE.txt).
 
 The threet logo is a playful mashup: a spreadsheet-file silhouette drawn entirely with the Threads glyph (traced from Threads' public app icon). It refers to both products to describe what threet does and implies no endorsement. Source and build script: [assets/branding/source](assets/branding/source).
 

@@ -7,7 +7,7 @@ export const skinInfo: Record<SkinId, { name: string; defaultTitle: string; grid
     sheets: { name: 'Google Sheets', defaultTitle: 'Q4 Planning - Tracker', grid: true, color: '#0f9d58' },
     excel: { name: 'Excel', defaultTitle: 'Q4 Planning.xlsx', grid: true, color: '#217346' },
     docs: { name: 'Google Docs', defaultTitle: 'Quarterly planning', grid: false, color: '#4285f4' },
-    slack: { name: 'Slack', defaultTitle: 'Project Workspace', grid: false, color: '#611f69' },
+    slack: { name: 'Slack', defaultTitle: 'Project Workspace', grid: false, color: '#06384e' },
     law: { name: 'Thư viện văn bản', defaultTitle: 'Thư Viện Văn Bản', grid: false, color: '#d16a08' },
   };
 export const isSkin = (v: unknown): v is SkinId => SKIN_IDS.includes(v as SkinId);
