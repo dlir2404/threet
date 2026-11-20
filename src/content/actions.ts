@@ -1,3 +1,5 @@
+import { skinInfo, type SkinId } from '../shared/skins';
+import { normalizeSettings } from '../shared/settings';
 import type { Media } from '../shared/types';
 import * as driver from './driver';
 import { buildModel, cellFull, prefKey, textColumn, type SheetModel } from './sheet';
@@ -27,7 +29,19 @@ let lastFind = { query: '', user: '' };
 
 export const actions = {
   focusTitle: () => {},
-  focusGrid: () => {},
+  focusGrid: () => { document.querySelector('threet-root')?.shadowRoot?.querySelector<HTMLElement>('.scroller')?.focus({preventScroll: true}); },
+
+  setSkin(skin: SkinId) {
+    actions.saveSettings({skin});
+    store.set({reading: undefined, menu: undefined, editingHeader: undefined, renamingTab: undefined});
+    if (!skinInfo[skin].grid) actions.select({r: Math.max(1, Math.min(currentSel().r, model().rows.length)), c: textColumn()});
+    setTimeout(() => actions.focusGrid(), 0);
+  },
+
+  setTitle(title: string) {
+    const s = store.state.settings;
+    actions.saveSettings({skinTitles: {...s.skinTitles, [s.skin]: title.trim() || skinInfo[s.skin].defaultTitle}});
+  },
 
   select(sel: Sel) {
     store.setSel(selKey(), sel);
@@ -37,10 +51,12 @@ export const actions = {
   move(dr: number, dc: number) {
     const m = model();
     const cur = currentSel();
-    const maxR = Math.max(m.rows.length + 40, 60);
+    const grid = skinInfo[store.state.settings.skin].grid;
+    if (!grid && dc) return;
+    const maxR = grid ? Math.max(m.rows.length + 40, 60) : Math.max(1, m.rows.length);
     const maxC = Math.max(m.columns.length, MIN_COLS) - 1;
-    const r = Math.min(Math.max(cur.r + dr, 0), maxR);
-    const c = Math.min(Math.max(cur.c + dc, 0), maxC);
+    const r = Math.min(Math.max(cur.r + dr, grid ? 0 : 1), maxR);
+    const c = grid ? Math.min(Math.max(cur.c + dc, 0), maxC) : textColumn();
     actions.select({ r, c });
     if (m.pageable && dr > 0 && r >= m.rows.length - 3) driver.loadMore(true);
   },
@@ -267,6 +283,7 @@ export const actions = {
   },
 
   toggleReader() {
+    if (!skinInfo[store.state.settings.skin].grid) return;
     const sel = currentSel();
     if (sel.r === 0) return actions.editHeader(sel.c);
     store.set((s) => ({ reading: s.reading ? undefined : sel }));
@@ -342,7 +359,7 @@ export const actions = {
   },
 
   saveSettings(patch: Partial<Settings>) {
-    const settings = { ...DEFAULT_SETTINGS, ...store.state.settings, ...patch };
+    const settings = normalizeSettings({ ...store.state.settings, ...patch });
     store.set({ settings });
     try {
       chrome.storage.local.set({ settings });

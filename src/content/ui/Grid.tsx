@@ -67,7 +67,6 @@ export function Grid({ s, model }: { s: State; model: SheetModel }) {
   const width = ROW_HDR + cols.reduce((a, c) => a + c.width, 0);
 
   useEffect(() => {
-    actions.focusGrid = () => scroller.current?.focus({ preventScroll: true });
     scroller.current?.focus({ preventScroll: true });
   }, []);
 
@@ -218,7 +217,7 @@ export function Grid({ s, model }: { s: State; model: SheetModel }) {
   return (
     <div class="grid-wrap">
       <div
-        class="grid"
+        class="grid scroller"
         ref={scroller}
         tabIndex={0}
         onScroll={() => {

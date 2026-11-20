@@ -5,39 +5,8 @@ import { site } from './site';
 
 export type { Route };
 
-export interface Settings {
-  enabled: boolean;
-  title: string;
-  formulaExpanded: boolean;
-  showPreviews: boolean;
-  /** Column widths, keyed "<site>.<column>". */
-  colWidths: Record<string, number>;
-  /** User-renamed column titles, keyed "<site>.<column>" (see prefKey in sheet.ts). */
-  colTitles: Record<string, string>;
-  zoom: number;
-  /** The guide pops up once on first use. */
-  seenGuide: boolean;
-  /** Daily check of GitHub Releases for a newer version. */
-  checkUpdates: boolean;
-  /** "Remind me later": don't pop the update dialog again before this time. */
-  updateSnoozeUntil: number;
-  /** "Skip this version". */
-  skipVersion: string;
-}
-
-export const DEFAULT_SETTINGS: Settings = {
-  enabled: true,
-  title: 'Q4 Planning - Tracker',
-  formulaExpanded: false,
-  showPreviews: true,
-  colWidths: {},
-  colTitles: {},
-  zoom: 1,
-  seenGuide: false,
-  checkUpdates: true,
-  updateSnoozeUntil: 0,
-  skipVersion: '',
-};
+export { DEFAULT_SETTINGS, normalizeSettings, type Settings } from '../shared/settings';
+import { DEFAULT_SETTINGS, type Settings } from '../shared/settings';
 
 export interface Tab {
   /** Path of the real page this sheet mirrors. Also the tab id. */

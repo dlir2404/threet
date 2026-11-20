@@ -1,8 +1,9 @@
 import { render } from 'preact';
-import css from './ui/styles.css';
+import css from './ui/base.css';
+import { skins } from './skins';
+import { normalizeSettings } from '../shared/settings';
 import fontsCss from '../../build/fonts.css';
 import { App } from './ui/App';
-import { SHEETS_FAVICON } from './ui/common';
 import { DEFAULT_SETTINGS, store, type Settings } from './store';
 import { setSite } from './site';
 import { siteForHost } from '../sites';
@@ -29,6 +30,9 @@ function mountHost(): HTMLElement {
   const style = document.createElement('style');
   style.textContent = css;
   shadow.appendChild(style);
+  const skinStyle = document.createElement('style');
+  skinStyle.dataset.skin = '1';
+  shadow.appendChild(skinStyle);
   const cover = document.createElement('div');
   cover.className = 'cover';
   shadow.appendChild(cover);
@@ -70,15 +74,18 @@ function writeHidden(hidden: boolean) {
 }
 
 let originalTitle = '';
+let disguisedTitle = '';
 let originalIcons: HTMLLinkElement[] = [];
 
 function disguiseTab() {
   const s = store.state;
   const on = s.settings.enabled && s.visible;
-  const want = `${s.settings.title} - Google Sheets`;
+  const skin = skins[s.settings.skin];
+  const want = `${s.settings.skinTitles[s.settings.skin]} - ${skin.name}`;
   if (on) {
     if (document.title !== want) {
-      if (!document.title.endsWith(' - Google Sheets')) originalTitle = document.title;
+      if (document.title !== disguisedTitle) originalTitle = document.title;
+      disguisedTitle = want;
       document.title = want;
     }
     const head = document.head;
@@ -92,12 +99,14 @@ function disguiseTab() {
       const l = document.createElement('link');
       l.rel = 'icon';
       l.type = 'image/svg+xml';
-      l.href = SHEETS_FAVICON;
+      l.href = skin.favicon;
       l.dataset.threet = '1';
       head.appendChild(l);
     }
+    const icon = head.querySelector<HTMLLinkElement>('link[data-threet]');
+    if (icon && icon.getAttribute('href') !== skin.favicon) icon.href = skin.favicon;
   } else {
-    if (document.title.endsWith(' - Google Sheets') && originalTitle) document.title = originalTitle;
+    if (document.title === disguisedTitle && originalTitle) document.title = originalTitle;
     const head = document.head;
     head?.querySelector('link[data-threet]')?.remove();
     if (head && originalIcons.length) {
@@ -105,13 +114,6 @@ function disguiseTab() {
       originalIcons = [];
     }
   }
-}
-
-/** Column prefs used to be keyed by column only (Threads was the only site): prefix them. */
-function migrateSettings(saved: Partial<Settings>): Partial<Settings> {
-  const prefix = (o?: Record<string, any>) =>
-    o && Object.fromEntries(Object.entries(o).map(([k, v]) => [k.includes('.') ? k : `threads.${k}`, v]));
-  return { ...saved, colTitles: prefix(saved.colTitles), colWidths: prefix(saved.colWidths) } as Partial<Settings>;
 }
 
 async function main() {
@@ -126,7 +128,7 @@ async function main() {
 
   try {
     const { settings } = (await chrome.storage.local.get('settings')) as { settings?: Partial<Settings> };
-    const merged = { ...DEFAULT_SETTINGS, ...migrateSettings(settings ?? {}) };
+    const merged = normalizeSettings(settings);
     store.set({ settings: merged });
     if (settings && JSON.stringify(merged.colTitles) !== JSON.stringify(settings.colTitles ?? {})) chrome.storage.local.set({ settings: merged });
   } catch (e) {
@@ -149,11 +151,18 @@ async function main() {
   const pageStyle = document.createElement('style');
   pageStyle.textContent = 'html,body{scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important}';
   let wasOn = true;
+  let activeSkin = '';
+  const skinStyle = shadow.querySelector<HTMLStyleElement>('style[data-skin]')!;
   const sync = () => {
     const s = store.state;
     const on = s.settings.enabled && s.visible;
     writeHidden(!s.visible);
     host.hidden = !on;
+    if (activeSkin !== s.settings.skin) {
+      activeSkin = s.settings.skin;
+      skinStyle.textContent = skins[s.settings.skin].css;
+      if (on) setTimeout(() => actions.focusGrid(), 0);
+    }
     syncFrames();
     // Coming back from the real page (maybe focused inside a thread frame): take focus back.
     if (on && !wasOn) window.setTimeout(() => actions.focusGrid(), 0);
@@ -173,7 +182,7 @@ async function main() {
   else document.addEventListener('DOMContentLoaded', watchHead, { once: true });
 
   chrome.storage.onChanged.addListener((changes) => {
-    if (changes.settings?.newValue) store.set({ settings: { ...DEFAULT_SETTINGS, ...changes.settings.newValue } });
+    if (changes.settings?.newValue) store.set({ settings: normalizeSettings(changes.settings.newValue) });
   });
   chrome.runtime.onMessage.addListener((msg) => {
     if (msg?.type === 'threet:toggle') store.set((s) => ({ visible: !s.visible }));

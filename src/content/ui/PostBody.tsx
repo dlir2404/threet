@@ -1,0 +1,14 @@
+import type { Post } from '../../shared/types';
+import { actions } from '../actions';
+import { textColumn } from '../sheet';
+
+export function PostBody({post, row}: {post: Post; row: number}) {
+  return <div class="post-body">
+    {post.quotes?.map((q,i) => <button class="qblock" onClick={(e) => {e.stopPropagation(); actions.select({r:row,c:textColumn()}); actions.jumpQuote(i);}}><b>{q.author}</b><span>{q.text}</span></button>)}
+    <div class="post-text">{post.text}</div>
+    {!!post.media.length && <div class="post-media">{post.media.map((m,i) => <button title={m.alt || (m.kind === 'video' ? 'Play video' : 'Open image')} onClick={(e) => {e.stopPropagation(); actions.openMedia(post.media,i,post.code);}}>
+      {m.src && <img src={m.src} alt={m.alt || ''} loading="lazy" referrerpolicy="origin-when-cross-origin"/>}{m.kind === 'video' && <span>▶ Video</span>}
+    </button>)}</div>}
+    {post.link && <a class="post-link" href={post.link.url} target="_blank" rel="noopener noreferrer" onClick={e=>e.stopPropagation()}>{post.link.title || post.link.domain || post.link.url} ↗</a>}
+  </div>;
+}

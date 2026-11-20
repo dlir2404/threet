@@ -1,13 +1,12 @@
-import { useEffect, useMemo, useRef } from 'preact/hooks';
-import { actions, currentSel, MIN_COLS } from '../actions';
-import { buildModel, cellFull, colLetter, type SheetModel } from '../sheet';
+import { useMemo } from 'preact/hooks';
+import { actions } from '../actions';
+import { buildModel } from '../sheet';
 import { store, type State } from '../store';
-import { Grid } from './Grid';
-import { TitleBar, Toolbar } from './Chrome';
+import { skins } from '../skins';
 import { Guide } from './Guide';
 import { UpdateDialog } from './Update';
 import { DirectVideo, VideoMirror } from './Video';
-import { I, openMenu, useStore, type MenuItem } from './common';
+import { I, useStore, type MenuItem } from './common';
 
 export function App() {
   const s = useStore();
@@ -18,29 +17,15 @@ export function App() {
 
   if (!s.settings.enabled || !s.visible) return null;
 
-  const zoomMenu = (anchor: Element) =>
-    openMenu(
-      [0.5, 0.75, 0.9, 1, 1.25, 1.5, 2].map((z) => ({
-        label: `${Math.round(z * 100)}%`,
-        checked: Math.abs((s.settings.zoom ?? 1) - z) < 0.01,
-        action: () => actions.setZoom(z),
-      })),
-      anchor,
-      { id: 'zoom' },
-    );
-
+  const skin = skins[s.settings.skin];
   return (
     <div
-      class="app"
+      class={`app skin-${s.settings.skin}`}
       onMouseDown={(e) => {
         if (s.menu && !(e.target as HTMLElement).closest('.menu, .mi, .tb, .stab, .round-btn')) store.set({ menu: undefined });
       }}
     >
-      <TitleBar s={s} />
-      <Toolbar s={s} onZoom={zoomMenu} />
-      <FormulaBar s={s} model={model} />
-      <Grid s={s} model={model} />
-      <SheetTabs s={s} />
+      <skin.App s={s} model={model} />
       {s.menu && <Menu />}
       {s.toast && !s.boss && <div class="toast">{s.toast}</div>}
       {s.help && <Guide s={s} />}
@@ -83,177 +68,6 @@ function Lightbox({ lb }: { lb: NonNullable<State['lightbox']> }) {
       {cur.alt && <div class="lb-cap">{cur.alt}</div>}
       <button class="round-btn x" title="Close (Esc)"><I n="close" /></button>
     </div>
-  );
-}
-
-function FormulaBar({ s, model }: { s: State; model: SheetModel }) {
-  const sel = currentSel();
-  const cols = model.columns;
-  const col = cols[sel.c];
-  const row = model.rows[sel.r - 1];
-  let text = '';
-  if (sel.r === 0) text = col?.header ?? '';
-  else if (row && col) text = cellFull(row, col);
-  const ref = `${colLetter(Math.min(sel.c, MIN_COLS - 1))}${sel.r + 1}`;
-  const expanded = s.settings.formulaExpanded;
-  return (
-    <div class={`fbar ${expanded ? 'expanded' : ''}`}>
-      <div class="namebox">
-        <span>{ref}</span>
-        <I n="dropDown" />
-      </div>
-      <div class="div" />
-      <div class="fx">fx</div>
-      <div class="content">{text}</div>
-      <button class="expand" title="Expand formula bar (⌘⇧U)" onClick={() => actions.toggleFormula()}>
-        <I n={expanded ? 'chevronUp' : 'chevronDown'} />
-      </button>
-    </div>
-  );
-}
-
-function SheetTabs({ s }: { s: State }) {
-  const tabs = s.boss
-    ? [{ id: 'boss', title: 'Q4 Budget' }, { id: 'boss2', title: 'Headcount' }, { id: 'boss3', title: 'Assumptions' }]
-    : s.tabs;
-  const active = s.boss ? 'boss' : s.active;
-  const allSheets = (anchor: Element) =>
-    openMenu(
-      tabs.map((t) => ({ label: t.title, checked: t.id === active, action: () => !s.boss && actions.activateTab(t.id) })),
-      anchor,
-      { above: true, id: 'sheets' },
-    );
-  // Same menu as Google Sheets' sheet-tab menu (▾ or right-click).
-  const tabMenu = (anchor: Element, id: string) => {
-    const i = tabs.findIndex((t) => t.id === id);
-    const locked = s.boss;
-    const items: MenuItem[] = [
-      { label: 'Delete', disabled: locked || id === '/', action: () => actions.closeTab(id) },
-      { label: 'Duplicate' },
-      { label: 'Copy to', sub: true },
-      { label: 'Rename', disabled: locked, action: () => store.set({ renamingTab: id }) },
-      { label: 'Change color', sub: true },
-      { label: 'Protect sheet' },
-      { label: 'Hide sheet', disabled: locked || id === '/', action: () => actions.closeTab(id) },
-      { label: 'View comments', disabled: true },
-      { sep: true },
-      { label: 'Move right', disabled: locked || i >= tabs.length - 1, action: () => actions.moveTab(id, 1) },
-      { label: 'Move left', disabled: locked || i <= 0, action: () => actions.moveTab(id, -1) },
-    ];
-    openMenu(items, anchor, { above: true, id: `tab:${id}`, compact: true });
-  };
-  const tab = s.tabs.find((t) => t.id === s.active);
-  const list = tab?.kind === 'list' ? s.lists[tab.id] : undefined;
-  const count = s.boss ? 0 : tab?.kind === 'list' ? list?.keys.length ?? 0 : (tab?.code && s.threads[tab.code]?.length) || 0;
-  return (
-    <div class="tabs">
-      <button class="round-btn" title="Add Sheet"><I n="add" /></button>
-      <button class="round-btn" title="All Sheets" onMouseDown={(e) => { e.preventDefault(); allSheets(e.currentTarget); }}><I n="menu" /></button>
-      <div class="lst">
-        {tabs.map((t) => (
-          <div
-            class={`stab ${t.id === active ? 'on' : ''}`}
-            onContextMenu={(e) => {
-              e.preventDefault();
-              tabMenu(e.currentTarget as Element, t.id);
-            }}
-            onDblClick={() => !s.boss && store.set({ renamingTab: t.id })}
-            onMouseDown={(e) => {
-              if ((e.target as HTMLElement).closest('.dd, .tab-rename')) return;
-              if (e.button === 2) return;
-              if (e.button === 1) return actions.closeTab(t.id);
-              if (!s.boss) actions.activateTab(t.id);
-            }}
-          >
-            {s.renamingTab === t.id ? <TabRename id={t.id} title={t.title} /> : t.title}
-            <span class="dd" onMouseDown={(e) => { e.preventDefault(); tabMenu((e.currentTarget as Element).closest('.stab')!, t.id); }}><I n="dropDown" /></span>
-          </div>
-        ))}
-      </div>
-      {!s.boss && s.pager[s.active] && s.pager[s.active].total > 1 && <Pager s={s} />}
-      {count > 0 && <div class="status-right">Count: {count}</div>}
-      <div class="nav">
-        <button class="round-btn" title="Previous sheet" onClick={() => actions.nextTab(-1)}><I n="chevronLeft" /></button>
-        <button class="round-btn" title="Next sheet" onClick={() => actions.nextTab(1)}><I n="chevronRight" /></button>
-      </div>
-      <div class="vsep" />
-      <button class="round-btn" title="Explore"><I n="chevronLeft" /></button>
-    </div>
-  );
-}
-
-/** Forum sheets: which pages are loaded, step to the previous/next one, jump anywhere ("g"). */
-function Pager({ s }: { s: State }) {
-  const p = s.pager[s.active];
-  const ref = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    if (s.pagerEdit) {
-      ref.current?.focus();
-      ref.current?.select();
-    }
-  }, [s.pagerEdit]);
-  const go = (v: string) => {
-    const t = v.trim().toLowerCase();
-    if (!t) return actions.editPager(false);
-    if (t === 'cuối' || t === 'cuoi' || t === 'last' || t === '$') return actions.gotoPage('last');
-    const n = parseInt(t, 10);
-    if (n > 0) actions.gotoPage(n);
-    else actions.editPager(false);
-  };
-  return (
-    <div class="pager">
-      <button class="round-btn" title="Trang đầu" disabled={s.loading || p.page <= 1} onClick={() => actions.gotoPage(1)}><I n="firstPage" /></button>
-      <button class="round-btn" title="Trang trước ( , )" disabled={s.loading || p.page <= 1} onClick={() => actions.stepPage(-1)}><I n="chevronLeft" /></button>
-      {s.pagerEdit ? (
-        <input
-          ref={ref}
-          class="pg-input"
-          placeholder={`1–${p.total}`}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') go((e.currentTarget as HTMLInputElement).value);
-            else if (e.key === 'Escape') actions.editPager(false);
-          }}
-          onBlur={() => s.pagerEdit && actions.editPager(false)}
-        />
-      ) : (
-        <button class="pg" title="Đi tới trang… (g)" onClick={() => actions.editPager()}>
-          Trang {p.page} / {p.total}
-        </button>
-      )}
-      <button class="round-btn" title="Trang sau ( . )" disabled={s.loading || p.page >= p.total} onClick={() => actions.stepPage(1)}><I n="chevronRight" /></button>
-      <button class="round-btn" title="Trang cuối" disabled={s.loading || p.page >= p.total} onClick={() => actions.gotoPage('last')}><I n="lastPage" /></button>
-    </div>
-  );
-}
-
-function TabRename({ id, title }: { id: string; title: string }) {
-  const ref = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    ref.current?.focus();
-    ref.current?.select();
-  }, []);
-  const done = (v: string | null) => {
-    if (store.state.renamingTab !== id) return;
-    store.set((st) => ({
-      renamingTab: undefined,
-      tabs: v != null && v.trim() && v.trim() !== title ? st.tabs.map((t) => (t.id === id ? { ...t, title: v.trim(), renamed: true } : t)) : st.tabs,
-    }));
-    actions.focusGrid();
-  };
-  return (
-    <input
-      class="tab-rename"
-      ref={ref}
-      defaultValue={title}
-      size={Math.max(4, title.length + 1)}
-      spellcheck={false}
-      onMouseDown={(e) => e.stopPropagation()}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter') done((e.target as HTMLInputElement).value);
-        else if (e.key === 'Escape') done(null);
-      }}
-      onBlur={(e) => done((e.target as HTMLInputElement).value)}
-    />
   );
 }
 

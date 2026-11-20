@@ -1,8 +1,8 @@
-import { site } from '../site';
+import { site } from '../../site';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { actions } from '../actions';
-import { store, type State } from '../store';
-import { I, openMenu, SheetsLogo, type MenuItem } from './common';
+import { actions } from '../../actions';
+import { store, type State } from '../../store';
+import { I, openMenu, SheetsLogo, type MenuItem } from '../../ui/common';
 
 const dummy = (label: string, shortcut?: string, extra: Partial<MenuItem> = {}): MenuItem => ({ label, shortcut, ...extra });
 const SEP: MenuItem = { sep: true };
@@ -43,9 +43,9 @@ function menus(s: State): Record<string, MenuItem[]> {
 }
 
 export function TitleBar({ s }: { s: State }) {
-  const [title, setTitle] = useState(s.settings.title);
+  const [title, setTitle] = useState(s.settings.skinTitles[s.settings.skin]);
   const input = useRef<HTMLInputElement>(null);
-  useEffect(() => setTitle(s.settings.title), [s.settings.title]);
+  useEffect(() => setTitle(s.settings.skinTitles[s.settings.skin]), [s.settings.skinTitles[s.settings.skin]]);
   useEffect(() => {
     actions.focusTitle = () => {
       input.current?.focus();
@@ -55,7 +55,7 @@ export function TitleBar({ s }: { s: State }) {
   const commit = () => {
     const t = title.trim() || 'Untitled spreadsheet';
     setTitle(t);
-    actions.saveSettings({ title: t });
+    actions.setTitle(t);
   };
   const all = menus(s);
   return (
@@ -73,7 +73,7 @@ export function TitleBar({ s }: { s: State }) {
             onBlur={commit}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === 'Escape') {
-                if (e.key === 'Escape') setTitle(s.settings.title);
+                if (e.key === 'Escape') setTitle(s.settings.skinTitles[s.settings.skin]);
                 (e.target as HTMLInputElement).blur();
                 actions.focusGrid();
               }
