@@ -1,5 +1,6 @@
 import { render } from 'preact';
 import css from './ui/base.css';
+import cardsCss from '../shared/skin-cards.css';
 import { skins } from './skins';
 import { normalizeSettings } from '../shared/settings';
 import fontsCss from '../../build/fonts.css';
@@ -28,7 +29,7 @@ function mountHost(): HTMLElement {
   const host = document.createElement(HOST_TAG);
   const shadow = host.attachShadow({ mode: 'open' });
   const style = document.createElement('style');
-  style.textContent = css;
+  style.textContent = css + cardsCss;
   shadow.appendChild(style);
   const skinStyle = document.createElement('style');
   skinStyle.dataset.skin = '1';
@@ -184,8 +185,15 @@ async function main() {
   chrome.storage.onChanged.addListener((changes) => {
     if (changes.settings?.newValue) store.set({ settings: normalizeSettings(changes.settings.newValue) });
   });
-  chrome.runtime.onMessage.addListener((msg) => {
-    if (msg?.type === 'threet:toggle') store.set((s) => ({ visible: !s.visible }));
+  chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
+    if (!['threet:toggle','threet:status','threet:help'].includes(msg?.type)) return;
+    if (msg.type === 'threet:toggle') actions.toggleVisible();
+    if (msg.type === 'threet:help') {
+      if (!store.state.settings.enabled) actions.saveSettings({enabled:true});
+      store.set({visible:true, boss:false, help:true});
+    }
+    const s = store.state;
+    reply({visible:s.visible && s.settings.enabled,skin:s.settings.skin,site:adapter.name});
   });
   startUpdates();
   log('mounted', location.href);

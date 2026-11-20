@@ -13,7 +13,7 @@ const manifest = JSON.parse(readFileSync(join(dist, 'manifest.json'), 'utf8'));
 assert.equal(manifest.version, version);
 assert.equal(manifest.name, 'threet');
 assert.deepEqual(manifest.permissions, ['storage', 'declarativeNetRequestWithHostAccess']);
-for (const file of ['content.js', 'background.js', 'rules.json', ...[16, 32, 48, 128].map((n) => `icons/icon-${n}.png`)]) {
+for (const file of ['content.js', 'background.js', 'popup.html', 'popup.js', 'popup.css', 'rules.json', ...[16, 32, 48, 128].map((n) => `icons/icon-${n}.png`)]) {
   assert.ok(readFileSync(join(dist, file)).length, `${file} must not be empty`);
 }
 

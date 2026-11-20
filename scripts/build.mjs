@@ -70,7 +70,7 @@ function manifest() {
     host_permissions: matches,
     background: { service_worker: 'background.js' },
     icons: ICONS,
-    action: { default_title: dev ? 'threet (dev) — toggle sheet' : 'threet — toggle sheet', default_icon: ICONS },
+    action: { default_popup: 'popup.html', default_title: dev ? 'threet (dev) — choose skin' : 'threet — choose skin', default_icon: ICONS },
     content_scripts: [{ matches, js: ['content.js'], run_at: 'document_start' }],
     web_accessible_resources: [{ resources: ['fonts/*'], matches }],
   };
@@ -112,6 +112,7 @@ const common = {
 };
 
 const entries = [
+  { entryPoints: [join(root, 'src/popup/index.tsx')], outfile: join(out, 'popup.js'), format: 'iife' },
   { entryPoints: [join(root, 'src/content/index.tsx')], outfile: join(out, 'content.js'), format: 'iife' },
   { entryPoints: [join(root, 'src/background/index.ts')], outfile: join(out, 'background.js'), format: 'iife' },
 ];
@@ -120,6 +121,8 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 prepareFonts();
 copyIcons();
+copyFileSync(join(root, 'src/popup/popup.html'), join(out, 'popup.html'));
+writeFileSync(join(out, 'popup.css'), readFileSync(join(root, 'src/shared/skin-cards.css'), 'utf8') + '\n' + readFileSync(join(root, 'src/popup/popup.css'), 'utf8'));
 manifest();
 
 if (watch) {

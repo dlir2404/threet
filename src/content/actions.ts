@@ -304,6 +304,7 @@ export const actions = {
   },
 
   toggleVisible() {
+    if (!store.state.settings.enabled) { actions.saveSettings({enabled:true}); store.set({visible:true}); return; }
     store.set((s) => ({ visible: !s.visible, menu: undefined }));
   },
 
