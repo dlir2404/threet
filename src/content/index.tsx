@@ -47,6 +47,28 @@ function injectFonts() {
   (document.head ?? document.documentElement).appendChild(style);
 }
 
+/**
+ * The on/off switch (popup, ⌥T) is per tab, not a saved setting. Multi-page sites (voz, old
+ * Reddit) reload the content script on every link, so keep it in sessionStorage: it survives
+ * navigation inside the tab and goes away when the tab closes.
+ */
+const HIDDEN_KEY = 'threet:hidden';
+function readHidden(): boolean {
+  try {
+    return sessionStorage.getItem(HIDDEN_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+function writeHidden(hidden: boolean) {
+  try {
+    if (hidden) sessionStorage.setItem(HIDDEN_KEY, '1');
+    else sessionStorage.removeItem(HIDDEN_KEY);
+  } catch {
+    /* storage blocked */
+  }
+}
+
 let originalTitle = '';
 let originalIcons: HTMLLinkElement[] = [];
 
@@ -96,7 +118,10 @@ async function main() {
   const adapter = siteForHost(location.hostname);
   if (!adapter) return; // not a supported site
   setSite(adapter);
+  const hidden = readHidden();
+  if (hidden) store.set({ visible: false });
   const host = mountHost();
+  host.hidden = hidden; // no flash of the cover when this tab has the disguise off
   const shadow = host.shadowRoot!;
 
   try {
@@ -127,6 +152,7 @@ async function main() {
   const sync = () => {
     const s = store.state;
     const on = s.settings.enabled && s.visible;
+    writeHidden(!s.visible);
     host.hidden = !on;
     syncFrames();
     // Coming back from the real page (maybe focused inside a thread frame): take focus back.
