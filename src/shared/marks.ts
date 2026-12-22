@@ -38,6 +38,15 @@ export const envelopeMark: Mark = {
     '<rect x="1" y="10" width="11" height="11" rx="2.5" fill="url(#ol-m3)"/><ellipse cx="6.5" cy="15.5" rx="2.5" ry="2.8" fill="none" stroke="#fff" stroke-width="1.7"/>',
 };
 
+/** Cat head and shoulders cut out of a dark disc. */
+export const codeMark: Mark = {
+  viewBox: '0 0 24 24',
+  body:
+    '<defs><clipPath id="gh-m1"><circle cx="12" cy="12" r="11.5"/></clipPath></defs><circle cx="12" cy="12" r="11.5" fill="#1f2328"/>' +
+    '<g clip-path="url(#gh-m1)" fill="#fff"><path d="M6.3 5.4c1.3 0 2.5.6 3.4 1.2a10 10 0 0 1 4.6 0c.9-.6 2.1-1.2 3.4-1.2.5 1.2.4 2.3.2 3 .8.9 1.2 2 1.2 3.2 0 4.3-2.7 5.4-5.2 5.7.6.6.9 1.4.9 2.5V24H9.2v-4.2c0-1.1.3-1.9.9-2.5-2.5-.3-5.2-1.4-5.2-5.7 0-1.2.4-2.3 1.2-3.2-.2-.7-.3-1.8.2-3z"/>' +
+    '<path d="M9.6 21.2c-2.6.5-3.3-.6-3.9-1.7-.3-.6-.7-1-1.2-1.3" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></g>',
+};
+
 /** Tab icon: the mark centred in a square, as a data URL. */
 export function markIcon({ viewBox, body }: Mark): string {
   const [, , w, h] = viewBox.split(' ').map(Number);

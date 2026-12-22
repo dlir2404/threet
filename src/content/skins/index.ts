@@ -8,6 +8,8 @@ import { GmailApp } from './gmail/App';
 import gmailCss from './gmail/gmail.css';
 import { OutlookApp } from './outlook/App';
 import outlookCss from './outlook/outlook.css';
+import { GithubApp } from './github/App';
+import githubCss from './github/github.css';
 import type { JSX } from 'preact';
 import type { State } from '../store';
 import type { SheetModel } from '../sheet';
@@ -47,3 +49,5 @@ skins.gmail = { ...skins.gmail, App: GmailApp, css: gmailCss };
 skins.outlook = { ...skins.outlook, App: OutlookApp, css: outlookCss };
 
 skins.slack = { ...skins.slack, App: SlackApp, css: slackCss };
+
+skins.github = { ...skins.github, App: GithubApp, css: githubCss };
