@@ -33,7 +33,7 @@ export const actions = {
 
   setSkin(skin: SkinId) {
     actions.saveSettings({skin});
-    store.set({reading: undefined, menu: undefined, editingHeader: undefined, renamingTab: undefined});
+    store.set({reading: undefined, menu: undefined, profile: undefined, editingHeader: undefined, renamingTab: undefined});
     if (!skinInfo[skin].grid) actions.select({r: Math.max(1, Math.min(currentSel().r, model().rows.length)), c: textColumn()});
     setTimeout(() => actions.focusGrid(), 0);
   },
@@ -293,14 +293,28 @@ export const actions = {
     const s = store.state;
     if (s.updateOpen) return actions.closeUpdate('later'), true;
     if (s.menu) return store.set({ menu: undefined }), true;
+    if (s.profile) return actions.closeProfile(), true;
     if (s.lightbox) return store.set({ lightbox: undefined }), true;
     if (s.help) return actions.toggleHelp(), true;
     if (s.reading) return store.set({ reading: undefined }), true;
     return false;
   },
 
+  closeProfile() {
+    store.set({ profile: undefined });
+    actions.focusGrid();
+  },
+
+  /** Set (or, without a valid URL, remove) the picture shown for a person in the Slack skin. */
+  setAvatar(key: string, url?: string) {
+    const slackAvatars = { ...store.state.settings.slackAvatars };
+    if (url) slackAvatars[key] = url;
+    else delete slackAvatars[key];
+    actions.saveSettings({ slackAvatars });
+  },
+
   toggleBoss() {
-    store.set((s) => ({ boss: !s.boss, reading: undefined, lightbox: undefined, menu: undefined, help: false, updateOpen: false }));
+    store.set((s) => ({ boss: !s.boss, reading: undefined, lightbox: undefined, menu: undefined, profile: undefined, help: false, updateOpen: false }));
   },
 
   toggleVisible() {

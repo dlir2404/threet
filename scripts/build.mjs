@@ -39,6 +39,12 @@ function prepareFonts() {
       css += `@font-face{font-family:'Google Sans';font-style:normal;font-weight:${w};font-display:swap;src:url(__FONT_BASE__${file}) format('woff2');${range ? `unicode-range:${range};` : ''}}\n`;
     }
   }
+  // Slack skin: Lato 2 (OFL, lato-font), which covers Vietnamese. Private family name so host pages never pick it up.
+  for (const [name, w] of [['normal', 400], ['bold', 700], ['black', 900]]) {
+    const file = `lato-${name}.woff2`;
+    copyFileSync(join(root, 'node_modules/lato-font/fonts', `lato-${name}`, file), join(out, 'fonts', file));
+    css += `@font-face{font-family:'threet Lato';font-style:normal;font-weight:${w};font-display:swap;src:url(__FONT_BASE__${file}) format('woff2');}\n`;
+  }
   mkdirSync(join(root, 'build'), { recursive: true });
   writeFileSync(join(root, 'build/fonts.css'), css);
 }

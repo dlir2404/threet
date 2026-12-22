@@ -14,8 +14,9 @@ These browser checks use synthetic data. They do not verify the current DOM, aut
 
 ## Slack visual refinement
 
-- Uses the supplied navy/dark reference: 345 px sidebar, 28 px channel rows, 49 px header, 15 px message text with 22.5 px line height, and the compact dark composer.
-- Reuses 49 allowlisted Slack SVG interface glyphs with attribution. Only path geometry is retained; no workspace labels, avatars or message content are copied.
+- Sizes and colours are measured on a redacted copy of the web client (text, images and attributes masked before rendering): 28 px sidebar rows, 49 px headers, 15 px messages with 22.5 px line height, 121 px composer. Lato 2 (OFL, `lato-font`) is bundled because it covers Vietnamese.
+- Threads open in a right-hand pane beside their channel; below 760 px of channel width the thread takes the whole area.
+- Reuses allowlisted Slack SVG interface glyphs with attribution. Only path geometry is retained; no workspace labels, avatars or message content are copied.
 - Headless Chrome checks passed at 1512×752 (reference viewport), 1024×768 and 480×800: no horizontal message overflow, footer skin menu stays on screen and switches correctly, thread and boss views render.
 - Re-ran the four-skin/three-adapter synthetic interaction checks, production title/favicon/messages and popup settings tests after the refinement.
 

@@ -34,6 +34,8 @@ export function installKeys(host: HTMLElement) {
     actions.userActivity();
     if (k === 'Escape') {
       if (!actions.closeOverlays()) actions.toggleBoss();
+    } else if (s.profile) {
+      handled = false; // Tab and Enter move through the profile card's own buttons
     } else if (s.boss && !(k.startsWith('Arrow') || k === 'Tab' || k.startsWith('Page'))) {
       // In boss mode only navigation works, so a stray key never reveals anything.
       handled = false;

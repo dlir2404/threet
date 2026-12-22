@@ -1,8 +1,18 @@
+import type { ComponentChildren } from 'preact';
 import type { Post } from '../../shared/types';
 import { actions } from '../actions';
 import { textColumn } from '../sheet';
 
-export function PostBody({ post, row }: { post: Post; row: number }) {
+export function PostBody({
+  post,
+  row,
+  renderText,
+}: {
+  post: Post;
+  row: number;
+  /** Skin-specific inline formatting of the text. */
+  renderText?: (text: string) => ComponentChildren;
+}) {
   return (
     <div class="post-body">
       {post.quotes?.map((q, i) => (
@@ -18,7 +28,7 @@ export function PostBody({ post, row }: { post: Post; row: number }) {
           <span>{q.text}</span>
         </button>
       ))}
-      <div class="post-text">{post.text}</div>
+      <div class="post-text">{renderText ? renderText(post.text) : post.text}</div>
       {!!post.media.length && (
         <div class="post-media">
           {post.media.map((m, i) => (

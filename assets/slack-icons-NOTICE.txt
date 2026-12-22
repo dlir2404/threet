@@ -1,7 +1,7 @@
 Slack web-client interface glyphs
 
 The SVG path geometry in src/content/skins/slack/icons.tsx originates from the
-Slack web client (https://app.slack.com/), captured in November 2026.
+Slack web client (https://app.slack.com/), captured in November and December 2026.
 Slack interface artwork belongs to Slack Technologies / Salesforce.
 
 Only the selected interface glyphs are included. Workspace logos, user avatars,

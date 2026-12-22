@@ -83,6 +83,18 @@ export interface State {
   renamingTab?: string;
   lightbox?: { items: LightboxItem[]; index: number };
   menu?: OpenMenu;
+  /** Slack skin: open profile card of the person whose avatar was clicked. */
+  profile?: ProfileCard;
+}
+
+export interface ProfileCard {
+  /** Key in settings.slackAvatars. */
+  key: string;
+  name: string;
+  /** Picture the site itself gives, if any. */
+  src?: string;
+  x: number;
+  y: number;
 }
 
 export interface LightboxItem {

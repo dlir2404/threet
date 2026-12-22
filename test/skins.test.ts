@@ -65,6 +65,17 @@ describe('skin settings', () => {
     const s = normalizeSettings({ slackChannels: ['  roadmap  ', '', 123] as never, slackDMs: [] });
     expect(s.slackChannels).toEqual(['roadmap']);
     expect(s.slackDMs).toEqual([]);
-    expect(normalizeSettings().slackChannels).toEqual(['general', 'project-updates', 'planning']);
+    const defaults = normalizeSettings().slackChannels;
+    expect(defaults[0]).toBe('general');
+    expect(defaults.length).toBeGreaterThan(5);
+    expect(normalizeSettings({ slackChannels: ['general', 'project-updates', 'planning'] }).slackChannels).toEqual(defaults);
+  });
+  it('keeps only https avatar links and survives unrelated popup changes', () => {
+    const s = normalizeSettings({
+      slackAvatars: { 'voz:a': ' https://example.com/a.png ', b: 'http://example.com/b.png', c: 'javascript:alert(1)', d: 'data:image/png;base64,AA', e: 5 as never },
+    });
+    expect(s.slackAvatars).toEqual({ 'voz:a': 'https://example.com/a.png' });
+    expect(patchSettings(s, { zoom: 1.5 }).slackAvatars).toEqual(s.slackAvatars);
+    expect(normalizeSettings().slackAvatars).toEqual({});
   });
 });

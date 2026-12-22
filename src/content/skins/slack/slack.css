@@ -1,852 +1,322 @@
+/* Sizes and colours measured on the Slack web client (dark theme, December 2026). */
 .skin-slack {
   --slack-sidebar-width: 345px;
+  --slack-pane: #1a1d21;
   --slack-text: #d1d2d3;
-  --slack-muted: #9b9c9e;
-  --slack-line: #35373b;
-  --sel: #1c8fb4;
+  --slack-strong: #f8f8f8;
+  --slack-muted: #ababad;
+  --slack-icon: #b9babd;
+  --slack-line: rgba(121, 124, 129, 0.3);
+  --slack-link: #2ba5ce;
+  --slack-nav: rgba(174, 221, 236, 0.8);
+  --slack-nav-hover: rgba(216, 238, 246, 0.1);
+  --sel: #1d9bd1;
   --ink: #d1d2d3;
-  --ink2: #b4b6b8;
-  --ink3: #a0a3a6;
-  --hover: #ffffff0d;
-  font-family: Lato, 'Helvetica Neue', Arial, sans-serif;
+  --ink2: #b9babd;
+  --ink3: #9a9b9e;
+  --hover: #f8f8f80f;
+  --ui-font: 'threet Lato', Lato, 'Helvetica Neue', Arial, sans-serif;
+  font-family: var(--ui-font);
   font-size: 15px;
   color: var(--slack-text);
-  background: linear-gradient(120deg, #00344c, #021d2c);
-  --ui-font: Lato, 'Helvetica Neue', Arial, sans-serif;
+  background:
+    radial-gradient(circle, #003d61 20%, transparent 80%),
+    conic-gradient(from 45deg, #001a2d 0%, #003d61 25%, #001a2d 50%, #003d61 75%, #001a2d 100%);
 }
-.slack-icon {
-  display: block;
-  width: 20px;
-  height: 20px;
-  fill: currentColor;
-  flex: none;
-}
+.slack-icon { display: block; width: 20px; height: 20px; fill: currentColor; flex: none; }
 .slack-icon-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 28px;
-  height: 28px;
-  border-radius: 5px;
-  color: inherit;
+  display: flex; align-items: center; justify-content: center; flex: none;
+  width: 28px; height: 28px; border-radius: 8px; color: inherit;
 }
-.slack-icon-button:hover {
-  background: #ffffff13;
-}
-.skin-slack button:focus-visible {
-  outline: 2px solid #8cc8e0;
-  outline-offset: 1px;
-}
+.slack-icon-button:hover { background: var(--hover); }
+.skin-slack button:focus-visible { outline: 2px solid #1d9bd1; outline-offset: 1px; }
+
+/* ---------- Top bar ---------- */
 .slack-top {
-  height: 40px;
-  flex: none;
-  display: grid;
+  height: 40px; flex: none; display: grid; align-items: center; color: var(--slack-strong);
   grid-template-columns: calc(70px + var(--slack-sidebar-width)) minmax(180px, 42.35vw) 1fr;
-  align-items: center;
-  color: #d8e7ec;
 }
-.slack-history {
-  display: flex;
-  gap: 5px;
-  justify-content: flex-end;
-  padding-right: 10px;
-}
-.slack-history .slack-icon-button {
-  width: 28px;
-  height: 28px;
-}
+.slack-history { display: flex; gap: 4px; justify-content: flex-end; padding-right: 10px; }
+.slack-history .slack-icon-button:nth-child(2) { opacity: 0.4; }
 .slack-search {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 28px;
-  min-width: 0;
-  padding: 0 12px;
-  text-align: left;
-  border: 1px solid #7ea4b155;
-  border-radius: 6px;
-  background: #426c80;
-  color: #f8f8f8;
-  font-size: 13px;
-  box-shadow: 0 1px 1px #0002;
+  display: flex; align-items: center; gap: 8px; height: 28px; min-width: 0; padding: 0 12px;
+  text-align: left; border-radius: 6px; background: rgba(216, 238, 246, 0.35); color: var(--slack-strong); font-size: 13px;
 }
-.slack-search .slack-icon {
-  width: 16px;
-  height: 16px;
+.slack-search .slack-icon { width: 16px; height: 16px; }
+.slack-search span { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.slack-top-actions { display: flex; align-items: center; gap: 8px; padding: 0 7px 0 10px; }
+.slack-assistant, .slack-top-app {
+  display: flex; align-items: center; height: 28px; border: 1px solid rgba(216, 238, 246, 0.22); border-radius: 8px; padding: 0 3px;
 }
-.slack-search span {
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  overflow: hidden;
-}
-.slack-top-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 14px;
-  padding: 0 10px;
-}
-.slack-assistant {
-  display: flex;
-  border: 1px solid #8fb5c366;
-  border-radius: 6px;
-  padding: 3px 8px;
-}
-.slack-layout {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  padding: 0 4px 2px 0;
-}
+.slack-top-app { margin-left: auto; gap: 4px; }
+.slack-top-app .slack-icon + .slack-icon { width: 16px; height: 16px; }
+
+/* ---------- Workspace rail ---------- */
+.slack-layout { flex: 1; min-height: 0; display: flex; padding: 0 5px 5px 0; }
 .slack-rail {
-  width: 70px;
-  flex: none;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  gap: 11px;
-  padding: 8px 8px 12px;
-  color: #f4f7f8;
-  overflow: auto;
-  scrollbar-width: none;
+  width: 70px; flex: none; display: flex; align-items: center; flex-direction: column;
+  padding: 8px 9px 20px; color: var(--slack-strong); overflow: auto; scrollbar-width: none;
 }
 .workspace-mark {
-  display: flex;
-  width: 36px;
-  height: 36px;
-  align-items: center;
-  justify-content: center;
-  font-size: 25px;
-  font-weight: 800;
-  background: #e7f3fa;
-  color: #087ca3;
-  border-radius: 8px;
-  margin-bottom: 10px;
+  display: flex; width: 36px; height: 36px; flex: none; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 900; background: #e7f3fa; color: #036696; border-radius: 8px; margin-bottom: 19px;
 }
-.slack-rail-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  flex: none;
-  min-height: 56px;
-}
+.slack-rail-item { display: flex; flex-direction: column; align-items: center; flex: none; width: 52px; height: 68px; padding-top: 8px; }
 .slack-rail-item > span {
-  width: 36px;
-  height: 34px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9px;
+  position: relative; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 8px;
 }
-.slack-rail-item .slack-icon {
-  width: 24px;
-  height: 24px;
+.slack-rail-item.active > span, .slack-rail-item:hover > span { background: rgba(216, 238, 246, 0.25); }
+.slack-rail-item small { font-size: 11px; font-weight: 700; line-height: 12px; margin-top: 4px; white-space: nowrap; }
+.slack-dot { position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: #58bdde; }
+.slack-count {
+  position: absolute; top: -4px; right: -6px; min-width: 16px; height: 16px; border-radius: 8px; padding: 0 4px;
+  background: #58bdde; color: #001a2d; font: 700 10px/16px var(--ui-font); text-align: center;
 }
-.slack-rail-item.active > span {
-  background: #416d80;
-}
-.slack-rail-item small {
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 15px;
-}
-.slack-rail-bottom {
-  margin-top: auto;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  gap: 14px;
-  padding-top: 10px;
-}
+.slack-rail-bottom { margin-top: auto; display: flex; align-items: center; flex-direction: column; gap: 16px; padding-top: 10px; }
 .slack-rail-bottom > span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 32px;
-  color: #91b9c7;
-}
-.slack-rail-add {
-  border-radius: 50%;
-  background: #376071;
+  display: flex; align-items: center; justify-content: center; width: 36px; height: 36px;
+  border-radius: 50%; color: var(--slack-nav); background: rgba(216, 238, 246, 0.25);
 }
 .slack-self {
-  width: 36px;
-  height: 36px;
-  position: relative;
-  background: #3a7976;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 7px;
-  font-weight: 700;
+  width: 36px; height: 36px; position: relative;
 }
 .slack-self i {
-  position: absolute;
-  right: -3px;
-  bottom: -2px;
-  border-radius: 50%;
-  background: #2bac76;
-  border: 3px solid #073042;
-  width: 12px;
-  height: 12px;
-}
-.slack-sidebar {
-  width: var(--slack-sidebar-width);
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  background: #0b222e;
-  border: 1px solid #35505e;
-  border-right-color: #34434c;
-  border-radius: 8px 0 0 8px;
-  color: #87b3c3;
-  overflow: hidden;
-}
-.workspace-heading {
-  height: 55px;
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 0 12px 0 10px;
-  color: #f8f8f8;
-  font-size: 18px;
-  font-weight: 700;
-}
-.workspace-heading .skin-title {
-  padding: 4px 5px;
-  min-width: 0;
-  width: 130px;
-  flex: 1;
-  text-overflow: ellipsis;
-}
-.workspace-heading > .slack-icon {
-  width: 13px;
-  height: 13px;
-  margin-right: auto;
-}
-.workspace-heading .slack-icon-button {
-  color: #8ab2c1;
-}
-.workspace-heading .skin-title:focus {
-  background: #0c1c25;
-  color: #fff;
-  border-color: #80b5cb;
-}
-.slack-sidebar-search {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  border: 1px solid #3b4d55;
-  border-radius: 6px;
-  background: #0b1c25;
-  color: #9dc1cf;
-  height: 28px;
-  margin: 2px 8px 10px;
-  padding: 0 8px;
-  text-align: left;
-  font-size: 13px;
-}
-.slack-sidebar-search .slack-icon {
-  width: 16px;
-  height: 16px;
-}
-.slack-sidebar-scroll {
-  overflow: auto;
-  flex: 1;
-  min-height: 0;
-  scrollbar-width: thin;
-  scrollbar-color: #38505b transparent;
-}
-.slack-tools {
-  padding: 0 8px 12px;
-  margin: 0 12px 10px;
-  border-bottom: 1px solid #2a414b;
-}
-.slack-tools > div,
-.slack-tools > button {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  height: 28px;
-  text-align: left;
-  font-size: 15px;
-}
-.slack-tools .slack-icon {
-  width: 16px;
-  height: 16px;
-}
-.slack-tools-strong {
-  color: #f2f7f9;
-  font-weight: 700;
-}
-.slack-badge {
-  margin-left: auto;
-  background: #4eb6d4;
-  color: #072a38;
-  border-radius: 10px;
-  padding: 0 7px;
-  font-size: 12px;
-  line-height: 18px;
-}
-.slack-sidebar-section {
-  margin-bottom: 20px;
-}
-.slack-section-label {
-  height: 28px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 16px;
-  font-size: 15px;
-}
-.slack-section-label .slack-icon {
-  width: 15px;
-  height: 15px;
-}
-.slack-channel {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  height: 28px;
-  line-height: 28px;
-  text-align: left;
-  margin: 0 8px;
-  padding: 0 8px 0 24px;
-  border-radius: 6px;
-  width: calc(100% - 16px);
-  font-size: 15px;
-  color: inherit;
-}
-.slack-channel > span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.slack-channel .slack-icon {
-  width: 16px;
-  height: 16px;
-}
-.slack-channel.on {
-  background: #00638c;
-  color: #d8edf7;
-}
-.slack-channel:hover {
-  background: #1a3847;
-}
-.slack-channel.on:hover {
-  background: #006e98;
-}
-.slack-dm {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 28px;
-  padding: 0 32px;
-  font-size: 15px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.slack-dm i {
-  width: 9px;
-  height: 9px;
-  flex: none;
-  border-radius: 50%;
-  background: #51ad8d;
-}
-.slack-sidebar-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 34px;
-  padding: 0 12px;
-  color: #8ab3c3;
-  font-size: 12px;
-  border-top: 1px solid #ffffff08;
-}
-.slack-sidebar-bottom .skin-switch {
-  font-size: 12px;
-}
-.slack-main {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
-  background: #1a1d21;
-  border: 1px solid #35434c;
-  border-left: 0;
-  border-radius: 0 8px 8px 0;
-  overflow: hidden;
-}
-.slack-channel-head {
-  height: 49px;
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 0 12px 0 18px;
-}
-.slack-head-section {
-  color: #a9abad;
-}
-.slack-channel-head > b {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 18px;
-  font-weight: 700;
-  min-width: 0;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  overflow: hidden;
-}
-.slack-channel-head > b > .slack-icon {
-  width: 19px;
-  height: 19px;
-}
-.slack-parent-channel {
-  font-size: 13px;
-  color: var(--slack-muted);
-  white-space: nowrap;
-}
-.slack-channel-actions {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: #b7b9bc;
-}
-.slack-members {
-  display: flex;
-  gap: 4px;
-  align-items: center;
-  font-size: 13px;
-  margin-right: 3px;
-}
-.slack-channel-tabs {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  height: 38px;
-  flex: none;
-  padding: 0 16px;
-  border-bottom: 1px solid #303236;
-  font-size: 13px;
-  color: #a9aaad;
-}
-.slack-channel-tabs > b,
-.slack-channel-tabs > span {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  white-space: nowrap;
-}
-.slack-channel-tabs > b {
-  color: #f8f8f8;
-  height: 100%;
-  border-bottom: 2px solid #b6d5df;
-  font-weight: 700;
-}
-.slack-channel-tabs .slack-icon {
-  width: 16px;
-  height: 16px;
-}
-.slack-channel-tabs > .slack-icon {
-  width: 20px;
-  height: 20px;
-}
-.slack-scroller {
-  padding: 5px 0 12px;
-  overflow-anchor: none;
-  scrollbar-width: thin;
-  scrollbar-color: #64676a transparent;
-  color: #d1d2d3;
-  line-height: 1.5;
-}
-.slack-date {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: sticky;
-  top: 2px;
-  z-index: 2;
-  height: 37px;
-  margin: 0 0 10px;
-  pointer-events: none;
-}
-.slack-date > span {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  background: #1a1d21;
-  border: 1px solid #36383c;
-  border-radius: 18px;
-  padding: 3px 12px;
-  font-size: 13px;
-  line-height: 22px;
-  box-shadow: 0 1px 2px #0002;
-}
-.slack-date .slack-icon {
-  width: 12px;
-  height: 12px;
-}
-.slack-message {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 6px 20px;
-  line-height: 1.5;
-}
-.slack-message:hover {
-  background: #222529;
-}
-.skin-slack .slack-message.selected {
-  box-shadow: inset 2px 0 #32667b;
-  background: #202428;
-}
-.skin-slack .slack-message.found {
-  background: #4b4123;
-  box-shadow: inset 2px 0 #d1b85b;
-}
-.slack-avatar {
-  width: 36px;
-  height: 36px;
-  flex: none;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  font-weight: 700;
-  overflow: hidden;
-  margin-top: 1px;
-}
-.slack-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.slack-avatar-space {
-  width: 36px;
-  flex: none;
-}
-.slack-message-main {
-  flex: 1;
-  min-width: 0;
-}
-.slack-byline {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  line-height: 20px;
-  margin-bottom: 0;
-}
-.slack-byline b {
-  font-size: 1em;
-  font-weight: 700;
-  color: #f8f8f8;
-}
-.slack-byline time,
-.slack-byline small {
-  font-size: 12px;
-  font-weight: 400;
-  color: #9c9da0;
-}
-.slack-post-title {
-  display: block;
-  margin: 2px 0 4px;
-  color: #e8e9ea;
-}
-.slack-message.collapsed {
-  padding-top: 0;
-  padding-bottom: 3px;
-}
-.slack-message .post-body {
-  line-height: 1.5;
-}
-.slack-message .post-media {
-  margin: 8px 0 4px;
-  gap: 8px;
-}
-.slack-message .post-media img {
-  max-height: 260px;
-  border-radius: 7px;
-  border: 1px solid #46484b;
-}
-.slack-message .post-media button {
-  max-width: min(520px, 100%);
-}
-.slack-message .post-media span {
-  font-size: 12px;
-  color: #bfc4c8;
-}
-.slack-message .qblock {
-  background: #ffffff04;
-  border-left: 3px solid #56585b;
-  color: #bfc1c4;
-  border-radius: 0;
-  padding: 2px 12px;
-  margin: 5px 0;
-}
-.slack-message .post-link {
-  color: #1d9bd1;
-  text-decoration: none;
-}
-.slack-message .post-link:hover {
-  text-decoration: underline;
-}
-.slack-replies {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: #22a9d6;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 20px;
-  margin-top: 5px;
-}
-.slack-reply-glyph {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  background: #153d4d;
-  border: 1px solid #376373;
-  border-radius: 5px;
-}
-.slack-reply-glyph .slack-icon {
-  width: 14px;
-  height: 14px;
-}
-.slack-replies:hover > span:last-child {
-  text-decoration: underline;
-}
-.slack-reply-divider {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 16px 20px 8px;
-  font-size: 13px;
-  color: #a5a7a9;
-}
-.slack-reply-divider:after {
-  content: '';
-  height: 1px;
-  background: #35373b;
-  flex: 1;
-}
-.slack-pager {
-  padding: 4px 18px;
-  display: flex;
-  justify-content: flex-end;
-}
-.skin-slack .reader-load {
-  border-color: #42464a;
-  color: #aeb5bb;
-  font-size: 13px;
-}
-.slack-composer {
-  flex: none;
-  border: 1px solid #606367;
-  background: #202327;
-  border-radius: 8px;
-  margin: 8px 20px 0;
-  overflow: hidden;
-  color: #b6b7ba;
-}
-.slack-formatting {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  height: 36px;
-  padding: 0 10px;
-}
-.slack-formatting > span {
-  display: flex;
-}
-.slack-formatting .slack-icon {
-  width: 18px;
-  height: 18px;
-}
-.slack-format-separator {
-  border-left: 1px solid #484a4d;
-  padding-left: 12px;
-}
-.slack-composer-placeholder {
-  height: 41px;
-  padding: 6px 11px;
-  color: #919395;
-  font-size: 15px;
-}
-.slack-compose-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  height: 39px;
-  padding: 0 12px 5px;
-}
-.slack-compose-actions > .slack-icon {
-  width: 18px;
-  height: 18px;
-}
-.slack-compose-actions > i,
-.slack-send > i {
-  width: 1px;
-  height: 18px;
-  background: #44474a;
-  margin: 0 1px;
-}
-.slack-attach {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #33363a;
-  border-radius: 50%;
-  width: 28px;
-  height: 28px;
-  margin-left: -3px;
-}
-.slack-send {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: #676b70;
-}
-.slack-send .slack-icon {
-  width: 18px;
-  height: 18px;
-}
-.slack-send .slack-icon:last-child {
-  width: 12px;
-  height: 12px;
-}
-.slack-composer-hint {
-  height: 24px;
-  flex: none;
-  padding: 4px 22px;
-  text-align: right;
-  font-size: 10px;
-  line-height: 16px;
-  color: #777c81;
-}
-.slack-composer-hint > span {
-  padding: 0 4px;
-}
-/* Shared overlays keep their light surfaces; scope readable colors to those surfaces. */
-.skin-slack .findbar,
-.skin-slack .menu,
-.skin-slack .dialog {
-  --ink: #1f1f1f;
-  --ink2: #444746;
-  --ink3: #5f6368;
-  color: #1f1f1f;
-}
-@media (max-width: 1100px) {
-  .skin-slack {
-    --slack-sidebar-width: 270px;
-  }
-  .slack-channel-actions {
-    gap: 1px;
-  }
-  .slack-channel-actions .slack-icon-button:nth-child(2) {
-    display: none;
-  }
-}
-@media (max-width: 800px) {
-  .skin-slack {
-    --slack-sidebar-width: 220px;
-  }
-  .slack-top {
-    grid-template-columns: calc(70px + var(--slack-sidebar-width)) minmax(140px, 1fr) 45px;
-  }
-  .slack-assistant {
-    display: none;
-  }
-  .slack-channel-tabs {
-    gap: 12px;
-  }
-  .slack-channel-tabs > span:nth-child(2) {
-    display: none;
-  }
-  .slack-channel-actions .slack-icon-button:nth-child(3),
-  .slack-members {
-    display: none;
-  }
-}
-@media (max-width: 600px) {
-  .skin-slack {
-    --slack-sidebar-width: 160px;
-  }
-  .slack-rail {
-    display: none;
-  }
-  .slack-top {
-    grid-template-columns: var(--slack-sidebar-width) minmax(120px, 1fr) 35px;
-  }
-  .slack-layout {
-    padding-left: 3px;
-  }
-  .workspace-heading .slack-icon-button {
-    display: none;
-  }
-  .slack-channel-head {
-    padding-left: 10px;
-    gap: 6px;
-  }
-  .slack-head-section {
-    display: none;
-  }
-  .slack-message {
-    padding-left: 12px;
-    padding-right: 12px;
-  }
-  .slack-composer {
-    margin-left: 10px;
-    margin-right: 10px;
-  }
-  .slack-formatting {
-    gap: 8px;
-  }
-  .slack-format-separator {
-    padding-left: 8px;
-  }
-  .slack-formatting > span:last-child {
-    display: none;
-  }
-  .slack-parent-channel {
-    display: none;
-  }
-  .slack-compose-actions {
-    gap: 8px;
-  }
-  .slack-compose-actions > .slack-icon:nth-last-child(2) {
-    display: none;
-  }
+  position: absolute; right: -4px; bottom: -4px; border-radius: 50%; background: #3daa7c; border: 3px solid #002740; width: 14px; height: 14px;
 }
 
-.slack-workspace-settings .skin-switch {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  color: #8ab2c1;
+/* ---------- Sidebar ---------- */
+.slack-sidebar {
+  position: relative; width: var(--slack-sidebar-width); flex: none; display: flex; flex-direction: column; min-height: 0;
+  background: rgba(16, 18, 20, 0.6); border: 1px solid var(--slack-line); border-radius: 8px 0 0 8px; color: var(--slack-nav); overflow: hidden;
+}
+.workspace-heading {
+  height: 49px; flex: none; display: flex; align-items: center; gap: 4px; padding: 0 8px 0 11px;
+  color: var(--slack-strong); font-size: 18px; font-weight: 900;
+}
+.workspace-heading .skin-title {
+  field-sizing: content; flex: 0 1 auto; min-width: 20px; padding: 2px 4px; text-overflow: ellipsis; font-weight: 900;
+}
+.workspace-heading .skin-title:focus { background: #0c1c25; color: #fff; }
+.workspace-heading > .slack-icon { width: 16px; height: 16px; margin-right: auto; margin-left: -4px; }
+.workspace-heading .slack-icon-button, .slack-workspace-settings .skin-switch { color: var(--slack-nav); }
+.slack-workspace-settings .skin-switch { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border-radius: 8px; }
+.slack-workspace-settings .slack-icon, .workspace-heading .slack-icon-button .slack-icon { width: 18px; height: 18px; }
+.slack-sidebar-search {
+  flex: none; display: flex; align-items: center; gap: 4px; height: 28px; margin: 8px 8px 4px; padding: 0 5px; text-align: left;
+  border: 1px solid rgba(216, 238, 246, 0.22); border-radius: 8px; background: rgba(16, 18, 20, 0.6); color: var(--slack-nav); font-size: 13px;
+}
+.slack-sidebar-search .slack-icon { width: 16px; height: 16px; color: var(--slack-strong); }
+.slack-sidebar-scroll {
+  overflow: auto; flex: 1; min-height: 0; padding: 6px 0 44px; scrollbar-width: thin; scrollbar-color: transparent transparent;
+}
+.slack-sidebar-scroll:hover { scrollbar-color: rgba(216, 238, 246, 0.25) transparent; }
+.slack-tools { padding-bottom: 12px; margin: 0 8px 11px; border-bottom: 1px solid rgba(216, 238, 246, 0.13); }
+.slack-tools > div, .slack-tools > button, .slack-section-label, .slack-sidebar-search { white-space: nowrap; overflow: hidden; }
+.slack-tools > div, .slack-tools > button {
+  display: flex; align-items: center; gap: 8px; width: 100%; height: 28px; padding: 0 8px; border-radius: 6px; text-align: left;
+}
+.slack-tools > :hover, .slack-channel:hover, .slack-section-label:hover { background: var(--slack-nav-hover); }
+.slack-tools .slack-icon, .slack-channel > .slack-icon, .slack-section-label .slack-icon { width: 16px; height: 16px; }
+.slack-tools-strong { color: var(--slack-strong); font-weight: 900; }
+.slack-drafts { margin-left: auto; display: flex; align-items: center; gap: 3px; font-size: 13px; }
+.slack-tools .slack-drafts .slack-icon { width: 14px; height: 14px; }
+.slack-sidebar-section { margin-bottom: 10px; }
+.slack-section-label { height: 28px; display: flex; align-items: center; gap: 8px; margin: 0 8px; padding: 0 8px; border-radius: 6px; }
+.slack-channel {
+  display: flex; align-items: center; gap: 8px; height: 28px; line-height: 28px; text-align: left; margin: 0 8px; padding: 0 8px 0 24px;
+  border-radius: 6px; width: calc(100% - 16px); color: inherit;
+}
+.slack-channel > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slack-channel.unread { color: var(--slack-strong); font-weight: 900; }
+.slack-channel.open { color: var(--slack-strong); }
+.slack-channel.on, .slack-channel.on:hover { background: #036696; color: #d8eef6; }
+.slack-dm-face { position: relative; flex: none; }
+.slack-dm-face .slack-avatar.small { width: 16px; height: 16px; }
+.slack-dm-face i {
+  position: absolute; right: -4px; bottom: -4px; width: 11px; height: 11px; border-radius: 50%; background: #3daa7c; border: 2px solid #0a1c28;
+}
+.slack-dm-face i.away { background: #0a1c28; box-shadow: inset 0 0 0 1.5px var(--slack-nav); }
+.slack-more-unreads {
+  position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 5px; height: 28px;
+  padding: 0 14px 0 10px; border-radius: 14px; background: #003d61; color: var(--slack-strong); font-size: 13px; font-weight: 700;
+  box-shadow: 0 1px 3px #0006; border: 1px solid rgba(216, 238, 246, 0.13); white-space: nowrap;
+}
+.slack-more-unreads .slack-icon { width: 14px; height: 14px; transform: rotate(-90deg); }
+
+/* ---------- Channel ---------- */
+.slack-main {
+  display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; background: var(--slack-pane);
+  border: 1px solid var(--slack-line); border-left: 0; border-radius: 0 8px 8px 0; overflow: hidden;
+}
+.slack-channel-head { height: 49px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 20px; }
+.slack-head-section { color: var(--slack-icon); }
+.slack-channel-head > b {
+  display: flex; align-items: center; gap: 2px; padding: 0 6px; font-size: 18px; font-weight: 900; min-width: 0; white-space: nowrap; overflow: hidden;
+}
+.slack-channel-head > b > .slack-icon { width: 18px; height: 18px; }
+.slack-channel-actions { margin-left: auto; display: flex; align-items: center; gap: 6px; color: var(--slack-icon); }
+.slack-members, .slack-huddle { display: flex; gap: 4px; align-items: center; font-size: 13px; font-weight: 700; padding: 0 4px; }
+.slack-members .slack-icon, .slack-huddle .slack-icon { width: 18px; height: 18px; }
+.slack-huddle .slack-icon + .slack-icon { width: 14px; height: 14px; }
+.slack-channel-tabs {
+  display: flex; align-items: center; gap: 8px; height: 38px; flex: none; padding: 0 16px;
+  border-bottom: 1px solid var(--slack-line); font-size: 13px; font-weight: 700; color: var(--slack-icon);
+}
+.slack-channel-tabs > b, .slack-channel-tabs > span { display: flex; align-items: center; gap: 4px; height: 100%; padding: 0 8px; white-space: nowrap; }
+.slack-channel-tabs > b { color: var(--slack-strong); box-shadow: inset 0 -2px #aeddec; }
+.slack-channel-tabs .slack-icon { width: 16px; height: 16px; }
+.slack-channel-tabs > .slack-icon { width: 18px; height: 18px; }
+.slack-panes { flex: 1; min-height: 0; display: flex; container-type: inline-size; }
+.slack-primary, .slack-flexpane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.slack-primary { flex: 1; }
+.slack-flexpane { width: clamp(360px, 42%, 620px); flex: none; border-left: 1px solid var(--slack-line); }
+.slack-flexpane:only-child { width: 100%; border-left: 0; }
+.slack-flexpane > header {
+  height: 49px; flex: none; display: flex; align-items: center; gap: 4px; padding: 0 12px 0 16px; border-bottom: 1px solid var(--slack-line); color: var(--slack-icon);
+}
+.slack-flexpane > header b { margin-right: auto; font-size: 16px; font-weight: 900; color: var(--slack-text); }
+.slack-flexpane > header .slack-icon { width: 18px; height: 18px; }
+@container (max-width: 760px) {
+  .with-thread > .slack-primary { display: none; }
+  .slack-flexpane { width: 100%; border-left: 0; }
+}
+
+/* ---------- Messages ---------- */
+.slack-scroller {
+  flex: 1; min-width: 0; overflow: auto; position: relative; outline: none; padding: 0 0 12px; overflow-anchor: none;
+  scrollbar-width: thin; scrollbar-color: #565856 transparent; line-height: 1.5;
+}
+.slack-date { position: sticky; top: 0; z-index: 2; display: flex; justify-content: center; padding: 8px 0; pointer-events: none; }
+section + section > .slack-date { margin-top: 8px; }
+.slack-date::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--slack-line); z-index: -1; }
+section:first-child > .slack-date::before { display: none; }
+.slack-date > span {
+  display: flex; align-items: center; gap: 4px; height: 28px; padding: 0 10px 0 16px; background: var(--slack-pane);
+  border: 1px solid var(--slack-line); border-radius: 24px; font-size: 13px; font-weight: 700; color: var(--slack-strong);
+}
+.slack-date .slack-icon { width: 14px; height: 14px; }
+.slack-message { position: relative; display: flex; align-items: flex-start; gap: 8px; padding: 8px 20px 8px 16px; }
+.slack-message:hover, .skin-slack .slack-message.selected { background: #222529; }
+.skin-slack .slack-message.selected { box-shadow: none; }
+.skin-slack .slack-message.found { background: #4b4123; box-shadow: none; }
+.slack-message.collapsed { padding-top: 4px; padding-bottom: 4px; }
+.slack-avatar {
+  width: 36px; height: 36px; flex: none; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+button.slack-avatar:hover { filter: brightness(0.85); }
+.slack-avatar svg { width: 100%; height: 100%; }
+.slack-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.slack-avatar.small { width: 24px; height: 24px; border-radius: 4px; }
+.slack-avatar-space { width: 36px; flex: none; font-size: 11px; line-height: 22px; text-align: right; color: var(--slack-muted); visibility: hidden; }
+.slack-message:hover .slack-avatar-space { visibility: visible; }
+.slack-message-main { flex: 1; min-width: 0; margin-top: -3px; }
+.slack-message.collapsed .slack-message-main { margin-top: 0; }
+.slack-byline { display: flex; align-items: baseline; gap: 6px; line-height: 1.46668; min-width: 0; }
+.slack-byline b { font-size: 1em; font-weight: 900; color: var(--slack-strong); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slack-byline time, .slack-byline small { font-size: 12px; font-weight: 400; color: var(--slack-muted); white-space: nowrap; }
+.slack-post-title { display: block; font-weight: 700; color: var(--slack-text); user-select: text; }
+.slack-message .post-body { line-height: 1.5; }
+.slack-mention { background: rgba(3, 102, 150, 0.25); color: var(--slack-link); border-radius: 2px; padding: 0 2px 1px; }
+.slack-link { color: var(--slack-link); text-decoration: none; }
+.slack-link:hover { text-decoration: underline; }
+.slack-message .post-media { margin: 0 0 4px; gap: 8px; }
+.slack-message .post-media::before { content: 'image.png  ▾'; flex: 0 0 100%; font-size: 13px; line-height: 20px; margin-bottom: -6px; color: rgba(232, 232, 232, 0.7); }
+.slack-message .post-media img { max-height: 260px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(232, 232, 232, 0.13); }
+.slack-message .post-media button { max-width: min(460px, 100%); }
+.slack-message .post-media span { font-size: 12px; color: var(--slack-icon); }
+.slack-message .qblock { background: none; border-left: 4px solid #565856; color: var(--slack-text); padding: 0 12px; margin: 4px 0; }
+.slack-message .post-link {
+  display: block; width: fit-content; max-width: min(600px, 100%); margin: 6px 0 4px; padding: 14px 12px;
+  border: 1px solid var(--slack-line); border-radius: 12px; color: var(--slack-strong); font-weight: 700; text-decoration: none;
+}
+.slack-reactions { display: flex; gap: 4px; margin: 6px 0 2px; }
+.slack-reactions > span { display: flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 12px; background: #f8f8f80f; color: var(--slack-strong); font-size: 12px; }
+.slack-reactions .slack-icon { width: 18px; height: 18px; color: #9a9b9e; }
+.slack-replies {
+  display: flex; align-items: center; gap: 4px; width: 100%; max-width: 600px; height: 34px; margin: 2px 0 -2px -5px; padding: 0 4px;
+  border: 1px solid transparent; border-radius: 6px; font-size: 13px; text-align: left; color: var(--slack-icon);
+}
+.slack-replies b { color: var(--slack-link); font-weight: 700; padding: 0 4px; }
+.slack-replies > span:last-child { visibility: hidden; }
+.slack-replies:hover { background: var(--slack-pane); border-color: var(--slack-line); }
+.slack-replies:hover > span:last-child { visibility: visible; }
+.slack-hover-actions {
+  display: none; position: absolute; top: -16px; right: 16px; z-index: 1; align-items: center; gap: 14px; height: 36px; padding: 0 9px;
+  background: var(--slack-pane); border: 1px solid var(--slack-line); border-radius: 12px; color: var(--slack-icon); pointer-events: none;
+}
+.slack-message:hover .slack-hover-actions { display: flex; }
+.slack-hover-actions .slack-icon { width: 18px; height: 18px; }
+.slack-reply-divider { display: flex; align-items: center; gap: 12px; margin: 8px 20px 8px 16px; font-size: 13px; line-height: 16px; color: var(--slack-icon); }
+.slack-reply-divider::after { content: ''; flex: 1; border-top: 1px solid var(--slack-line); }
+.slack-pager { padding: 4px 18px 0; display: flex; justify-content: flex-end; }
+.skin-slack .reader-load { border-color: var(--slack-line); color: var(--slack-icon); font-size: 13px; border-radius: 8px; padding: 6px 12px; margin: 12px 16px; }
+
+/* ---------- Composer ---------- */
+.slack-composer { flex: none; background: #212428; border: 1px solid #565856; border-radius: 8px; margin: 0 20px 24px; overflow: hidden; color: var(--slack-icon); }
+.slack-flexpane .slack-composer { margin: 0 16px 24px; }
+.slack-formatting, .slack-compose-actions { display: flex; align-items: center; gap: 4px; padding: 0 5px; overflow: hidden; }
+.slack-formatting { height: 38px; }
+.slack-composer.dim .slack-formatting { opacity: 0.35; }
+.slack-formatting > span, .slack-compose-actions > span { display: flex; align-items: center; justify-content: center; flex: none; min-width: 28px; height: 28px; }
+.slack-composer .slack-icon { width: 18px; height: 18px; }
+.slack-formatting > span .slack-icon + .slack-icon, .slack-composer .slack-send-options .slack-icon { width: 14px; height: 14px; margin-left: 2px; }
+.slack-formatting > i, .slack-compose-actions > i { width: 1px; height: 20px; flex: none; margin: 0 3px; background: var(--slack-line); }
+.slack-composer-placeholder { display: flex; align-items: center; height: 39px; padding: 0 12px; color: #9a9b9e; white-space: nowrap; overflow: hidden; }
+.slack-composer-placeholder .slack-icon { width: 15px; height: 15px; margin-left: 4px; }
+.slack-broadcast { display: flex; align-items: center; height: 25px; padding: 0 12px; font-size: 12px; color: rgba(232, 232, 232, 0.7); white-space: nowrap; }
+.slack-broadcast i { width: 13px; height: 13px; margin: 0 12px 0 2px; border: 1px solid #797c81; border-radius: 3px; }
+.slack-broadcast .slack-icon { width: 13px; height: 13px; margin: 0 1px 0 4px; }
+.slack-compose-actions { height: 43px; }
+.slack-compose-actions > .slack-attach { background: #f8f8f80f; border-radius: 50%; margin-right: 2px; }
+.slack-formatting-on .slack-icon { padding-bottom: 1px; border-bottom: 1px solid currentColor; }
+.slack-compose-actions > .slack-send { margin-left: auto; opacity: 0.4; }
+.slack-compose-actions > .slack-send-options { opacity: 0.4; min-width: 24px; }
+
+/* ---------- Profile card ---------- */
+.slack-profile-scrim { position: absolute; inset: 0; z-index: 45; }
+.slack-profile {
+  position: absolute; width: 320px; padding: 16px; background: #222529; color: var(--slack-text); border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(232, 232, 232, 0.13), 0 8px 24px #000a; font-size: 13px;
+}
+.slack-profile-who { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.slack-profile-who .slack-avatar { width: 72px; height: 72px; border-radius: 12px; }
+.slack-profile-who b { font-size: 18px; font-weight: 900; color: var(--slack-strong); overflow-wrap: anywhere; min-width: 0; }
+.slack-profile label { display: block; font-weight: 700; margin-bottom: 6px; }
+.slack-profile input {
+  width: 100%; height: 34px; padding: 0 10px; border: 1px solid #565856; border-radius: 8px; background: #1a1d21; color: var(--slack-strong);
+  outline: none; user-select: text;
+}
+.slack-profile input:focus { border-color: #1d9bd1; box-shadow: 0 0 0 3px rgba(29, 155, 209, 0.3); }
+.slack-profile p { margin: 6px 0 0; min-height: 18px; line-height: 18px; color: var(--slack-muted); }
+.slack-profile p.err { color: #f2828d; }
+.slack-profile-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+.slack-profile-foot button { height: 32px; padding: 0 12px; border: 1px solid #565856; border-radius: 8px; font-weight: 700; }
+.slack-profile-foot button:hover { background: var(--hover); }
+.slack-profile-foot button.primary { background: #007a5a; border-color: #007a5a; color: #fff; }
+.slack-profile-foot button:disabled { opacity: 0.45; pointer-events: none; }
+
+/* ---------- Shared overlays in Slack's dark surfaces; dialogs stay light. ---------- */
+.skin-slack .menu, .skin-slack .findbar { background: #222529; box-shadow: 0 0 0 1px rgba(232, 232, 232, 0.13), 0 4px 12px #000a; border-radius: 8px; }
+.skin-slack .menu .it:hover { background: #1264a3; color: #fff; }
+.skin-slack .menu .hr { background: var(--slack-line); }
+.skin-slack .findbar.site .fb-field { border-color: #565856; }
+.skin-slack .dialog { --ink: #1f1f1f; --ink2: #444746; --ink3: #5f6368; color: #1f1f1f; }
+
+@media (max-width: 1100px) {
+  .skin-slack { --slack-sidebar-width: 270px; }
+}
+@media (max-width: 800px) {
+  .skin-slack { --slack-sidebar-width: 220px; }
+  .slack-top { grid-template-columns: calc(70px + var(--slack-sidebar-width)) minmax(140px, 1fr) auto; }
+  .slack-assistant, .slack-top-app, .slack-members, .slack-huddle { display: none; }
+  .slack-channel-tabs > span:nth-child(2) { display: none; }
 }
 @media (max-width: 600px) {
-  .slack-workspace-settings {
-    display: none;
-  }
+  .skin-slack { --slack-sidebar-width: 160px; }
+  .slack-rail, .workspace-heading .slack-icon-button, .slack-head-section, .slack-history, .slack-formatting > :nth-child(n + 10) { display: none; }
+  .slack-top { grid-template-columns: minmax(120px, 1fr) auto; padding-left: 4px; }
+  .slack-layout { padding-left: 3px; }
+  .slack-composer { margin: 0 10px 10px; }
+  .slack-channel-tabs { padding: 0 4px; gap: 0; }
 }

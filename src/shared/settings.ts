@@ -7,6 +7,8 @@ export interface Settings {
   skinTitles: Record<SkinId, string>;
   slackChannels: string[];
   slackDMs: string[];
+  /** Profile pictures picked by the user: image URL per person, keyed as in skins/slack/avatars.ts. */
+  slackAvatars: Record<string, string>;
   formulaExpanded: boolean;
   showPreviews: boolean;
   /** Column widths, keyed "<site>.<column>". */
@@ -24,12 +26,27 @@ export interface Settings {
   skipVersion: string;
 }
 
+/** Defaults of the first Slack skin; settings still holding them get the current list. */
+const OLD_CHANNELS = 'general,project-updates,planning';
+
 export const DEFAULT_SETTINGS: Settings = {
   enabled: true,
   skin: 'sheets',
   skinTitles: defaultTitles(),
-  slackChannels: ['general', 'project-updates', 'planning'],
+  slackChannels: [
+    'general',
+    'project-updates',
+    'planning',
+    'leads-private',
+    'announcements',
+    'design-review',
+    'engineering',
+    'help-desk',
+    'random',
+    'release-notes',
+  ],
   slackDMs: ['Alex Morgan', 'Sam Taylor', 'Jordan Lee'],
+  slackAvatars: {},
   title: 'Q4 Planning - Tracker',
   formulaExpanded: false,
   showPreviews: true,
@@ -41,6 +58,17 @@ export const DEFAULT_SETTINGS: Settings = {
   updateSnoozeUntil: 0,
   skipVersion: '',
 };
+
+/** A usable picture link, or undefined. Only https: the supported sites block plain-http images. */
+export function avatarUrl(v: unknown): string | undefined {
+  if (typeof v !== 'string' || v.length > 2048) return undefined;
+  try {
+    const u = new URL(v.trim());
+    return u.protocol === 'https:' && !u.username && !u.password ? u.href : undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 /** Normalize old settings without dropping unrelated preferences. */
 export function normalizeSettings(saved: Partial<Settings> = {}): Settings {
@@ -71,8 +99,14 @@ export function normalizeSettings(saved: Partial<Settings> = {}): Settings {
     title: titles.sheets,
     colTitles: prefix(saved.colTitles),
     colWidths: prefix(saved.colWidths),
-    slackChannels: names(saved.slackChannels, DEFAULT_SETTINGS.slackChannels),
+    slackChannels: names(String(saved.slackChannels) === OLD_CHANNELS ? undefined : saved.slackChannels, DEFAULT_SETTINGS.slackChannels),
     slackDMs: names(saved.slackDMs, DEFAULT_SETTINGS.slackDMs),
+    slackAvatars: Object.fromEntries(
+      Object.entries(saved.slackAvatars ?? {}).flatMap(([k, v]) => {
+        const url = avatarUrl(v);
+        return url ? [[k, url]] : [];
+      }),
+    ),
   };
 }
 

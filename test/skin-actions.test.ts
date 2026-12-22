@@ -96,4 +96,14 @@ describe('skin interaction invariants', () => {
     expect(store.state.settings.skinTitles.slack).toBe('Example Team');
     expect(store.state.settings.skinTitles.sheets).toBe('Q4 Planning - Tracker');
   });
+  it('sets and removes a picture, and Escape closes the profile card before the boss key', () => {
+    actions.setAvatar('threads:Example', 'https://example.com/a.png');
+    expect(store.state.settings.slackAvatars).toEqual({ 'threads:Example': 'https://example.com/a.png' });
+    actions.setAvatar('threads:Example');
+    expect(store.state.settings.slackAvatars).toEqual({});
+    store.set({ profile: { key: 'self', name: 'You', x: 0, y: 0 } });
+    expect(actions.closeOverlays()).toBe(true);
+    expect(store.state.profile).toBeUndefined();
+    expect(actions.closeOverlays()).toBe(false);
+  });
 });
