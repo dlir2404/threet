@@ -1,6 +1,6 @@
-import { chatMark, codeMark, envelopeMark, mailMark, markIcon, type Mark } from './marks';
+import { teamMark, chatMark, codeMark, envelopeMark, mailMark, markIcon, type Mark } from './marks';
 
-export const SKIN_IDS = ['sheets', 'excel', 'docs', 'gmail', 'outlook', 'slack', 'github', 'law'] as const;
+export const SKIN_IDS = ['sheets', 'excel', 'docs', 'gmail', 'outlook', 'slack', 'github', 'teams', 'law'] as const;
 // The legal document renderer awaits its required reference page.
 export const AVAILABLE_SKIN_IDS = SKIN_IDS.filter((id) => id !== 'law');
 export type SkinId = (typeof SKIN_IDS)[number];
@@ -13,13 +13,14 @@ export const skinInfo: Record<SkinId, { name: string; defaultTitle: string; grid
     outlook: { name: 'Outlook', defaultTitle: 'Mail', grid: false, color: '#0f6cbd' },
     slack: { name: 'Slack', defaultTitle: 'Project Workspace', grid: false, color: '#06384e' },
     github: { name: 'GitHub', defaultTitle: 'team / handbook', grid: false, color: '#1f2328' },
+    teams: { name: 'Teams', defaultTitle: 'Project chat', grid: false, color: '#5b5fc7' },
     law: { name: 'Thư viện văn bản', defaultTitle: 'Thư Viện Văn Bản', grid: false, color: '#d16a08' },
   };
 export const isSkin = (v: unknown): v is SkinId => SKIN_IDS.includes(v as SkinId);
 export const defaultTitles = () =>
   Object.fromEntries(SKIN_IDS.map((id) => [id, skinInfo[id].defaultTitle])) as Record<SkinId, string>;
 
-const marks: Partial<Record<SkinId, Mark>> = { gmail: mailMark, outlook: envelopeMark, slack: chatMark, github: codeMark };
+const marks: Partial<Record<SkinId, Mark>> = { gmail: mailMark, outlook: envelopeMark, slack: chatMark, github: codeMark, teams: teamMark };
 /** Tab icons. Sheets has its own in content/ui/common.tsx. */
 export function skinFavicon(id: SkinId): string {
   const mark = marks[id];

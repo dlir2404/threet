@@ -47,6 +47,16 @@ export const codeMark: Mark = {
     '<path d="M9.6 21.2c-2.6.5-3.3-.6-3.9-1.7-.3-.6-.7-1-1.2-1.3" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></g>',
 };
 
+/** Two people behind a letter tile. */
+export const teamMark: Mark = {
+  viewBox: '0 0 24 24',
+  body:
+    '<defs><linearGradient id="tm-m1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a62c9"/><stop offset="1" stop-color="#3a3f9e"/></linearGradient></defs>' +
+    '<circle cx="19.5" cy="6.7" r="2.4" fill="#5059c9"/><path d="M16 10h6.4c.6 0 1.1.5 1.1 1.1V16a4 4 0 0 1-7.5 2z" fill="#5059c9"/>' +
+    '<circle cx="13" cy="4.8" r="3.4" fill="#7b83eb"/><path d="M7 10h11c.7 0 1.2.5 1.2 1.2v5.3a6.3 6.3 0 0 1-12.2 2z" fill="#7b83eb"/>' +
+    '<rect x=".5" y="6.2" width="12.5" height="12.5" rx="1.6" fill="url(#tm-m1)"/><path d="M3.5 9.7h6.5M6.75 9.7v6" stroke="#fff" stroke-width="1.7" fill="none"/>',
+};
+
 /** Tab icon: the mark centred in a square, as a data URL. */
 export function markIcon({ viewBox, body }: Mark): string {
   const [, , w, h] = viewBox.split(' ').map(Number);

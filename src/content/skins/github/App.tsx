@@ -184,7 +184,7 @@ function Issue({ s, model, title, opener }: { s: State; model: SheetModel; title
         </span>
         <div class="gh-cols">
           <div class="gh-timeline">
-            {entries.map(({ key, post, row, to, attrs }, i) => {
+            {entries.map(({ key, post, row, parent, attrs }, i) => {
               const likes = likesOf(post);
               return (
                 <article key={key} {...attrs} class={`gh-comment ${attrs.class}`}>
@@ -201,7 +201,7 @@ function Issue({ s, model, title, opener }: { s: State; model: SheetModel; title
                     <G n="dots" />
                   </header>
                   <div class="gh-text">
-                    {to && <p class="gh-to">@{to}</p>}
+                    {parent && <p class="gh-to">@{parent.author}</p>}
                     <PostBody post={post} row={row} titled={!i} />
                     {likes && <span class="gh-react">👍 {likes}</span>}
                   </div>

@@ -142,6 +142,35 @@ const thumbs: Record<SkinId, () => JSX.Element> = {
       ))}
     </>
   ),
+  teams: () => (
+    <>
+      <rect width="96" height="60" fill="#ebebeb" />
+      <rect x="32" y="2" width="34" height="4.5" rx="1" fill="#fff" />
+      <rect x="0" y="9" width="1.2" height="6" fill="#5b5fc7" />
+      {[10, 19, 28, 37].map((y, i) => (
+        <rect key={y} x="3" y={y} width="4.5" height="4.5" rx="1.5" fill={i ? '#a3a3a3' : '#5b5fc7'} />
+      ))}
+      <path d="M10 8h86v52H10z" fill="#fff" />
+      <path d="M10 8h27v52H10z" fill="#f5f5f5" />
+      <rect x="11.5" y="22" width="24" height="9" rx="1.5" fill="#fff" />
+      {lines(13, [12], [9], '#424242')}
+      {[26.5, 36.5, 46.5, 56.5].map((y, i) => (
+        <g key={y}>
+          <circle cx="15.5" cy={y} r="2.5" fill={['#c98b6b', '#7aa5d2', '#8dbb8a', '#c493c9'][i]} />
+          {lines(20, [y - 2.5, y + 1], [9, 14], '#b5b5b5', 1.6)}
+        </g>
+      ))}
+      <path d="M37 17h59" stroke="#e5e5e5" stroke-width=".8" />
+      <circle cx="43" cy="12.5" r="2.2" fill="#c98b6b" />
+      {lines(47, [11.5], [16], '#424242')}
+      <rect x="46" y="21" width="34" height="8" rx="2" fill="#f0f0f0" />
+      <rect x="60" y="32" width="32" height="8" rx="2" fill="#e8ebfa" />
+      <rect x="46" y="43" width="26" height="6" rx="2" fill="#f0f0f0" />
+      <circle cx="42" cy="24" r="2.2" fill="#7aa5d2" />
+      <circle cx="42" cy="46" r="2.2" fill="#8dbb8a" />
+      <rect x="42" y="52" width="50" height="5" rx="1.2" fill="none" stroke="#d1d1d1" stroke-width=".8" />
+    </>
+  ),
   law: () => (
     <>
       <rect width="96" height="60" fill="#fff" />

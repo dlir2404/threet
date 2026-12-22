@@ -1,0 +1,83 @@
+/* Layout and colours after screenshots of the current Teams (light theme). */
+.skin-teams { --ui-font: 'Segoe UI', 'Segoe UI Web', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif; --sel: #5b5fc7; --sel-hdr: #e8ebfa; --sel-hdr-ink: #4f52b2; --tm-line: #e0e0e0; --tm-soft: #616161; font: 14px/20px var(--ui-font); color: #242424; background: #ebebeb; }
+.skin-teams svg { width: 20px; height: 20px; flex: none; }
+
+/* ---------- Title bar and app rail ---------- */
+.tm-top { height: 48px; flex: none; display: flex; align-items: center; gap: 4px; padding: 0 16px; color: #424242; }
+.skin-teams .tm-mark { width: 24px; height: 24px; margin: 0 auto 0 6px; }
+.tm-top > button:not(.tm-search), .tm-off { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 4px; }
+.tm-top > button:not(.tm-search):hover { background: #dedede; }
+.tm-off { color: #bdbdbd; }
+.tm-search { flex: 0 1 468px; height: 32px; margin: 0 auto 0 8px; padding: 0 12px; display: flex; align-items: center; gap: 10px; border-radius: 4px; background: #fff; box-shadow: 0 0 2px rgba(0, 0, 0, .12), 0 1px 2px rgba(0, 0, 0, .14); color: var(--tm-soft); }
+.skin-teams .tm-search svg { width: 16px; height: 16px; }
+.tm-me { position: relative; width: 32px; height: 32px; margin-left: 8px; flex: none; border-radius: 50%; background: linear-gradient(135deg, #8b9bd8, #c79bd0); }
+.tm-me::after { content: ''; position: absolute; right: -2px; bottom: -2px; width: 8px; height: 8px; border: 2px solid #ebebeb; border-radius: 50%; background: #13a10e; }
+.tm-body { position: relative; flex: 1; min-height: 0; display: flex; }
+.tm-rail { width: 68px; flex: none; display: flex; flex-direction: column; overflow: hidden; }
+.tm-app { position: relative; height: 56px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 10px; line-height: 14px; color: var(--tm-soft); }
+.skin-teams .tm-app svg { width: 24px; height: 24px; }
+.tm-app:hover, .tm-app.on { color: #5b5fc7; }
+.tm-app.on::before { content: ''; position: absolute; left: 4px; top: 12px; bottom: 12px; width: 3px; border-radius: 3px; background: #5b5fc7; }
+
+/* ---------- Chat list ---------- */
+.tm-list { width: 320px; flex: none; display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--tm-line); border-width: 1px 1px 0; border-radius: 8px 0 0; background: #f5f5f5; }
+.tm-list-top { height: 59px; flex: none; display: flex; align-items: center; gap: 4px; padding: 0 12px 0 20px; }
+.tm-list-top h2 { flex: 1; margin: 0; font-size: 18px; line-height: 24px; font-weight: 700; }
+.tm-list-top > :not(h2) { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 4px; color: #424242; }
+.tm-list-top > button:hover { background: #e6e6e6; }
+.tm-pills { flex: none; display: flex; gap: 6px; padding: 0 16px 8px; overflow: hidden; }
+.tm-pills > * { flex: none; max-width: 130px; height: 24px; padding: 0 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid #d1d1d1; border-radius: 12px; background: #fff; font-size: 12px; line-height: 22px; }
+.tm-pills .on { border-color: #5b5fc7; background: #5b5fc7; color: #fff; }
+.tm-scroll { flex: 1; min-width: 0; min-height: 0; overflow: hidden auto; outline: none; }
+.tm-list h3 { margin: 4px 20px; font-size: 12px; line-height: 20px; font-weight: 400; color: var(--tm-soft); }
+.skin-teams .tm-chat { position: relative; display: flex; align-items: center; gap: 10px; height: 60px; margin: 0 8px 2px; padding: 0 10px 0 16px; border-radius: 4px; background: none; box-shadow: none; cursor: pointer; }
+.skin-teams .tm-chat:hover { background: #ebebeb; }
+.skin-teams .tm-chat.found { background: #fff4bd; }
+.skin-teams .tm-chat.selected { background: #fff; box-shadow: 0 0 2px rgba(0, 0, 0, .12), 0 1px 2px rgba(0, 0, 0, .14); }
+.tm-chat > div { flex: 1; min-width: 0; }
+.tm-chat p { margin: 0; display: flex; align-items: baseline; gap: 8px; }
+.tm-chat p b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400; }
+.tm-chat time { font-size: 12px; color: var(--tm-soft); }
+.tm-chat div > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; line-height: 16px; color: var(--tm-soft); }
+.tm-chat.fresh :is(p b, time, div > span) { font-weight: 700; color: #242424; }
+.tm-chat.fresh::before { content: ''; position: absolute; left: 5px; top: 27px; width: 6px; height: 6px; border-radius: 50%; background: #5b5fc7; }
+
+/* ---------- Conversation ---------- */
+.tm-main { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; border-top: 1px solid var(--tm-line); background: #fff; }
+.tm-head { height: 60px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid var(--tm-line); white-space: nowrap; }
+.tm-head h1 { min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; font-size: 18px; line-height: 24px; font-weight: 700; }
+.tm-head > i { flex: 1; }
+.tm-tab { position: relative; line-height: 59px; color: var(--tm-soft); }
+b.tm-tab { font-weight: 600; color: #242424; }
+b.tm-tab::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; border-radius: 3px; background: #5b5fc7; }
+.tm-icon, .tm-meet { display: flex; align-items: center; gap: 6px; color: #424242; }
+.tm-meet { font-weight: 600; }
+.tm-talk { max-width: 1080px; margin: 0 auto; padding: 20px 32px; }
+.skin-teams .tm-message { display: flex; gap: 10px; margin: 0 0 14px; padding: 0; background: none; box-shadow: none; }
+.tm-message > .face { margin-top: 20px; }
+.tm-message > div { max-width: min(82%, 760px); min-width: 0; }
+.tm-message p { margin: 0 0 4px; font-size: 12px; line-height: 16px; color: var(--tm-soft); }
+.tm-bubble { width: fit-content; max-width: 100%; padding: 7px 16px 9px; border-radius: 4px; background: #f5f5f5; }
+.tm-message.mine { justify-content: flex-end; }
+.tm-message.mine > div { display: flex; flex-direction: column; align-items: flex-end; }
+.tm-message.mine p > span { display: none; }
+.tm-message.mine .tm-bubble { background: #e8ebfa; }
+.tm-message.selected .tm-bubble { box-shadow: 0 0 0 1px #5b5fc7; }
+.tm-message.found .tm-bubble { background: #fff4bd; }
+.tm-bubble h4 { margin: 2px 0 4px; font-size: 16px; line-height: 22px; font-weight: 700; user-select: text; }
+.skin-teams .tm-bubble :is(blockquote, .qblock) { display: block; margin: 4px 0 8px; padding: 6px 12px; border: 0; border-left: 3px solid #a4a6dc; border-radius: 4px; background: rgba(255, 255, 255, .75); color: var(--tm-soft); font-size: 12px; line-height: 16px; }
+.tm-bubble :is(blockquote, .qblock) b { display: block; font-weight: 600; }
+.tm-bubble blockquote span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.skin-teams .post-body { line-height: 20px; }
+.skin-teams .post-link { color: #4f52b2; }
+.skin-teams .post-media { margin: 8px 0 4px; }
+.skin-teams .post-media img { max-height: 340px; }
+.tm-react { display: inline-block; height: 24px; margin-top: -4px; padding: 0 8px; border: 1px solid var(--tm-line); border-radius: 12px; background: #fff; font-size: 12px; line-height: 22px; color: var(--tm-soft); }
+.tm-replies { margin-left: 42px; color: #4f52b2; font-weight: 600; font-size: 12px; }
+.tm-replies:hover { text-decoration: underline; }
+.tm-compose { flex: none; height: 44px; width: calc(100% - 64px); max-width: 1016px; margin: 8px auto 20px; padding: 0 14px; display: flex; align-items: center; gap: 14px; border: 1px solid #d1d1d1; border-radius: 4px; box-shadow: 0 1px 2px rgba(0, 0, 0, .1); color: var(--tm-soft); }
+.tm-compose span:first-child { flex: 1; }
+.skin-teams .reader-load { padding: 6px 16px; border: 1px solid #d1d1d1; border-radius: 4px; background: #fff; font-weight: 600; }
+@media (max-width: 1080px) { .tm-list { width: 272px; } .tm-meet { display: none; } .tm-talk { padding: 16px; } .tm-compose { width: calc(100% - 32px); } }
+@media (max-width: 800px) { .tm-list { flex: 1; } .tm-main:not(.reading), .tm-list:has(+ .tm-main.reading) { display: none; } }
+@media (max-width: 560px) { .tm-rail { display: none; } }

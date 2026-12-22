@@ -132,6 +132,12 @@ import eventAvailable from '@material-symbols/svg-400/outlined/event_available.s
 import folder from '@material-symbols/svg-400/outlined/folder.svg';
 import sync from '@material-symbols/svg-400/outlined/sync.svg';
 import editSquare from '@material-symbols/svg-400/outlined/edit_square.svg';
+import call from '@material-symbols/svg-400/outlined/call.svg';
+import calendar from '@material-symbols/svg-400/outlined/calendar_month.svg';
+import cloud from '@material-symbols/svg-400/outlined/cloud.svg';
+import addBox from '@material-symbols/svg-400/outlined/add_box.svg';
+import groupAdd from '@material-symbols/svg-400/outlined/group_add.svg';
+import meet from '@material-symbols/svg-400/outlined/graphic_eq.svg';
 
 export const icons = {
   search, undo, redo, print, formatPaint, attachMoney, percent, decimalDecrease, decimalIncrease,
@@ -147,5 +153,6 @@ export const icons = {
   indentIncrease, textAngle, tableChart, dataTable, tableView, addRow, tableRows, numbers, eraser, filterAlt,
   gridView, chat, iosShare, moreHoriz,
   bolt, drafts, flag, pin, shield, sweep, swap, notifications, lightbulb, eventAvailable, folder, sync, editSquare,
+  call, calendar, cloud, addBox, groupAdd, meet,
 };
 export type IconName = keyof typeof icons;

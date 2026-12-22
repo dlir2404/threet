@@ -20,6 +20,8 @@ const hash = (t: string) => [...t].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >
 export const numberOf = (code: string) => 1000 + (hash(code) % 9000);
 
 export interface Item {
+  /** Not opened yet, and less than a day old. */
+  fresh?: boolean;
   key: string;
   no: number;
   author: string;
@@ -63,11 +65,11 @@ export function itemsOf(s: State, model: SheetModel): Item[] {
       d.setHours(w.hour, w.minute, 0, 0);
       // Never in the future, however early the day.
       const iso = new Date(Math.min(d.getTime(), Date.now() - (i + 1) * 60_000)).toISOString();
-      return { key: w.title, no: numberOf(w.title), author: w.author, title: w.title, rest: w.body, iso, replies: w.replies, tags: w.tag ? [w.tag] : [] };
+      return { key: w.title, no: numberOf(w.title), author: w.author, title: w.title, rest: w.body, iso, replies: w.replies, tags: w.tag ? [w.tag] : [], fresh: i < 2 };
     });
   return model.rows.flatMap(({ key, post, hit }) =>
     post
-      ? { key, no: numberOf(post.code), author: post.author, avatar: post.avatar, ...headline(post), iso: post.time, timeLabel: post.timeLabel, replies: repliesOf(post), tags: tagsOf(post), opened: !!s.threads[post.code], hit: !!hit }
+      ? { key, no: numberOf(post.code), author: post.author, avatar: post.avatar, ...headline(post), iso: post.time, timeLabel: post.timeLabel, replies: repliesOf(post), tags: tagsOf(post), opened: !!s.threads[post.code], fresh: !s.threads[post.code] && Date.now() - Date.parse(post.time ?? '') < 86_400_000, hit: !!hit }
       : [],
   );
 }
@@ -113,8 +115,8 @@ export interface Entry {
   post: Post;
   row: number;
   depth: number;
-  /** Who a nested reply answers. */
-  to?: string;
+  /** The post a nested reply answers. */
+  parent?: Post;
   /** For the element that shows it. */
   attrs: { 'data-row'?: number; class: string; onClick?: () => void; onDblClick?: () => void };
 }
@@ -122,19 +124,19 @@ export interface Entry {
 export function useThread(s: State, model: SheetModel, opener?: Post) {
   const waiting = useWaiting(s, model.rows.length);
   const sel = currentSel();
-  const path: string[] = [];
+  const path: (Post | undefined)[] = [];
   const entries: Entry[] = model.rows.flatMap(({ key, post, depth, hit }, i) => {
     if (!post) return [];
-    const to = depth > 1 ? path.slice(0, depth).filter(Boolean).pop() : undefined;
+    const parent = depth > 1 ? path.slice(0, depth).filter(Boolean).pop() : undefined;
     path.length = depth;
-    path[depth] = post.author;
+    path[depth] = post;
     const row = i + 1;
     return {
       key,
       post,
       row,
       depth,
-      to,
+      parent,
       attrs: {
         'data-row': row,
         class: `reading-item ${sel.r === row ? 'selected' : ''} ${hit ? 'found' : ''}`,
