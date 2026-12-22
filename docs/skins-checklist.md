@@ -9,6 +9,7 @@ Current source: Sheets, Excel, Google Docs and Slack. The legal-library renderer
 - Production content script in an isolated browser: startup, storage-driven skin switches, unique favicons, browser titles, restoring the original page title, toggle/status/help messages.
 - Popup in Chrome: skin selection, per-skin title persistence, preserving unrelated preferences, custom channel/DM names, toggle and help. Fixed a race where a storage notification could overwrite an in-progress text edit.
 - Visual references and comparisons remain under ignored `test/fixtures/skins/`. Excel uses Microsoft's official ribbon screenshots; Docs uses a public document. Slack comparison images redact reference text and avatars. Source/demo data is independently written.
+- Docs follows the current pageless layout, measured on a redacted copy of the web app: 65 px title bar, 40 px toolbar, 280 px tabs panel, 689 px text column. Icons are Material Symbols; the document mark is drawn from scratch. Skins are switched from Extensions; there is no status bar.
 
 These browser checks use synthetic data. They do not verify the current DOM, authenticated navigation or media playback of live sites.
 

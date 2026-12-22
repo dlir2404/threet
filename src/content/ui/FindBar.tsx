@@ -136,7 +136,7 @@ function LocalFind({ s, input }: Props) {
     <div class="findbar" onMouseDown={(e) => e.stopPropagation()}>
       <div class="fb-row">
         <label class="fb-field">
-          <input ref={input} value={f.query} placeholder="Tìm trong sheet" spellcheck={false} onInput={(e) => actions.setFind({ query: value(e) })} onKeyDown={onKey} />
+          <input ref={input} value={f.query} placeholder={s.settings.skin === 'docs' ? 'Tìm trong tài liệu' : 'Tìm trong sheet'} spellcheck={false} onInput={(e) => actions.setFind({ query: value(e) })} onKeyDown={onKey} />
           {f.query.trim() && <span class="fb-count">{hits.length ? `${at || '–'} / ${hits.length}` : '0 kết quả'}</span>}
         </label>
         <Steps n={hits.length} title={['Kết quả trước (⇧Enter)', 'Kết quả sau (Enter)']} />

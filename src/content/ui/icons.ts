@@ -55,6 +55,20 @@ import volumeOff from '@material-symbols/svg-400/outlined/volume_off.svg';
 import volumeUp from '@material-symbols/svg-400/outlined/volume_up.svg';
 import firstPage from '@material-symbols/svg-400/outlined/first_page.svg';
 import lastPage from '@material-symbols/svg-400/outlined/last_page.svg';
+import spellcheck from '@material-symbols/svg-400/outlined/spellcheck.svg';
+import underline from '@material-symbols/svg-400/outlined/format_underlined.svg';
+import highlighter from '@material-symbols/svg-400/outlined/format_ink_highlighter.svg';
+import lineSpacing from '@material-symbols/svg-400/outlined/format_line_spacing.svg';
+import checklist from '@material-symbols/svg-400/outlined/checklist.svg';
+import listBulleted from '@material-symbols/svg-400/outlined/format_list_bulleted.svg';
+import listNumbered from '@material-symbols/svg-400/outlined/format_list_numbered.svg';
+import moreVert from '@material-symbols/svg-400/outlined/more_vert.svg';
+import edit from '@material-symbols/svg-400/outlined/edit.svg';
+import domain from '@material-symbols/svg-400/outlined/domain.svg';
+import addToDrive from '@material-symbols/svg-400/outlined/add_to_drive.svg';
+import article from '@material-symbols/svg-400/outlined/article.svg';
+import person from '@material-symbols/svg-400/outlined/person.svg';
+import transform from '@material-symbols/svg-400/outlined/change_circle.svg';
 
 export const icons = {
   search, undo, redo, print, formatPaint, attachMoney, percent, decimalDecrease, decimalIncrease,
@@ -62,5 +76,6 @@ export const icons = {
   link, addComment, insertChart, filter, filterViews, functions, chevronUp, chevronDown, history, comment,
   videocam, star, driveMove, cloudDone, lock, dropDown, add, menu, chevronLeft, chevronRight, remove,
   check, close, image, playCircle, openInNew, keyboard, refresh, arrowBack, formatColorText, arrowRight, playArrow, pause, volumeOff, volumeUp, firstPage, lastPage,
+  spellcheck, underline, highlighter, lineSpacing, checklist, listBulleted, listNumbered, moreVert, edit, domain, addToDrive, article, person, transform,
 };
 export type IconName = keyof typeof icons;

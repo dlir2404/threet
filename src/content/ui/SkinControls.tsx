@@ -3,7 +3,14 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { actions } from '../actions';
 import type { State } from '../store';
 import { AVAILABLE_SKIN_IDS, skinInfo } from '../../shared/skins';
-import { I, openMenu } from './common';
+import { openMenu } from './common';
+
+const skinItems = (s: State) =>
+  AVAILABLE_SKIN_IDS.map((id) => ({
+    label: skinInfo[id].name,
+    checked: id === s.settings.skin,
+    action: () => actions.setSkin(id),
+  }));
 
 export function SkinMenu({
   s,
@@ -22,11 +29,7 @@ export function SkinMenu({
       onMouseDown={(e) => {
         e.preventDefault();
         openMenu(
-          AVAILABLE_SKIN_IDS.map((id) => ({
-            label: skinInfo[id].name,
-            checked: id === s.settings.skin,
-            action: () => actions.setSkin(id),
-          })),
+          skinItems(s),
           e.currentTarget,
           { id: 'skin', above },
         );
@@ -99,9 +102,12 @@ export function SkinMark({ s }: { s: State }) {
 export function ReadingMenus({
   s,
   names = ['File', 'Edit', 'View', 'Insert', 'Format', 'Tools', 'Extensions', 'Help'],
+  skinsIn,
 }: {
   s: State;
   names?: string[];
+  /** Menu that holds the skin list, instead of a separate "Giao diện" entry. */
+  skinsIn?: string;
 }) {
   return (
     <nav class="reading-menus">
@@ -111,7 +117,9 @@ export function ReadingMenus({
           onMouseDown={(e) => {
             e.preventDefault();
             openMenu(
-              name === 'Help'
+              name === skinsIn
+                ? skinItems(s)
+                : name === 'Help'
                 ? [{ label: 'Hướng dẫn threet', shortcut: 'F1', action: () => actions.toggleHelp() }]
                 : name === 'Edit'
                   ? [
@@ -136,21 +144,7 @@ export function ReadingMenus({
           {name}
         </button>
       ))}
-      <SkinMenu s={s} />
+      {!skinsIn && <SkinMenu s={s} />}
     </nav>
-  );
-}
-export function ReaderStatus({ s, count }: { s: State; count: number }) {
-  return (
-    <div class="reader-status">
-      <span>{s.loading ? 'Đang tải…' : `${count} mục`}</span>
-      <button onClick={() => actions.back()}>
-        <I n="undo" /> Quay lại
-      </button>
-      <button onClick={() => actions.openFind()}>
-        <I n="search" /> Tìm
-      </button>
-      <button onClick={() => actions.toggleHelp()}>F1</button>
-    </div>
   );
 }
