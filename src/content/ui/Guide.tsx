@@ -15,7 +15,7 @@ interface Section {
 }
 
 export const GUIDE: Section[] = [
-  {title:'Chọn giao diện',body:()=> <><p>Bấm icon threet trên thanh Chrome để chọn giao diện, đặt tên tài liệu hoặc bật/tắt cho tab hiện tại. Trong trang, mở menu <b>Giao diện</b> (Sheets), <b>Extensions</b> (Docs) hoặc bánh răng (Excel, Gmail, Outlook, Slack) để đổi ngay.</p><SkinCards value={store.state.settings.skin} onChange={id=>actions.setSkin(id)}/><p>Slack có danh sách channel và DM tuỳ chỉnh trong popup. Các tên mặc định và nội dung boss key đều là hư cấu.</p></>},
+  {title:'Chọn giao diện',body:()=> <><p>Bấm icon threet trên thanh Chrome để chọn giao diện, đặt tên tài liệu hoặc bật/tắt cho tab hiện tại. Trong trang, mở menu <b>Giao diện</b> (Sheets), <b>Extensions</b> (Docs) <b>Settings</b> (GitHub, Notion), nút ⋯ góc phải (Teams) hoặc bánh răng (các giao diện còn lại) để đổi ngay.</p><SkinCards value={store.state.settings.skin} onChange={id=>actions.setSkin(id)}/><p>Slack có danh sách channel và DM tuỳ chỉnh trong popup. Các tên mặc định và nội dung boss key đều là hư cấu.</p></>},
   {
     title: 'Bắt đầu',
     body: () => (

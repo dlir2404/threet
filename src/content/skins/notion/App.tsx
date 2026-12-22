@@ -168,7 +168,7 @@ const Property = ({ icon, name, children }: { icon: IconName; name: string; chil
   </div>
 );
 
-function Page({ s, model, title, opener, toList }: { s: State; model: SheetModel; title: string; opener?: Post; toList: () => void }) {
+function Page({ s, model, title, no, opener, toList }: { s: State; model: SheetModel; title: string; no: number; opener?: Post; toList: () => void }) {
   const scroll = useSelScroll(s, model);
   const { entries, waiting, note } = useThread(s, model, opener);
   const [first, ...replies] = entries;
@@ -185,7 +185,7 @@ function Page({ s, model, title, opener, toList }: { s: State; model: SheetModel
                 <Face s={s} name={first.post.author} src={first.post.avatar} /> {first.post.author}
               </Property>
               <Property icon="circleDown" name="Status">
-                <Status no={numberOf(first.post.code)} />
+                <Status no={no} />
               </Property>
               <Property icon="clockIcon" name="Created">
                 {fullTime(first.post.time) || first.post.timeLabel}
@@ -244,7 +244,7 @@ export function NotionApp({ s, model }: { s: State; model: SheetModel }) {
       <div class="nt-frame">
         <Side s={s} view={view} />
         <main class="nt-main">
-          {view.reading ? <Page key={s.active} s={s} model={model} title={view.tab.title} opener={view.opener} toList={view.toList} /> : <Database key={s.boss ? '__boss' : s.active} s={s} model={model} view={view} />}
+          {view.reading ? <Page key={s.active} s={s} model={model} title={view.tab.title} no={numberOf(view.tab.code ?? '')} opener={view.opener} toList={view.toList} /> : <Database key={s.boss ? '__boss' : s.active} s={s} model={model} view={view} />}
           {s.find && !s.boss && <FindBar s={s} />}
         </main>
       </div>

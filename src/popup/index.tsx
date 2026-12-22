@@ -2,7 +2,19 @@ import { render } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { SkinCards } from '../shared/SkinCards';
 import { normalizeSettings, patchSettings, type SettingsPatch, type Settings } from '../shared/settings';
-import { skinInfo } from '../shared/skins';
+import { skinInfo, type SkinId } from '../shared/skins';
+
+/** What the name of each skin stands for. */
+const TITLE_LABELS: Partial<Record<SkinId, string>> = {
+  slack: 'Tên workspace',
+  law: 'Tên trang',
+  gmail: 'Tên hộp thư',
+  outlook: 'Tên trên tab',
+  teams: 'Tên trên tab',
+  github: 'Tên repository',
+  jira: 'Tên space',
+  notion: 'Tên trang',
+};
 
 type Status = { visible: boolean; skin: string; site: string };
 let writes = Promise.resolve();
@@ -132,7 +144,7 @@ function Popup() {
         <h2>Giao diện</h2>
         <SkinCards value={skin} onChange={(skin) => save({ skin })} />
         <label class="field">
-          {skin === 'slack' ? 'Tên workspace' : skin === 'law' ? 'Tên trang' : skin === 'gmail' ? 'Tên hộp thư' : skin === 'outlook' ? 'Tên trên tab' : 'Tên tài liệu'}
+          {TITLE_LABELS[skin] ?? 'Tên tài liệu'}
           <TextSetting
             key={skin}
             value={settings.skinTitles[skin]}

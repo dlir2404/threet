@@ -1,6 +1,6 @@
 # Skin verification
 
-Current source: Sheets, Excel, Google Docs, Gmail, Outlook and Slack. The legal-library renderer is pending its required document-page reference; its card is hidden until it is implemented.
+Current source: Sheets, Excel, Google Docs, Gmail, Outlook, Slack, GitHub, Teams, Jira and Notion. The legal-library renderer is pending its required document-page reference; its card is hidden until it is implemented.
 
 ## Completed automated checks
 
@@ -13,6 +13,7 @@ Current source: Sheets, Excel, Google Docs, Gmail, Outlook and Slack. The legal-
 - Excel follows Excel for the web with the classic ribbon (grey title area, white ribbon card, green Share button), from the screenshots on Microsoft's "Show the ribbon" and "The new look of Office" support pages. The grid has 20px rows, a table header with filter buttons and plain cell values. The bottom bars have no official reference and follow general knowledge of the app.
 - Gmail: sizes and colours measured on redacted copies of the inbox and conversation pages (default density). Labels are Gmail's standard Vietnamese interface strings; user labels, senders, subjects and addresses are never copied. The envelope mark is drawn from scratch, icons are Material Symbols, the boss inbox is fictional.
 - Outlook: no saved page was available. Layout follows public screenshots of Outlook on the web and the new Outlook (blue header, app rail, simplified ribbon, folders, message list, reading pane); sizes are estimated from them and colours use Fluent values. The marks are drawn from scratch, the boss inbox is fictional.
+- GitHub and Jira: sizes and colours measured on public issue pages of open-source projects (signed out); the signed-in header is an estimate. Teams and Notion: layout after public screenshots by Microsoft and Notion, sizes estimated. Icons are Material Symbols or drawn for the skin, the marks are drawn from scratch, item numbers, statuses and boss content are made up.
 
 These browser checks use synthetic data. They do not verify the current DOM, authenticated navigation or media playback of live sites.
 
@@ -26,7 +27,7 @@ These browser checks use synthetic data. They do not verify the current DOM, aut
 
 ## Live manual matrix (not yet run for these changes)
 
-Run each row with Sheets, Excel, Docs, Gmail, Outlook and Slack on an authenticated tab.
+Run each row with Sheets, Excel, Docs, Gmail, Outlook, Slack, GitHub, Teams, Jira and Notion on an authenticated tab.
 
 | Check | Threads | Reddit | voz |
 |---|---|---|---|

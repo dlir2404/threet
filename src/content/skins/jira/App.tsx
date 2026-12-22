@@ -196,11 +196,10 @@ const Field = ({ name, children }: { name: string; children: ComponentChildren }
   </div>
 );
 
-function Issue({ s, model, title, opener, toList }: { s: State; model: SheetModel; title: string; opener?: Post; toList: () => void }) {
+function Issue({ s, model, title, no, opener, toList }: { s: State; model: SheetModel; title: string; no: number; opener?: Post; toList: () => void }) {
   const scroll = useSelScroll(s, model);
   const { entries, waiting, note } = useThread(s, model, opener);
   const [first, ...replies] = entries;
-  const no = first ? numberOf(first.post.code) : 0;
   const likes = first && likesOf(first.post);
   return (
     <main class="ji-main">
@@ -208,7 +207,7 @@ function Issue({ s, model, title, opener, toList }: { s: State; model: SheetMode
         <div class="ji-issue" style={{ zoom: s.settings.zoom }}>
           <div class="ji-crumbs">
             <button onClick={toList}>Spaces</button> / <i class="ji-space" /> <button onClick={toList}>{s.settings.skinTitles.jira}</button>
-            {!!no && (
+            {first && (
               <>
                 {' '}
                 / <Type no={no} /> <span>{keyOf(s, no)}</span>
@@ -313,7 +312,7 @@ export function JiraApp({ s, model }: { s: State; model: SheetModel }) {
       <TopBar s={s} />
       <div class="ji-body">
         <Side s={s} view={view} />
-        {view.reading ? <Issue key={s.active} s={s} model={model} title={view.tab.title} opener={view.opener} toList={view.toList} /> : <List key={s.boss ? '__boss' : s.active} s={s} model={model} view={view} />}
+        {view.reading ? <Issue key={s.active} s={s} model={model} title={view.tab.title} no={numberOf(view.tab.code ?? '')} opener={view.opener} toList={view.toList} /> : <List key={s.boss ? '__boss' : s.active} s={s} model={model} view={view} />}
         {s.find && !s.boss && <FindBar s={s} />}
       </div>
       {s.loading && !s.boss && <div class="reading-progress" />}

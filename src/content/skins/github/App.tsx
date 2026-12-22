@@ -164,7 +164,7 @@ const Meta = ({ name, children }: { name: string; children: ComponentChildren })
   </div>
 );
 
-function Issue({ s, model, title, opener }: { s: State; model: SheetModel; title: string; opener?: Post }) {
+function Issue({ s, model, title, no, opener }: { s: State; model: SheetModel; title: string; no: number; opener?: Post }) {
   const scroll = useSelScroll(s, model);
   const { entries, waiting, note } = useThread(s, model, opener);
   const first = entries[0]?.post;
@@ -174,7 +174,7 @@ function Issue({ s, model, title, opener }: { s: State; model: SheetModel; title
       <div class="gh-issue" style={{ zoom: s.settings.zoom }}>
         <div class="gh-title">
           <h1>
-            {first ? heading(first) : title} {first && <span>#{numberOf(first.code)}</span>}
+            {first ? heading(first) : title} {first && <span>#{no}</span>}
           </h1>
           <span class="gh-new">New issue</span>
           <G n="copy" />
@@ -246,7 +246,7 @@ export function GithubApp({ s, model }: { s: State; model: SheetModel }) {
     <>
       <Header s={s} open={s.boss ? 10 : view.listModel.rows.length} toList={view.toList} />
       <main class="gh-main">
-        {view.reading ? <Issue key={s.active} s={s} model={model} title={view.tab.title} opener={view.opener} /> : <Issues key={s.boss ? '__boss' : s.active} s={s} model={model} view={view} />}
+        {view.reading ? <Issue key={s.active} s={s} model={model} title={view.tab.title} no={numberOf(view.tab.code ?? '')} opener={view.opener} /> : <Issues key={s.boss ? '__boss' : s.active} s={s} model={model} view={view} />}
         {s.find && !s.boss && <FindBar s={s} />}
       </main>
       {s.loading && !s.boss && <div class="reading-progress" />}

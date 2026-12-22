@@ -22,7 +22,7 @@
 
 ## About
 
-threet is a Chrome extension that displays Threads, Reddit and voz.vn through an office-style interface. Sheets and Excel show posts as rows; Google Docs shows paragraphs; Gmail and Outlook show an inbox and conversations; Slack shows messages and threads. They share the same loaded posts, search, navigation, media viewer and keyboard controls.
+threet is a Chrome extension that displays Threads, Reddit and voz.vn through an office-style interface. Sheets and Excel show posts as rows; Google Docs shows paragraphs; Gmail and Outlook show an inbox and conversations; Slack and Teams show messages and threads; GitHub, Jira and Notion show a list of items and one open item. They share the same loaded posts, search, navigation, media viewer and keyboard controls.
 
 It is inspired by [Stealth Reader](https://thedeceiver.site), which does the same for novels. The name is *threads* + *sheet*.
 
@@ -38,8 +38,12 @@ There is no API key or threet backend. Posts are parsed locally using your exist
 | Gmail | Inbox list, conversations with reply chains, labels for open tabs | Fictional work inbox |
 | Outlook | Folders, message list and reading pane side by side | Fictional work inbox |
 | Slack | Dark navy sidebar, channels, messages and thread replies | Fictional planning conversation |
+| GitHub | Issue list, then the issue with its comments | Fictional issues |
+| Teams | Chat list beside the conversation | Fictional chats |
+| Jira | Table of work items, then one item with its activity | Fictional work items |
+| Notion | Database table, then a page with comments | Fictional project items |
 
-Click the threet icon to switch without reloading, or switch in the page: the **Giao diện** menu in Sheets, **Extensions** in Google Docs, the gear in Excel, Gmail, Outlook and Slack. Each skin remembers its own document/workspace title, and the browser title and favicon follow it. The popup also toggles the current tab and opens the guide.
+Click the threet icon to switch without reloading, or switch in the page: the **Giao diện** menu in Sheets, **Extensions** in Google Docs, **Settings** in GitHub and Notion, the ⋯ button at the top right in Teams, the gear in Excel, Gmail, Outlook, Slack and Jira. Each skin remembers its own document/workspace title, and the browser title and favicon follow it. The popup also toggles the current tab and opens the guide.
 
 For Slack, expand **Đổi tên channel và DM** in the popup and enter one name per line. Channel names label the open list tabs in order; extra channel names and DM names are decorative. Additional list tabs receive generic names. Click an avatar to set that person's picture from an image URL. These settings do not connect to Slack or send messages. Defaults and boss conversations are fictional; no saved Slack workspace, channel, user, avatar or message is bundled.
 
@@ -99,7 +103,7 @@ Open threads.com (or a supported site above). The sheet appears immediately (the
 
 ## Features
 
-- **Office skins.** Switch between Sheets, Excel, Docs, Gmail, Outlook and Slack. Titles and favicons follow the active skin. Sheets/Excel keep editable columns and the formula bar; Docs/Gmail/Outlook/Slack show full post text.
+- **Office skins.** Switch between Sheets, Excel, Docs, Gmail, Outlook, Slack, GitHub, Teams, Jira and Notion. Titles and favicons follow the active skin. Sheets/Excel keep editable columns and the formula bar; the other skins show full post text.
 - **Feed as rows.** Author, time, topic (as a dropdown chip), text, likes, replies, reposts, shares, attachments, and post ID. Replies Threads surfaces under a post become `5.1`; quoted posts get their own `5.q` row.
 - **Threads and sub-threads as sheet tabs.** Ancestors in grey, the post in bold, replies numbered by depth (`2.1.1`). Right-click a tab for Delete / Rename / Move, just like Sheets.
 - **Nothing skipped while scrolling.** Threads renders only the posts near the screen; threet walks the list step by step so every post lands in the sheet.
@@ -128,7 +132,7 @@ Open threads.com (or a supported site above). The sheet appears immediately (the
 | `⌥T` | Turn the sheet off / on |
 | `F1` · `?` · `⌘/` | Guide and shortcuts |
 
-Clicking the extension icon opens the skin picker and current-tab toggle. In Docs/Gmail/Outlook/Slack, ↑/↓ select posts; horizontal movement and the in-cell reader (Space/F2) are unused because the full text is already visible.
+Clicking the extension icon opens the skin picker and current-tab toggle. In every skin except Sheets and Excel, ↑/↓ select posts; horizontal movement and the in-cell reader (Space/F2) are unused because the full text is already visible.
 
 ## How it works
 
@@ -163,7 +167,7 @@ Clicking the extension icon opens the skin picker and current-tab toggle. In Doc
 - [x] Boss key, show original, in-app guide
 - [ ] Reply and like from the sheet (comments as Sheets comments)
 - [ ] Profiles and search as sheets
-- [x] Google Docs, Excel, Gmail, Outlook and Slack skins
+- [x] Google Docs, Excel, Gmail, Outlook, Slack, GitHub, Teams, Jira and Notion skins
 - [ ] Legal-document-library skin (awaiting document reference)
 - [ ] Settings page; Chrome Web Store release
 
@@ -189,7 +193,7 @@ src/content/frames.ts   thread iframes
 src/content/store.ts    tabs, lists, threads, settings
 src/content/sheet.ts    posts → columns and rows
 src/content/ui/         shared find, pager, media, guide and overlays
-src/content/skins/      Sheets, Excel, Docs, Gmail, Outlook and Slack renderers
+src/content/skins/      one folder per skin; reading.tsx is shared by GitHub, Teams, Jira and Notion
 src/popup/              skin picker, titles and per-tab toggle
 src/shared/settings.ts  defaults and migration
 src/background/         release checks; dev-only debug link

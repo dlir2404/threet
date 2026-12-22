@@ -1,9 +1,21 @@
+import type { SkinId } from '../../shared/skins';
 import { useEffect, useRef } from 'preact/hooks';
 import { actions, currentSel } from '../actions';
 import { searchScopeOf } from '../driver';
 import { site } from '../site';
 import type { State } from '../store';
 import { I } from './common';
+
+const PLACES: Partial<Record<SkinId, string>> = {
+  docs: 'Tìm trong tài liệu',
+  gmail: 'Tìm trong thư',
+  outlook: 'Tìm trong thư',
+  slack: 'Tìm tin nhắn',
+  teams: 'Tìm tin nhắn',
+  github: 'Tìm trong issue',
+  jira: 'Tìm trong công việc',
+  notion: 'Tìm trong trang',
+};
 
 /**
  * ⌘F find box, placed like Google Sheets' (top right of the grid).
@@ -136,7 +148,7 @@ function LocalFind({ s, input }: Props) {
     <div class="findbar" onMouseDown={(e) => e.stopPropagation()}>
       <div class="fb-row">
         <label class="fb-field">
-          <input ref={input} value={f.query} placeholder={s.settings.skin === 'docs' ? 'Tìm trong tài liệu' : s.settings.skin === 'gmail' || s.settings.skin === 'outlook' ? 'Tìm trong thư' : 'Tìm trong sheet'} spellcheck={false} onInput={(e) => actions.setFind({ query: value(e) })} onKeyDown={onKey} />
+          <input ref={input} value={f.query} placeholder={PLACES[s.settings.skin] ?? 'Tìm trong sheet'} spellcheck={false} onInput={(e) => actions.setFind({ query: value(e) })} onKeyDown={onKey} />
           {f.query.trim() && <span class="fb-count">{hits.length ? `${at || '–'} / ${hits.length}` : '0 kết quả'}</span>}
         </label>
         <Steps n={hits.length} title={['Kết quả trước (⇧Enter)', 'Kết quả sau (Enter)']} />
