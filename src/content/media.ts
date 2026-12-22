@@ -3,11 +3,12 @@
  * URLs) that can't be reused, but a live element can be mirrored with captureStream()
  * (ui/Video.tsx). Adapters register each video under a media key ("<postId>:v<n>").
  */
-const videoEls = new Map<string, WeakRef<HTMLVideoElement>>();
+const videoEls = new Map<string, WeakRef<HTMLVideoElement>[]>();
 
-export function videoFor(vkey: string): HTMLVideoElement | null {
-  const el = videoEls.get(vkey)?.deref();
-  return el?.isConnected ? el : null;
+/** The same post can be on the page twice (feed and the iframe of its thread): `doc` says which is preferred. */
+export function videoFor(vkey: string, doc?: Document | null): HTMLVideoElement | null {
+  const live = (videoEls.get(vkey) ?? []).map((r) => r.deref()).filter((el): el is HTMLVideoElement => !!el?.isConnected);
+  return live.find((el) => el.ownerDocument === doc) ?? live[live.length - 1] ?? null;
 }
 
 /** Frames grabbed from playing videos, used as their poster once Threads drops the poster image. */
@@ -31,7 +32,7 @@ export function frameOf(v: HTMLVideoElement): string | undefined {
   }
 }
 
-
 export function registerVideo(vkey: string, el: HTMLVideoElement) {
-  videoEls.set(vkey, new WeakRef(el));
+  const others = (videoEls.get(vkey) ?? []).filter((r) => r.deref()?.isConnected && r.deref() !== el);
+  videoEls.set(vkey, [...others, new WeakRef(el)]);
 }

@@ -356,8 +356,8 @@ export const actions = {
     driver.userActivity();
   },
 
-  loadMore(auto = false) {
-    driver.loadMore(auto);
+  loadMore(auto = false, sheet?: string) {
+    driver.loadMore(auto, sheet);
   },
 
   refresh() {

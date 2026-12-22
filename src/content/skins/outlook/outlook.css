@@ -57,7 +57,6 @@
 .ol-folder svg { color: #424242; }
 .ol-folder small { font-size: 12px; font-weight: 600; color: #0f6cbd; }
 .ol-folder:hover { background: #e6e6e6; }
-.ol-folder.open { font-weight: 600; }
 .ol-folder.on { background: #cfe4fa; font-weight: 600; }
 
 /* ---------- Message list ---------- */

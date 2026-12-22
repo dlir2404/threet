@@ -67,7 +67,8 @@ const FOLDERS: [IconName, string][] = [
 const LABEL_COLORS = ['#a2dcc1', '#1e53b8', '#f2b2a8', '#b694e8', '#fbd75b', '#7a7f85'];
 
 function Sidebar({ s, folder, unread, mini }: { s: State; folder?: string; unread: number; mini: boolean }) {
-  const [inbox, ...rest] = s.boss ? [] : s.tabs;
+  // Lists only: a label for every conversation ever opened would fill the column.
+  const [inbox, ...rest] = s.boss ? [] : s.tabs.filter((t) => t.kind === 'list');
   const inInbox = s.boss || !inbox || folder === inbox.id;
   const labels: { title: string; tab?: Tab }[] = rest.length ? rest.map((tab) => ({ title: tab.title, tab })) : [{ title: 'Dự án' }, { title: 'Báo cáo' }];
   return (
@@ -94,7 +95,7 @@ function Sidebar({ s, folder, unread, mini }: { s: State; folder?: string; unrea
       {labels.map(({ title, tab }, i) => (
         <button
           key={tab?.id ?? title}
-          class={`gm-folder gm-label ${tab && tab.id === folder ? 'on' : ''} ${tab && tab.id === s.active ? 'strong' : ''}`}
+          class={`gm-folder gm-label ${tab && tab.id === folder ? 'on' : ''}`}
           style={{ '--label': LABEL_COLORS[i % LABEL_COLORS.length] }}
           title={title}
           onClick={() => tab && actions.activateTab(tab.id)}

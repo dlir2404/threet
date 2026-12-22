@@ -206,7 +206,7 @@ function Composer({ channel, thread = false, dim = false }: { channel: string; t
  * channel shown beside an open thread is passive until one of its threads or quotes is opened.
  */
 function MessagePane({ s, model, id, active, thread }: { s: State; model: SheetModel; id: string; active: boolean; thread: boolean }) {
-  const scroll = useSelScroll(s, active ? model : { ...model, pageable: false });
+  const scroll = useSelScroll(s, model, id);
   useEffect(() => {
     if (active) scroll.ref.current?.focus({ preventScroll: true });
   }, [active]);
@@ -283,8 +283,7 @@ function MessagePane({ s, model, id, active, thread }: { s: State; model: SheetM
       <div
         class={`slack-scroller ${active ? 'scroller' : ''}`}
         tabIndex={active ? 0 : -1}
-        ref={scroll.ref}
-        onScroll={scroll.onScroll}
+        {...scroll}
         style={{ fontSize: 15 * s.settings.zoom }}
       >
         {!rows.length && (

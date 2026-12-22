@@ -16,9 +16,6 @@ import { closeFrame, frameFor, openFrame, scanFrame } from './frames';
 let scanTimer: number | undefined;
 let lastPath = '';
 let toastTimer: number | undefined;
-/** Auto-load backs off when scrolling the real page produced nothing (end of feed, logged out…). */
-let misses = 0;
-let nextAutoAt = 0;
 
 export function startDriver() {
   const mo = new MutationObserver(() => scheduleScan());
@@ -116,37 +113,45 @@ interface Source {
   count: () => number;
 }
 
-function activeSource(): Source | null {
-  const active = store.state.active;
-  const route = routeOf(active);
-  const frame = frameFor(active);
+function sourceOf(path: string): Source | null {
+  const route = routeOf(path);
+  const frame = frameFor(path);
   const doc = frame?.el.contentDocument;
   if (frame && doc) {
     return {
       doc,
-      scan: () => scanFrame(active),
-      stale: () => store.state.active !== active || frameFor(active) !== frame,
+      scan: () => scanFrame(path),
+      stale: () => store.state.active !== path || frameFor(path) !== frame,
       count: () => (route.code ? store.state.threads[route.code]?.length ?? 0 : 0),
     };
   }
-  if (routeOf(location.pathname).path !== active) return null; // nothing live behind this sheet
-  return { doc: document, scan, stale: () => routeOf(location.pathname).path !== active, count: storedCount };
+  if (routeOf(location.pathname).path !== path) return null; // nothing live behind this sheet
+  return { doc: document, scan, stale: () => routeOf(location.pathname).path !== path, count: storedCount };
+}
+
+/** Whether this sheet can grow right now, also while a thread opened from it is being read. */
+export function canLoadMore(path: string): boolean {
+  return site().mode !== 'pages' && !!sourceOf(path);
 }
 
 /**
- * Automatic loads (scrolled near the end) in a row since the user last scrolled or pressed a key.
- * Capped so a sheet that stays "near the end" (fast sites, tall screens) can't load forever.
+ * Automatic loads (scrolled near the end), per sheet: a thread without replies must not hold back
+ * the list beside it. `streak` counts them since the user last scrolled or pressed a key; it is
+ * capped so a sheet that stays "near the end" (fast sites, tall screens) can't load forever.
+ * After loads that brought nothing (end of feed, logged out…) the next one waits until `nextAt`.
  */
-let autoStreak = 0;
+const auto = new Map<string, { streak: number; misses: number; nextAt: number }>();
 const MAX_AUTO_STREAK = 3;
+
+function autoOf(path: string) {
+  let a = auto.get(path);
+  if (!a) auto.set(path, (a = { streak: 0, misses: 0, nextAt: 0 }));
+  return a;
+}
 
 /** The user moved (scroll, keys): allow another short run of automatic loads. */
 export function userActivity() {
-  autoStreak = 0;
-}
-
-export function autoLoadAllowed() {
-  return Date.now() >= nextAutoAt && autoStreak < MAX_AUTO_STREAK;
+  for (const a of auto.values()) a.streak = 0;
 }
 
 const sleep = (ms: number) => new Promise((r) => window.setTimeout(r, ms));
@@ -163,32 +168,35 @@ function storedCount(): number {
  * placeholders. Jumping straight to the bottom would skip everything in between, so walk down
  * the page a screen at a time, scanning as we go, then wait at the bottom for the next page.
  */
-export async function loadMore(auto = false) {
+export async function loadMore(byItself = false, path = store.state.active) {
   if (store.state.loading) return;
-  if (auto && !autoLoadAllowed()) return;
-  if (auto) autoStreak++;
-  else autoStreak = 0;
+  const a = autoOf(path);
+  if (byItself && (Date.now() < a.nextAt || a.streak >= MAX_AUTO_STREAK)) return;
+  a.streak = byItself ? a.streak + 1 : 0;
   if (site().mode === 'pages') {
     // One page at a time, like the site: nothing loads by itself; "load more" = next page.
-    if (!auto) stepPage(1);
+    if (!byItself) stepPage(1);
     return;
   }
-  const src = activeSource();
+  const src = sourceOf(path);
   if (!src) return;
   // A thread whose post has no replies has nothing more to load.
-  const route = routeOf(store.state.active);
+  const route = routeOf(path);
   if (route.kind === 'thread' && route.code) {
     const focal = store.state.threads[route.code]?.find((r) => r.focal)?.post;
     const replies = site().replyMetric;
     if (focal && replies && !focal.counts[replies] && store.state.threads[route.code].length <= 2) return;
   }
-  const { scan, stale } = src;
+  const { scan, stale, count } = src;
   const sc = findScroller(src.doc);
-  const before = src.count();
+  const before = count();
+  // A page of a feed can hold just a post or two that are new: go on until there is a screenful.
+  const enough = before + (route.kind === 'thread' ? 1 : MIN_NEW_POSTS);
   store.set({ loading: true });
   window.clearTimeout(toastTimer);
   // Only show "Working…" when it actually takes a while, like Sheets does.
   toastTimer = window.setTimeout(() => store.state.loading && store.set({ toast: 'Working…' }), 900);
+  const toEnd = () => (sc.scrollTop = sc.scrollHeight - sc.clientHeight);
   const walkDown = async () => {
     const step = Math.max(200, sc.clientHeight * 0.8);
     while (!stale() && sc.scrollTop + sc.clientHeight < sc.scrollHeight - 4) {
@@ -197,25 +205,45 @@ export async function loadMore(auto = false) {
       scan();
     }
   };
+  /**
+   * At the bottom: wait for the next page, or give up. Judged by the posts, not by the height of
+   * the page alone, which also changes when a placeholder is swapped for the post itself.
+   */
+  const nextPage = async () => {
+    const had = count();
+    for (let t = 0; t < 30 && !stale(); t++) {
+      await sleep(200);
+      scan();
+      if (count() > had) return true;
+      if (sc.scrollTop + sc.clientHeight < sc.scrollHeight - 4) await walkDown();
+      if (count() > had) return true;
+      // Some loaders only react to reaching the end: leave it and come back.
+      if (t === 9) {
+        sc.scrollTop -= sc.clientHeight;
+        await sleep(120);
+        toEnd();
+      }
+    }
+    return false;
+  };
   try {
     await walkDown();
-    // At the bottom: wait for Threads to append the next page (or give up)…
-    const h0 = sc.scrollHeight;
-    for (let t = 0; t < 30 && !stale() && sc.scrollHeight <= h0; t++) await sleep(200);
-    await sleep(250);
-    // …then walk through it too, so the page that just arrived lands in the sheet now,
-    // not on the next load.
-    if (sc.scrollHeight > h0) await walkDown();
+    scan();
+    for (let page = 0; page < 5 && count() < enough && (await nextPage()); page++) await walkDown();
     scan();
   } finally {
-    finishLoading(src.count() > before);
+    finishLoading(path, count() > before);
   }
 }
 
-function finishLoading(grew: boolean) {
+/** One load of a feed goes on until it has brought this many posts. */
+const MIN_NEW_POSTS = 8;
+
+function finishLoading(path: string, grew: boolean) {
   window.clearTimeout(toastTimer);
-  misses = grew ? 0 : misses + 1;
-  nextAutoAt = grew ? 0 : Date.now() + Math.min(60000, 3000 * 2 ** (misses - 1));
+  const a = autoOf(path);
+  a.misses = grew ? 0 : a.misses + 1;
+  a.nextAt = grew ? 0 : Date.now() + Math.min(60000, 3000 * 2 ** (a.misses - 1));
   store.set({ loading: false, toast: store.state.toast === 'Working…' ? undefined : store.state.toast });
 }
 
@@ -485,11 +513,11 @@ export async function coverage() {
  * mounts and loads it again.
  */
 export async function liveVideo(vkey: string, code: string): Promise<HTMLVideoElement | null> {
-  let el = videoFor(vkey);
-  if (el) return el;
   const active = store.state.active;
   const frame = frameFor(active);
   const doc = frame?.el.contentDocument ?? document;
+  let el = videoFor(vkey, doc);
+  if (el) return el;
   const pagePath = frame ? active : routeOf(location.pathname).path;
   const idx = itemIndex.get(pagePath)?.get(code);
   const list = site().findList(doc);
@@ -500,7 +528,7 @@ export async function liveVideo(vkey: string, code: string): Promise<HTMLVideoEl
     await sleep(100);
     if (frame) scanFrame(active);
     else scan();
-    el = videoFor(vkey);
+    el = videoFor(vkey, doc);
   }
   return el;
 }
@@ -600,7 +628,7 @@ async function loadPage(id: string, url = id, opts: PageLoad = {}) {
     log('page load failed', url, String(e));
     flash(`Không tải được trang (${String((e as Error)?.message ?? e)})`);
   } finally {
-    finishLoading(grew);
+    finishLoading(id, grew);
   }
 }
 

@@ -62,6 +62,7 @@ const SITES = JSON.parse(readFileSync(join(root, 'src/sites/hosts.json'), 'utf8'
 
 function manifest() {
   const matches = Object.values(SITES).flatMap((s) => s.domains.map((d) => `*://*.${d}/*`));
+  const framed = Object.values(SITES).filter((s) => s.selfFrame).flatMap((s) => s.domains.map((d) => `*://*.${d}/*`));
   const m = {
     manifest_version: 3,
     name: dev ? 'threet (dev)' : 'threet',
@@ -77,7 +78,11 @@ function manifest() {
     background: { service_worker: 'background.js' },
     icons: ICONS,
     action: { default_popup: 'popup.html', default_title: dev ? 'threet (dev) — choose skin' : 'threet — choose skin', default_icon: ICONS },
-    content_scripts: [{ matches, js: ['content.js'], run_at: 'document_start' }],
+    content_scripts: [
+      { matches, js: ['content.js'], run_at: 'document_start' },
+      // Keeps mirrored videos playing; also needed in the iframes that back detail sheets.
+      { matches: framed, js: ['page.js'], run_at: 'document_start', world: 'MAIN', all_frames: true },
+    ],
     web_accessible_resources: [{ resources: ['fonts/*'], matches }],
   };
   writeFileSync(join(out, 'manifest.json'), JSON.stringify(m, null, 2));
@@ -120,6 +125,7 @@ const common = {
 const entries = [
   { entryPoints: [join(root, 'src/popup/index.tsx')], outfile: join(out, 'popup.js'), format: 'iife' },
   { entryPoints: [join(root, 'src/content/index.tsx')], outfile: join(out, 'content.js'), format: 'iife' },
+  { entryPoints: [join(root, 'src/page/hold.ts')], outfile: join(out, 'page.js'), format: 'iife' },
   { entryPoints: [join(root, 'src/background/index.ts')], outfile: join(out, 'background.js'), format: 'iife' },
 ];
 

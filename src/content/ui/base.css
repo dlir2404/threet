@@ -254,8 +254,10 @@ table.cols .tri { display: inline-block; width: 0; height: 0; border-left: 7px s
 .post-video i { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(0, 0, 0, 0.6); color: #fff; }
 .post-video:hover i { background: rgba(0, 0, 0, 0.8); }
 .post-media .post-video i svg { width: 32px; height: 32px; }
-.post-media .vm { max-width: 100%; }
-.post-media .vm video { max-width: 100%; max-height: 420px; }
+.post-media .post-player { max-width: 100%; }
+.post-player .vm { width: 100%; height: 100%; }
+.post-player .vm video { width: 100%; height: 100%; min-width: 0; min-height: 0; max-width: none; max-height: none; object-fit: contain; }
+.post-player .vm-bar { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(transparent, rgba(0, 0, 0, .75)); }
 .post-media .vm span, .post-media .vm button { padding: 0; font: 11px var(--ui-font); color: #e8eaed; }
 .post-link { color: #1264a3; display: inline-block; margin-top: 8px; }
 .post-body .qblock { display: block; width: 100%; text-align: left; padding: 8px 12px; background: #f4f5f7; border-left: 3px solid #bdc1c6; margin: 8px 0; color: #444; }

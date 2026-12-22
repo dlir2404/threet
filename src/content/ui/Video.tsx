@@ -9,7 +9,20 @@ import { I } from './common';
  * audio never doubles); it starts muted — it's a work sheet after all — and is re-muted on close.
  */
 
+const HOLD = 'data-threet-hold';
 type Status = 'loading' | 'ready' | 'missing';
+
+/** Where the last player stopped: when the page or the sheet replaces a video mid-play, the next one goes on from there. */
+let left: { key: string; at: number; when: number } | undefined;
+
+function leave(key: string, el: HTMLVideoElement) {
+  left = el.ended ? undefined : { key, at: el.currentTime, when: Date.now() };
+}
+
+function resume(key: string, el: HTMLVideoElement) {
+  if (left?.key === key && Date.now() - left.when < 8000 && el.currentTime < left.at) el.currentTime = left.at;
+  left = undefined;
+}
 
 function fmt(s: number): string {
   if (!Number.isFinite(s) || s < 0) return '0:00';
@@ -18,27 +31,39 @@ function fmt(s: number): string {
   return `${m}:${r < 10 ? '0' : ''}${r}`;
 }
 
+function mirror(out: HTMLVideoElement, el: HTMLVideoElement): boolean {
+  try {
+    out.srcObject = (el as any).captureStream() as MediaStream;
+  } catch {
+    return false;
+  }
+  out.play().catch(() => {});
+  return true;
+}
+
 export function VideoMirror({ vkey, code, poster, compact }: { vkey: string; code: string; poster?: string; compact?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [src, setSrc] = useState<HTMLVideoElement | null>(null);
   const [status, setStatus] = useState<Status>('loading');
-  const [time, setTime] = useState({ cur: 0, dur: 0, paused: true });
+  const [time, setTime] = useState({ cur: 0, dur: 0, ended: false });
   const [muted, setMuted] = useState(true);
+  const [wanted, setWanted] = useState(true);
+  const [stuck, setStuck] = useState(false);
+  /** Bumped to look the page's video up again after the page has replaced it. */
+  const [lookup, setLookup] = useState(0);
 
   useEffect(() => {
     let alive = true;
-    setStatus('loading');
+    if (!lookup) setStatus('loading');
     setSrc(null);
     liveVideo(vkey, code).then((el) => {
       if (!alive) return;
       if (!el || !ref.current) return setStatus('missing');
-      try {
-        ref.current.srcObject = (el as any).captureStream() as MediaStream;
-      } catch {
-        return setStatus('missing');
-      }
-      ref.current.play().catch(() => {});
-      el.play().catch(() => {});
+      if (!mirror(ref.current, el)) return setStatus('missing');
+      // The page may have played it to the end already.
+      if (el.ended) el.currentTime = 0;
+      resume(vkey, el);
+      if (!lookup) setWanted(true);
       setSrc(el);
       setStatus('ready');
     });
@@ -46,19 +71,58 @@ export function VideoMirror({ vkey, code, poster, compact }: { vkey: string; cod
       alive = false;
       if (ref.current) ref.current.srcObject = null;
     };
-  }, [vkey]);
+  }, [vkey, lookup]);
 
-  // Give the page's player its sound back to "muted" whenever we stop showing it.
+  // Give the page's player back as it was, muted and paused, whenever we stop showing it.
   useEffect(() => {
     if (!src) return;
     return () => {
+      leave(vkey, src);
+      src.removeAttribute(HOLD);
       src.muted = true;
+      src.pause();
     };
   }, [src]);
 
+  // The page has its own idea of when a covered video may play. src/page/hold.ts makes it leave the
+  // held one alone; if it still stops, start it again, and say so when that gets nowhere.
   useEffect(() => {
     if (!src) return;
-    const tick = () => setTime({ cur: src.currentTime, dur: src.duration || 0, paused: src.paused });
+    setStuck(false);
+    if (!wanted) {
+      src.removeAttribute(HOLD);
+      src.pause();
+      return;
+    }
+    src.setAttribute(HOLD, '');
+    let last = src.currentTime;
+    let still = 0;
+    const keep = () => {
+      if (!src.isConnected) return setLookup((n) => n + 1);
+      if (src.ended) return setWanted(false);
+      if (ref.current?.paused) ref.current.play().catch(() => {});
+      still = src.currentTime === last ? still + 1 : 0;
+      last = src.currentTime;
+      if (src.paused) src.play().catch(() => {});
+      setStuck(still >= 12);
+    };
+    keep();
+    // A video that is loaded anew (often on the first play) leaves the mirror frozen: capture it again.
+    const reloaded = () => {
+      if (ref.current) mirror(ref.current, src);
+      keep();
+    };
+    src.addEventListener('loadeddata', reloaded);
+    const id = window.setInterval(keep, 500);
+    return () => {
+      src.removeEventListener('loadeddata', reloaded);
+      window.clearInterval(id);
+    };
+  }, [src, wanted]);
+
+  useEffect(() => {
+    if (!src) return;
+    const tick = () => setTime({ cur: src.currentTime, dur: src.duration || 0, ended: src.ended });
     tick();
     const id = window.setInterval(tick, 250);
     return () => window.clearInterval(id);
@@ -72,8 +136,8 @@ export function VideoMirror({ vkey, code, poster, compact }: { vkey: string; cod
   const toggle = (e: Event) => {
     stop(e);
     if (!src) return;
-    if (src.paused) src.play().catch(() => {});
-    else src.pause();
+    if (!wanted && time.ended) src.currentTime = 0;
+    setWanted(!wanted);
   };
 
   return (
@@ -82,10 +146,11 @@ export function VideoMirror({ vkey, code, poster, compact }: { vkey: string; cod
       {status !== 'ready' && (
         <div class="vm-status">{status === 'loading' ? 'Loading video…' : 'Video not available here, open the thread to play it'}</div>
       )}
+      {status === 'ready' && stuck && <div class="vm-status">Video đang tải chậm hoặc bị trang gốc chặn. Bấm ⌥T để xem ở trang gốc.</div>}
       {status === 'ready' && (
         <div class="vm-bar">
-          <button class="vm-btn" title={time.paused ? 'Play' : 'Pause'} onClick={toggle}>
-            <I n={time.paused ? 'playArrow' : 'pause'} />
+          <button class="vm-btn" title={wanted ? 'Pause' : 'Play'} onClick={toggle}>
+            <I n={wanted ? 'pause' : 'playArrow'} />
           </button>
           <input
             class="vm-seek"

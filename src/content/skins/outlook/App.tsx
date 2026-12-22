@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { Post } from '../../../shared/types';
+import { canLoadMore } from '../../driver';
 import { actions, currentSel } from '../../actions';
 import { buildModel, textColumn, type SheetModel } from '../../sheet';
 import type { State, Tab } from '../../store';
@@ -141,11 +142,10 @@ function Ribbon() {
 
 function Folders({ s, listId, unread }: { s: State; listId?: string; unread: number }) {
   const [inbox, ...lists] = s.boss ? [] : s.tabs.filter((t) => t.kind === 'list');
-  const threads = s.boss ? [] : s.tabs.filter((t) => t.kind === 'thread');
-  const row = (icon: IconName, name: string, opts: { tab?: Tab; on?: boolean; n?: number; sub?: boolean; open?: boolean } = {}) => (
+  const row = (icon: IconName, name: string, opts: { tab?: Tab; on?: boolean; n?: number; sub?: boolean } = {}) => (
     <button
       key={opts.tab?.id ?? name}
-      class={`ol-folder ${opts.on ? 'on' : ''} ${opts.sub ? 'sub' : ''} ${opts.open ? 'open' : ''}`}
+      class={`ol-folder ${opts.on ? 'on' : ''} ${opts.sub ? 'sub' : ''}`}
       title={name}
       onClick={() => opts.tab && actions.activateTab(opts.tab.id)}
     >
@@ -163,7 +163,7 @@ function Folders({ s, listId, unread }: { s: State; listId?: string; unread: num
   return (
     <nav class="ol-folders">
       {heading('Favorites')}
-      {threads.length ? threads.map((tab) => row('folder', tab.title, { tab, open: tab.id === s.active })) : row('folder', 'Projects')}
+      {row('folder', 'Projects')}
       {row('send', 'Sent Items')}
       {heading('Folders')}
       {row('inbox', 'Inbox', { tab: inbox, on: s.boss || !inbox || inbox.id === listId, n: unread })}
@@ -243,14 +243,14 @@ function Face({ s, name, src }: { s: State; name: string; src?: string }) {
 }
 
 const Empty = ({ s }: { s: State }) => <EmptySheet s={s} n={5}>Không có thư nào. Bấm R để tải lại.</EmptySheet>;
-const LoadMore = ({ s }: { s: State }) => (
-  <button class="reader-load" disabled={s.loading} onClick={() => actions.loadMore()}>
-    Tải thêm
+const LoadMore = ({ s, sheet }: { s: State; sheet?: string }) => (
+  <button class="reader-load" disabled={s.loading} onClick={() => actions.loadMore(false, sheet)}>
+    {s.loading ? 'Đang tải…' : 'Tải thêm'}
   </button>
 );
 
-function MessageList({ s, model, mails, active, selected, onOpen }: { s: State; model: SheetModel; mails: Mail[]; active: boolean; selected: number; onOpen: (row: number) => void }) {
-  const scroll = useSelScroll(s, active ? model : { ...model, pageable: false });
+function MessageList({ s, sheet, model, mails, active, selected, onOpen }: { s: State; sheet: string; model: SheetModel; mails: Mail[]; active: boolean; selected: number; onOpen: (row: number) => void }) {
+  const scroll = useSelScroll(s, model, sheet);
   useEffect(() => {
     if (active && !s.find) scroll.ref.current?.focus({ preventScroll: true });
   }, [active, s.boss]);
@@ -294,7 +294,7 @@ function MessageList({ s, model, mails, active, selected, onOpen }: { s: State; 
             </div>
           ))}
           {!mails.length && <Empty s={s} />}
-          {active && model.pageable && !s.boss && !!mails.length && <LoadMore s={s} />}
+          {model.pageable && !s.boss && !!mails.length && (active || canLoadMore(sheet)) && <LoadMore s={s} sheet={sheet} />}
         </div>
       </div>
       {active && <Pager s={s} />}
@@ -484,7 +484,7 @@ export function OutlookApp({ s, model }: { s: State; model: SheetModel }) {
             <main class={`ol-main ${reading ? 'reading' : ''}`}>
               {/* A thread opened straight from its address has no list to sit beside. */}
               {(!reading || !!mails.length) && (
-                <MessageList key={s.boss ? '__boss' : listId} s={s} model={listModel} mails={mails} active={!reading} selected={selected} onOpen={open} />
+                <MessageList key={s.boss ? '__boss' : listId} s={s} sheet={listId} model={listModel} mails={mails} active={!reading} selected={selected} onOpen={open} />
               )}
               {reading ? <Conversation key={s.active} s={s} model={model} title={tab.title} opener={listModel.rows.find((r) => r.post?.code === tab.code)?.post} /> : <Preview s={s} model={model} mail={mails[selected - 1]} row={selected} />}
               {s.find && !s.boss && <FindBar s={s} />}
