@@ -14,6 +14,11 @@ const TITLE_LABELS: Partial<Record<SkinId, string>> = {
   github: 'Tên repository',
   jira: 'Tên space',
   notion: 'Tên trang',
+  chatgpt: 'Tên trên tab',
+  zalo: 'Tên trên tab',
+  confluence: 'Tên space',
+  linear: 'Tên workspace',
+  trello: 'Tên bảng',
 };
 
 const THEME_NAMES: Record<Theme, string> = { light: 'Sáng', dark: 'Tối', system: 'Theo máy' };
@@ -62,12 +67,20 @@ function TextSetting({
     />
   );
 }
+/** Stable, so that it runs only when the view opens. */
+const focusOnce = (b: HTMLButtonElement | null) => b?.focus();
+const Chevron = () => (
+  <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M6 3.5 10.5 8 6 12.5" />
+  </svg>
+);
 function Popup() {
   const [settings, setSettings] = useState(normalizeSettings());
   const [status, setStatus] = useState<Status>();
   const [tabId, setTabId] = useState<number>();
   const [ready, setReady] = useState(false);
   const [error, setError] = useState('');
+  const [naming, setNaming] = useState(false);
   const save = (patch: SettingsPatch) => {
     setSettings((s) => patchSettings(s, patch));
     writes = writes
@@ -116,6 +129,31 @@ function Popup() {
     return () => chrome.storage.onChanged.removeListener(changed);
   }, []);
   const skin = settings.skin;
+  if (naming)
+    return (
+      <main>
+        <header>
+          <button class="back" aria-label="Quay lại" title="Quay lại" ref={focusOnce} onClick={() => setNaming(false)}>
+            <Chevron />
+          </button>
+          <div>
+            <h1>Channel và tin nhắn riêng</h1>
+            <p class="status">Mỗi dòng một tên, tự lưu khi bấm ra ngoài</p>
+          </div>
+        </header>
+        <section class="names">
+          <label class="field">
+            Channels
+            <TextSetting multiline value={settings.slackChannels.join('\n')} onCommit={(value) => save({ slackChannels: value.split('\n') })} />
+          </label>
+          <label class="field">
+            Direct messages
+            <TextSetting multiline value={settings.slackDMs.join('\n')} onCommit={(value) => save({ slackDMs: value.split('\n') })} />
+          </label>
+        </section>
+        {error && <p role="alert">{error}</p>}
+      </main>
+    );
   return (
     <main>
       <header>
@@ -159,7 +197,7 @@ function Popup() {
             ))}
           </div>
         </div>
-        <label class="field">
+        <label class="field line">
           {TITLE_LABELS[skin] ?? 'Tên tài liệu'}
           <TextSetting
             key={skin}
@@ -169,27 +207,13 @@ function Popup() {
           />
         </label>
         {skin === 'slack' && (
-          <details>
-            <summary>Đổi tên channel và DM (mỗi dòng một tên)</summary>
-            <div class="names">
-              <label class="field">
-                Channels
-                <TextSetting
-                  multiline
-                  value={settings.slackChannels.join('\n')}
-                  onCommit={(value) => save({ slackChannels: value.split('\n') })}
-                />
-              </label>
-              <label class="field">
-                Direct messages
-                <TextSetting
-                  multiline
-                  value={settings.slackDMs.join('\n')}
-                  onCommit={(value) => save({ slackDMs: value.split('\n') })}
-                />
-              </label>
-            </div>
-          </details>
+          <button class="open-names" onClick={() => setNaming(true)}>
+            Channel và tin nhắn riêng
+            <span>
+              {settings.slackChannels.length} channel, {settings.slackDMs.length} DM
+            </span>
+            <Chevron />
+          </button>
         )}
         </section>
       </fieldset>
