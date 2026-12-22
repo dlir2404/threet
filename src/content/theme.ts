@@ -56,11 +56,16 @@ export const palettes: Partial<Record<SkinId, Palette>> = {
     ink: '#e8eaed',
     map: { '#f8fafd': '#111111', '#f2f6fc': '#161616', '#e9eef6': '#2d2e30', '#eaebef': '#262729', '#d3e3fd': '#004a77', '#c2e7ff': '#004a77', 'ink:#001d35': '#c2e7ff', 'ink:#0b57d0': '#a8c7fa', '#0b57d0': '#a8c7fa' },
   },
+  // Measured on a picture of the new Outlook in dark mode: the header loses its blue.
   outlook: {
-    base: '#292929',
+    base: '#303030',
     ink: '#ffffff',
-    map: { '#f0f0f0': '#1a1a1a', '#ebebeb': '#0f0f0f', '#e6e6e6': '#333333', '#fafafa': '#242424', '#e0e0e0': '#3d3d3d', '#616161': '#adadad', '#424242': '#d6d6d6', '#cfe4fa': '#0e4775', 'ink:#0f6cbd': '#479ef5', 'ink:#0f548c': '#62abf5' },
-    extra: '.ol-top { background: #0c3b5e; } .ol-app { background: #1a1a1a; } .ol-pending .sk-item { background: #292929; }',
+    map: { '#f5f5f5': '#3a3a3a', '#f0f0f0': '#3d3d3d', '#ebebeb': '#161616', '#e6e6e6': '#2b2b2b', '#fafafa': '#1b1b1b', '#e0e0e0': '#141414', '#616161': '#adadad', '#424242': '#d6d6d6', '#cfe4fa': '#042846', '#0f6cbd': '#63adf3', 'ink:#0f548c': '#63adf3', '#6aa5d8': '#4a8cc4' },
+    extra: `.skin-outlook { background: #1b1b1b; } .ol-top { background: #161616; } .ol-top b { color: #63adf3; } .ol-search svg { color: #adadad; }
+      .ol-top-actions > button:hover { background: #2b2b2b; } .ol-new { background: #115ea3; }
+      .ol-ribbon > i, .ol-title, .ol-list > header { border-color: #4a4a4a; } .ol-ribbon > i { background: #4a4a4a; }
+      .skin-outlook .ol-mail.selected { background: #4d5865; } .skin-outlook .ol-mail.selected small { color: #d6d6d6; }
+      .ol-face span { background: var(--tint-ink); color: var(--tint); }`,
   },
   excel: {
     base: '#1c1c1c',

@@ -143,3 +143,4 @@
   .ol-list { width: auto; flex: 1; }
   .ol-body, .ol-replies { padding-left: 0; }
 }
+.ol-face span { background: var(--tint); color: var(--tint-ink); }

@@ -237,7 +237,7 @@ function Face({ s, name, src }: { s: State; name: string; src?: string }) {
   const initials = (words[0][0] + (words.length > 1 ? words[words.length - 1][0] : '')).toUpperCase();
   return (
     <span class="ol-face">
-      <Picture id={id} sources={s.boss ? [] : [s.settings.slackAvatars[id], src]} fallback={<span style={{ background, color }}>{initials}</span>} />
+      <Picture id={id} sources={s.boss ? [] : [s.settings.slackAvatars[id], src]} fallback={<span style={{ '--tint': background, '--tint-ink': color }}>{initials}</span>} />
     </span>
   );
 }
