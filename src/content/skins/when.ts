@@ -53,3 +53,30 @@ export function chatTime(iso?: string, now = new Date()): string {
   const day = chatListTime(iso, now);
   return day === clock(d) ? day : `${day} ${clock(d)}`;
 }
+
+const two = (n: number) => String(n).padStart(2, '0');
+/** Vietnamese chat list: "5 phút", "2 giờ", "Hôm qua", "3 ngày", then day/month (and year). */
+export function viAgo(iso?: string, now = new Date()): string {
+  const d = parseTime(iso);
+  if (!d) return '';
+  const minutes = Math.floor((now.getTime() - d.getTime()) / 60_000);
+  if (minutes < 1) return 'Vài giây';
+  if (minutes < 60) return `${minutes} phút`;
+  const days = dayNo(now) - dayNo(d);
+  if (days <= 0) return `${Math.floor(minutes / 60)} giờ`;
+  if (days === 1) return 'Hôm qua';
+  if (days < 7) return `${days} ngày`;
+  return `${two(d.getDate())}/${two(d.getMonth() + 1)}${d.getFullYear() === now.getFullYear() ? '' : `/${two(d.getFullYear() % 100)}`}`;
+}
+/** "09:05" */
+export function viClock(iso?: string): string {
+  const d = parseTime(iso);
+  return d ? `${two(d.getHours())}:${two(d.getMinutes())}` : '';
+}
+/** Between messages of different days: "Hôm nay", "Hôm qua" or "20/12/2026". */
+export function viDay(iso?: string, now = new Date()): string {
+  const d = parseTime(iso);
+  if (!d) return '';
+  const days = dayNo(now) - dayNo(d);
+  return days <= 0 ? 'Hôm nay' : days === 1 ? 'Hôm qua' : `${two(d.getDate())}/${two(d.getMonth() + 1)}/${d.getFullYear()}`;
+}

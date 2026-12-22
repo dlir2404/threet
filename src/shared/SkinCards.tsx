@@ -225,6 +225,114 @@ const thumbs: Record<SkinId, () => JSX.Element> = {
       ))}
     </>
   ),
+  chatgpt: () => (
+    <>
+      <rect width="96" height="60" fill="#fff" />
+      <rect width="25" height="60" fill="#f4f4f4" />
+      <circle cx="6" cy="6" r="2.4" fill="none" stroke="#0d0d0d" stroke-width="1.3" />
+      <rect x="2" y="25" width="21" height="6" rx="2" fill="#e3e3e3" />
+      {lines(5, [13, 18, 27, 34.5, 41], [13, 10, 14, 11, 13], '#a9a9a9')}
+      {lines(30, [5], [15], '#0d0d0d')}
+      <rect x="58" y="12" width="30" height="8" rx="4" fill="#ebebeb" />
+      {lines(62, [15], [22], '#8f8f8f')}
+      {lines(34, [26, 31, 36, 41], [50, 54, 47, 30], '#b4b4b4')}
+      <rect x="34" y="48" width="54" height="8" rx="4" fill="#fff" stroke="#d9d9d9" stroke-width=".8" />
+      <circle cx="83.5" cy="52" r="2.6" fill="#0d0d0d" />
+    </>
+  ),
+  zalo: () => (
+    <>
+      <rect width="96" height="60" fill="#e6e9ee" />
+      <rect width="10" height="60" fill="#005ae0" />
+      <circle cx="5" cy="7" r="3" fill="#fff" />
+      {[15, 24, 33].map((y, i) => (
+        <rect key={y} x="2.7" y={y} width="4.6" height="4.6" rx="1.5" fill="#fff" fill-opacity={i ? 0.55 : 1} />
+      ))}
+      <path d="M10 0h28v60H10z" fill="#fff" />
+      <rect x="13" y="3" width="21" height="4.5" rx="1.5" fill="#ebecf0" />
+      <path d="M10 11h28v11H10z" fill="#dbebff" />
+      {[16.5, 28, 39.5, 51].map((y, i) => (
+        <g key={y}>
+          <circle cx="16" cy={y} r="3.2" fill={['#c98b6b', '#7aa5d2', '#8dbb8a', '#c493c9'][i]} />
+          {lines(21.5, [y - 2.8, y + 1], [9, 13], '#a9b4c2', 1.8)}
+        </g>
+      ))}
+      <path d="M38 0h58v10H38zM38 51h58v9H38z" fill="#fff" />
+      <circle cx="44" cy="5" r="2.6" fill="#c98b6b" />
+      {lines(49, [4], [18], '#33475f')}
+      <rect x="47" y="15" width="30" height="9" rx="2" fill="#fff" />
+      <rect x="62" y="27.5" width="30" height="8" rx="2" fill="#cfe3ff" />
+      <rect x="47" y="39" width="24" height="8" rx="2" fill="#fff" />
+      <circle cx="42.5" cy="18" r="2.2" fill="#7aa5d2" />
+      <circle cx="42.5" cy="42" r="2.2" fill="#8dbb8a" />
+      {lines(42, [54.5], [28], '#b7c0cc')}
+    </>
+  ),
+  confluence: () => (
+    <>
+      <rect width="96" height="60" fill="#fff" />
+      <rect x="4" y="2.5" width="5" height="5" rx="1.3" fill="#1868db" />
+      <rect x="28" y="2.5" width="36" height="5" rx="1" fill="none" stroke="#c7cad1" stroke-width=".8" />
+      <rect x="67" y="2.5" width="11" height="5" rx="1" fill="#1868db" />
+      <path d="M0 10h96M25 10v50" stroke="#dddee1" stroke-width=".8" />
+      <rect x="4" y="25.5" width="4" height="4" rx="1" fill="#e2483d" />
+      <rect x="5" y="38" width="18" height="6" rx="1" fill="#e9f2fe" />
+      {lines(5, [14, 19.5], [11, 9], '#a9afb9')}
+      {lines(10, [26.5], [10], '#505258')}
+      {lines(8, [33.5, 40, 47, 53], [10, 12, 9, 11], '#a9afb9')}
+      <rect x="35" y="16" width="38" height="4.5" rx="1.5" fill="#292a2e" />
+      <circle cx="37.4" cy="27" r="2.4" fill="#c98b6b" />
+      {lines(42, [26], [18], '#a9afb9')}
+      {lines(35, [34, 39, 44], [52, 47, 30], '#b9bec7')}
+      <rect x="35" y="50" width="52" height="8" rx="1.5" fill="#f0f1f2" />
+    </>
+  ),
+  linear: () => (
+    <>
+      <rect width="96" height="60" fill="#ececed" />
+      <circle cx="6.5" cy="7" r="2.6" fill="#5e6ad2" />
+      {lines(11, [6], [9], '#23252a')}
+      <rect x="2.5" y="19" width="19" height="5.5" rx="1.5" fill="#dcdcdf" />
+      {lines(5, [14, 21, 28, 38, 44], [11, 12, 9, 13, 10], '#a3a6ac')}
+      <rect x="24" y="3" width="75" height="60" rx="2" fill="#fcfcfd" stroke="#dcdcde" stroke-width=".8" />
+      {lines(29, [7], [14], '#23252a')}
+      <path d="M24.4 12H96v7H24.4zM24.4 37H96v7H24.4z" fill="#eff0f3" />
+      <circle cx="30" cy="15.5" r="1.7" fill="none" stroke="#f2be00" stroke-width="1.1" />
+      <circle cx="30" cy="40.5" r="1.7" fill="none" stroke="#b0b3b8" stroke-width="1.1" />
+      {lines(34, [14.5, 39.5], [13, 9], '#6b6f76')}
+      {[23, 32, 48, 56].map((y, i) => (
+        <g key={y}>
+          {lines(29, [y - 1], [6], '#c0c3c8')}
+          {lines(38, [y - 1], [[30, 24, 33, 27][i]], '#565a61')}
+          <circle cx="90" cy={y} r="1.9" fill={['#c98b6b', '#7aa5d2', '#8dbb8a', '#c493c9'][i]} />
+        </g>
+      ))}
+    </>
+  ),
+  trello: () => (
+    <>
+      <rect width="96" height="60" fill="#3179ba" />
+      <rect width="96" height="8" fill="#fff" />
+      <rect x="4" y="2" width="4.5" height="4.5" rx="1.2" fill="#1868db" />
+      <rect x="28" y="2" width="36" height="4.3" rx="1" fill="none" stroke="#c7cad1" stroke-width=".8" />
+      <rect y="8" width="96" height="8" fill="#265d95" />
+      <rect x="4" y="10.8" width="22" height="2.6" rx="1.3" fill="#fff" />
+      {[4, 34, 64].map((x, c) => (
+        <g key={x}>
+          <rect x={x} y="20" width="27" height={[37, 28, 34][c]} rx="2.5" fill="#f1f2f4" />
+          {lines(x + 3, [23], [11], '#505258')}
+          {[28, 38].map((y) => (
+            <g key={y}>
+              <rect x={x + 2} y={y} width="23" height="8" rx="1.5" fill="#fff" />
+              <rect x={x + 4} y={y + 1.8} width="6" height="1.6" rx=".8" fill={['#4bce97', '#9f8fef', '#f87168'][c]} />
+              {lines(x + 4, [y + 4.7], [15], '#b4b8c0', 1.7)}
+            </g>
+          ))}
+          {c === 0 && <rect x={x + 2} y="48" width="23" height="6.5" rx="1.5" fill="#fff" />}
+        </g>
+      ))}
+    </>
+  ),
   law: () => (
     <>
       <rect width="96" height="60" fill="#fff" />

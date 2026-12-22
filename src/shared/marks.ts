@@ -75,6 +75,46 @@ export const pageMark: Mark = {
     '<path d="M10.5 18.5V10.3l6.8 7.7V9.7M9 10.3h2.4M15.8 9.7h3M9.2 18.5h2.7" fill="none" stroke="#191919" stroke-width="1.5"/>',
 };
 
+/** One bent strand, repeated six times around the centre. */
+export const knotMark: Mark = {
+  viewBox: '0 0 24 24',
+  body:
+    '<g fill="none" stroke="#0d0d0d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+    [0, 60, 120, 180, 240, 300].map((turn) => `<path transform="rotate(${turn} 12 12)" d="M8.9 13.8V6.1a4.2 4.2 0 0 1 7.4-2.7M8.9 10.2l5.3-3.1"/>`).join('') +
+    '</g>',
+};
+
+/** The name in a speech bubble. */
+export const bubbleMark: Mark = {
+  viewBox: '0 0 24 24',
+  body:
+    '<rect x=".5" y=".5" width="23" height="23" rx="5.5" fill="#0068ff"/><path d="M7 3.2h13.5v17.3H7.8c-1.2.9-2.6 1.2-4.3 1 .9-.7 1.3-1.5 1.3-2.4A9.5 9.5 0 0 1 7 3.2z" fill="#fff"/>' +
+    '<path d="M6.2 9.2h3.9l-3.9 5.6h4M14.6 11.2v3.6M16.4 8.8v6" fill="none" stroke="#0068ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<circle cx="12.9" cy="13" r="1.7" fill="none" stroke="#0068ff" stroke-width="1.3"/><circle cx="19" cy="13" r="1.5" fill="none" stroke="#0068ff" stroke-width="1.3"/>',
+};
+
+/** Two facing waves on a blue tile. */
+export const wikiMark: Mark = {
+  viewBox: '0 0 24 24',
+  body:
+    '<rect x=".5" y=".5" width="23" height="23" rx="5.5" fill="#1868db"/>' +
+    [0, 180].map((turn) => `<path transform="rotate(${turn} 12 12)" d="M5.6 17.4c1.9-3.3 3.6-4 6.4-2.6l5.6 2.7" fill="none" stroke="#fff" stroke-width="3.5"/>`).join(''),
+};
+
+/** A disc cut by slanted stripes. */
+export const stripesMark: Mark = {
+  viewBox: '0 0 24 24',
+  body:
+    '<defs><clipPath id="ln-m1"><circle cx="12" cy="12" r="11"/></clipPath></defs><g clip-path="url(#ln-m1)"><path d="M0 0h24v24H0z" fill="#5e6ad2"/>' +
+    '<path d="M-1 7l18 18M-1 11.5L12.5 25M-1 16l9 9" stroke="#fff" stroke-width="1.7"/></g>',
+};
+
+/** Two board lists on a blue tile. */
+export const columnsMark: Mark = {
+  viewBox: '0 0 24 24',
+  body: '<rect x=".5" y=".5" width="23" height="23" rx="5.5" fill="#1868db"/><rect x="5" y="5" width="5.8" height="13.5" rx="1.3" fill="#fff"/><rect x="13.2" y="5" width="5.8" height="8.5" rx="1.3" fill="#fff"/>',
+};
+
 /** Tab icon: the mark centred in a square, as a data URL. */
 export function markIcon({ viewBox, body }: Mark): string {
   const [, , w, h] = viewBox.split(' ').map(Number);

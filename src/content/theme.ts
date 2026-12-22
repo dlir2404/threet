@@ -18,6 +18,13 @@ export interface Palette {
   extra?: string;
 }
 
+/** Atlassian's published dark tokens. */
+const atlassian: Record<string, string> = {
+  '#f8f8f8': '#242528', '#f0f1f2': '#303134', '#dddee1': '#37383b', '#505258': '#a9abaf', '#6b6e76': '#96999e', '#292a2e': '#cecfd2',
+  '#8c8f97': '#7e8188', '#1868db': '#669df1', '#e9f2fe': '#1c2b42', '#cfe1fd': '#123263', 'ink:#123263': '#cfe1fd', '#baf3db': '#164b35', 'ink:#164b35': '#baf3db',
+  '#5b7f24': '#94c748',
+};
+
 /** Dark colours of each app, read from the app itself, its published design tokens or pictures of it. Whatever is not listed is derived. */
 export const palettes: Partial<Record<SkinId, Palette>> = {
   // Read from github.com in dark mode.
@@ -49,15 +56,10 @@ export const palettes: Partial<Record<SkinId, Palette>> = {
       .skin-teams .tm-chat:hover { background: #242424; } .skin-teams .tm-chat.selected { background: #2e2e2e; }
       .tm-pills > * { background: none; } .tm-pills .on { background: #4f52b2; border-color: #4f52b2; } .tm-compose { background: #292929; }`,
   },
-  // Atlassian's published dark tokens.
   jira: {
     base: '#1f1f21',
     ink: '#cecfd2',
-    map: {
-      '#f8f8f8': '#242528', '#f0f1f2': '#303134', '#dddee1': '#37383b', '#505258': '#a9abaf', '#6b6e76': '#96999e', '#292a2e': '#cecfd2',
-      '#8c8f97': '#7e8188', '#1868db': '#669df1', '#e9f2fe': '#1c2b42', '#cfe1fd': '#123263', 'ink:#123263': '#cfe1fd', '#baf3db': '#164b35', 'ink:#164b35': '#baf3db',
-      '#5b7f24': '#94c748',
-    },
+    map: atlassian,
     // Bold buttons are bright, with dark text.
     extra: `.ji-create, .ji-state:is(.progress, .review, .done) { color: #1f1f21; } .ji-status:not(.progress, .review, .done) { background: #4b4d51; }
       .ji-search, .ji-find { background: #242528; }`,
@@ -107,6 +109,53 @@ export const palettes: Partial<Record<SkinId, Palette>> = {
     extra: `.skin-excel { --sel: #21a366; } .xl-share { background: #107c41; } .xl-ribbon, .xl-collapse { background: #292929; }
       .skin-excel .fbar :is(.namebox, .fx, .content, .expand) { background: #282828; } .xl-search, .xl-out { background: #1f1f1f; }
       .skin-excel :is(.menu, .findbar, .dialog, .hovercard, .notecard, .reader) { background: #242424; } .skin-excel .stab.on { color: #ffffff; }`,
+  },
+  confluence: {
+    base: '#1f1f21',
+    ink: '#cecfd2',
+    map: atlassian,
+    extra: '.cf-create { color: #1f1f21; } .cf-search { background: #242528; }',
+  },
+  // Lists darker than their cards; the board keeps its colour.
+  trello: {
+    base: '#242528',
+    ink: '#cecfd2',
+    map: { ...atlassian, '#f1f2f4': '#18191a', '#9f8fef': '#8f7ee7', '#f8f8f8': '#1f1f21' },
+    extra: `.skin-trello, .tr-top { background: #1f1f21; } .tr-create { color: #1f1f21; } .tr-share { background: #cecfd2; color: #1f1f21; }
+      .tr-open { background: #2b2c2f; } .skin-trello .tr-body.selected { background: #303134; }`,
+  },
+  // Read from public pictures of the dark theme.
+  chatgpt: {
+    base: '#212121',
+    ink: '#ffffff',
+    map: {
+      '#f9f9f9': '#181818', '#ededed': '#2a2a2a', '#efefef': '#2a2a2a', '#ececec': '#303030', '#e6e6e6': '#303030', '#f4f4f4': '#303030', '#e3e3e3': '#424242',
+      '#c8c8c8': '#676767', '#5d5d5d': '#cdcdcd', '#8f8f8f': '#afafaf', 'ink:#0d0d0d': '#ffffff',
+    },
+    extra: `.cg-side-top > svg { filter: invert(1); } .cg-compose { background: #303030; } .cg-compose i { background: #ffffff; color: #0d0d0d; }
+      .skin-chatgpt .cg-part.selected { background: #282828; } .skin-chatgpt { --sel: #ffffff; }`,
+  },
+  // Estimated: no reference for a dark mode of the web app.
+  zalo: {
+    base: '#22262b',
+    ink: '#e6eaef',
+    map: {
+      '#ebecf0': '#16191d', '#f3f5f6': '#2b3036', '#dbebff': '#1d3a63', '#d6dbe1': '#3a3f46', '#7589a3': '#96a0ad', '#44566c': '#b6c0cc', '#081c36': '#e6eaef',
+      'ink:#005ae0': '#6aa5ff',
+    },
+    extra: `.za-rail { background: #10408c; } .za-day span { background: rgba(255, 255, 255, 0.14); } .skin-zalo .za-bubble :is(blockquote, .qblock) { background: rgba(130, 175, 255, 0.12); }
+      .za-tabs .on { box-shadow: inset 0 -2px #6aa5ff; }`,
+  },
+  // Read from public pictures of the dark theme.
+  linear: {
+    base: '#0f1011',
+    ink: '#e6e7ea',
+    map: {
+      '#eeeeee': '#080808', '#fcfcfd': '#0f1011', '#dcdcde': '#23252a', '#e6e6e8': '#23252a', '#f0f0f2': '#17181b', '#f3f4f6': '#17181b', '#e4e4e5': '#17181b',
+      '#dfdfe1': '#1f2024', '#edeef1': '#1f2024', '#f6f6f8': '#151618', '#edeefa': '#1b1d37', '#f5f5f7': '#17181b', '#f7f7fc': '#1b1c24', '#6b6f76': '#8a8f98',
+      '#9a9da3': '#62666d', '#f2be00': '#f2be00', '#b0b3b8': '#62666d', '#23252a': '#e6e7ea', 'ink:#5e6ad2': '#8b95f0',
+    },
+    extra: '.ln-card, .ln-add { background: #151618; } .ln-space > span:last-child { background: #1f2024; }',
   },
 };
 

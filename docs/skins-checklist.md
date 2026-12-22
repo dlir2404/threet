@@ -1,6 +1,6 @@
 # Skin verification
 
-Current source: Sheets, Excel, Google Docs, Gmail, Outlook, Slack, GitHub, Teams, Jira and Notion. The legal-library renderer is pending its required document-page reference; its card is hidden until it is implemented.
+Current source: Sheets, Excel, Google Docs, Gmail, Outlook, Slack, GitHub, Teams, Jira, Notion, ChatGPT, Zalo, Confluence, Linear and Trello. The legal-library renderer is pending its required document-page reference; its card is hidden until it is implemented.
 
 ## Completed automated checks
 
@@ -14,6 +14,7 @@ Current source: Sheets, Excel, Google Docs, Gmail, Outlook, Slack, GitHub, Teams
 - Gmail: sizes and colours measured on redacted copies of the inbox and conversation pages (default density). Labels are Gmail's standard Vietnamese interface strings; user labels, senders, subjects and addresses are never copied. The envelope mark is drawn from scratch, icons are Material Symbols, the boss inbox is fictional.
 - Outlook: no saved page was available. Layout follows public screenshots of Outlook on the web and the new Outlook (blue header, app rail, simplified ribbon, folders, message list, reading pane); sizes are estimated from them and colours use Fluent values. The marks are drawn from scratch, the boss inbox is fictional.
 - GitHub and Jira: sizes and colours measured on public issue pages of open-source projects (signed out); the signed-in header is an estimate. Teams and Notion: layout after public screenshots by Microsoft and Notion, sizes estimated. Icons are Material Symbols or drawn for the skin, the marks are drawn from scratch, item numbers, statuses and boss content are made up.
+- ChatGPT: sidebar, fonts and composer measured on the signed-out page, the conversation after public screenshots. Trello: measured on a public board; the open card after Atlassian's pictures. Confluence and Linear: after pictures in their documentation, sizes estimated. Zalo: after public screenshots of the desktop app, sizes and all dark colours estimated. Marks, statuses, labels and boss content are made up for the skins.
 - Light and dark: Slack's dark colours were measured and its light ones are estimated. The dark versions are derived from the light style sheets in `src/content/theme.ts`, with each app's own dark colours listed there. GitHub and Notion were read from public pages in dark mode, Jira and Teams use the published Atlassian and Fluent dark tokens, and Gmail, Outlook and Excel (for Windows) were measured on public pictures. Sheets and Docs have no dark mode on the web.
 
 These browser checks use synthetic data. They do not verify the current DOM, authenticated navigation or media playback of live sites.
@@ -28,7 +29,7 @@ These browser checks use synthetic data. They do not verify the current DOM, aut
 
 ## Live manual matrix (not yet run for these changes)
 
-Run each row with Sheets, Excel, Docs, Gmail, Outlook, Slack, GitHub, Teams, Jira and Notion on an authenticated tab.
+Run each row with Sheets, Excel, Docs, Gmail, Outlook, Slack, GitHub, Teams, Jira, Notion, ChatGPT, Zalo, Confluence, Linear and Trello on an authenticated tab.
 
 | Check | Threads | Reddit | voz |
 |---|---|---|---|

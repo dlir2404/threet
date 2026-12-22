@@ -147,6 +147,19 @@ import eye from '@material-symbols/svg-400/outlined/visibility.svg';
 import home from '@material-symbols/svg-400/outlined/home.svg';
 import doc from '@material-symbols/svg-400/outlined/description.svg';
 import circleDown from '@material-symbols/svg-400/outlined/arrow_drop_down_circle.svg';
+import mic from '@material-symbols/svg-400/outlined/mic.svg';
+import thumbUp from '@material-symbols/svg-400/outlined/thumb_up.svg';
+import thumbDown from '@material-symbols/svg-400/outlined/thumb_down.svg';
+import photoLibrary from '@material-symbols/svg-400/outlined/photo_library.svg';
+import contacts from '@material-symbols/svg-400/outlined/contact_page.svg';
+import addReaction from '@material-symbols/svg-400/outlined/add_reaction.svg';
+import layers from '@material-symbols/svg-400/outlined/layers.svg';
+import personAdd from '@material-symbols/svg-400/outlined/person_add.svg';
+import notes from '@material-symbols/svg-400/outlined/notes.svg';
+import focus from '@material-symbols/svg-400/outlined/filter_center_focus.svg';
+import map from '@material-symbols/svg-400/outlined/map.svg';
+import dockRight from '@material-symbols/svg-400/outlined/dock_to_right.svg';
+import work from '@material-symbols/svg-400/outlined/work.svg';
 
 export const icons = {
   search, undo, redo, print, formatPaint, attachMoney, percent, decimalDecrease, decimalIncrease,
@@ -165,5 +178,6 @@ export const icons = {
   call, calendar, cloud, addBox, groupAdd, meet,
   dockLeft, clockIcon, globe, board, share, eye,
   home, doc, circleDown,
+  mic, thumbUp, thumbDown, photoLibrary, contacts, addReaction, layers, personAdd, notes, focus, map, dockRight, work,
 };
 export type IconName = keyof typeof icons;

@@ -15,6 +15,11 @@ const PLACES: Partial<Record<SkinId, string>> = {
   github: 'Tìm trong issue',
   jira: 'Tìm trong công việc',
   notion: 'Tìm trong trang',
+  chatgpt: 'Tìm trong đoạn chat',
+  zalo: 'Tìm tin nhắn',
+  confluence: 'Tìm trong trang',
+  linear: 'Tìm trong issue',
+  trello: 'Tìm trong bảng',
 };
 
 /**

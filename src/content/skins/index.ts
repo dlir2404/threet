@@ -18,6 +18,16 @@ import { JiraApp } from './jira/App';
 import jiraCss from './jira/jira.css';
 import { NotionApp } from './notion/App';
 import notionCss from './notion/notion.css';
+import { ChatgptApp } from './chatgpt/App';
+import chatgptCss from './chatgpt/chatgpt.css';
+import { ZaloApp } from './zalo/App';
+import zaloCss from './zalo/zalo.css';
+import { ConfluenceApp } from './confluence/App';
+import confluenceCss from './confluence/confluence.css';
+import { LinearApp } from './linear/App';
+import linearCss from './linear/linear.css';
+import { TrelloApp } from './trello/App';
+import trelloCss from './trello/trello.css';
 import type { JSX } from 'preact';
 import type { State } from '../store';
 import type { SheetModel } from '../sheet';
@@ -65,6 +75,16 @@ skins.teams = { ...skins.teams, App: TeamsApp, css: teamsCss };
 skins.jira = { ...skins.jira, App: JiraApp, css: jiraCss };
 
 skins.notion = { ...skins.notion, App: NotionApp, css: notionCss };
+
+skins.chatgpt = { ...skins.chatgpt, App: ChatgptApp, css: chatgptCss };
+
+skins.zalo = { ...skins.zalo, App: ZaloApp, css: zaloCss };
+
+skins.confluence = { ...skins.confluence, App: ConfluenceApp, css: confluenceCss };
+
+skins.linear = { ...skins.linear, App: LinearApp, css: linearCss };
+
+skins.trello = { ...skins.trello, App: TrelloApp, css: trelloCss };
 
 const styles = new Map<string, string>();
 /** Shared styles plus those of a skin, light or dark. */
