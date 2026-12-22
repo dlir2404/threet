@@ -28,6 +28,7 @@ for (const [pkg, name] of [
   copyFileSync(join(root, 'node_modules', pkg, 'LICENSE'), join(dist, 'licenses', `${name}.txt`));
 }
 
+copyFileSync(join(root, 'assets/lato-OFL.txt'), join(dist, 'licenses/lato.txt'));
 copyFileSync(join(root, 'assets/slack-icons-NOTICE.txt'), join(dist, 'licenses/slack-icons.txt'));
 
 const output = join(root, 'build', 'release');

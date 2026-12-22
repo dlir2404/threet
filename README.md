@@ -30,18 +30,16 @@ There is no API key or threet backend. Posts are parsed locally using your exist
 
 ## Skins
 
-The skin picker is **unreleased**; build the current source to try it. Published releases may still have the original Sheets-only toolbar action.
-
 | Skin | Reading layout | Boss key |
 |---|---|---|
 | Google Sheets | Grid, formula bar, worksheet tabs | Fictional budget |
 | Excel | Green title bar, ribbon, grid, worksheet tabs | Fictional budget |
-| Google Docs | Document page, document tabs and outline | Fictional review policy |
+| Google Docs | Pageless document, document tabs and outline | Fictional review policy |
 | Slack | Dark navy sidebar, channels, messages and thread replies | Fictional planning conversation |
 
-Click the threet icon or the in-page **Giao diện** menu to switch without reloading. Each skin remembers its own document/workspace title, and the browser title and favicon follow it. The popup also toggles the current tab and opens the guide.
+Click the threet icon to switch without reloading, or switch in the page: the **Giao diện** menu in Sheets and Excel, **Extensions** in Google Docs, the gear in Slack. Each skin remembers its own document/workspace title, and the browser title and favicon follow it. The popup also toggles the current tab and opens the guide.
 
-For Slack, expand **Channels & Direct messages** in the popup and enter one name per line. Channel names label the open list tabs in order; extra channel names and DM names are decorative. Additional list tabs receive generic names. These settings do not connect to Slack or send messages. Defaults and boss conversations are fictional; no saved Slack workspace, channel, user, avatar or message is bundled.
+For Slack, expand **Channels & Direct messages** in the popup and enter one name per line. Channel names label the open list tabs in order; extra channel names and DM names are decorative. Additional list tabs receive generic names. Click an avatar to set that person's picture from an image URL. These settings do not connect to Slack or send messages. Defaults and boss conversations are fictional; no saved Slack workspace, channel, user, avatar or message is bundled.
 
 A legal-document-library skin is planned; it is not selectable yet.
 
@@ -54,7 +52,7 @@ threet is not on the Chrome Web Store yet. Install the prebuilt extension from [
 3. Open `chrome://extensions` and turn on **Developer mode**.
 4. Click **Load unpacked** and select the extracted folder containing `manifest.json`.
 5. Open [threads.com](https://www.threads.com), [reddit.com](https://www.reddit.com), or [voz.vn](https://voz.vn) as usual.
-6. In current source builds, click the threet icon to pick a skin and set its title.
+6. Click the threet icon to pick a skin and set its title.
 
 Keep that folder after installation: Chrome loads the extension from it. To update, replace its contents with the new release's files, click **Reload** on the extension in `chrome://extensions`, and reload your Threads, Reddit, and voz tabs. Unpacked extensions can't update themselves, so threet checks GitHub Releases once a day and shows a dialog with the download link and these steps when a new version is out.
 
@@ -163,7 +161,7 @@ Clicking the extension icon opens the skin picker and current-tab toggle. In Doc
 - [x] Boss key, show original, in-app guide
 - [ ] Reply and like from the sheet (comments as Sheets comments)
 - [ ] Profiles and search as sheets
-- [x] Google Docs, Excel and Slack skins (current source)
+- [x] Google Docs, Excel and Slack skins
 - [ ] Legal-document-library skin (awaiting document reference)
 - [ ] Settings page; Chrome Web Store release
 
