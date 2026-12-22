@@ -1,3 +1,4 @@
+import { withoutTitle } from '../src/content/ui/PostBody';
 import { describe, expect, it } from 'vitest';
 import { SKIN_IDS, skinInfo } from '../src/shared/skins';
 import { normalizeSettings, patchSettings } from '../src/shared/settings';
@@ -77,5 +78,11 @@ describe('skin settings', () => {
     expect(s.slackAvatars).toEqual({ 'voz:a': 'https://example.com/a.png' });
     expect(patchSettings(s, { zoom: 1.5 }).slackAvatars).toEqual(s.slackAvatars);
     expect(normalizeSettings().slackAvatars).toEqual({});
+  });
+  it('drops a title repeated as the first line, and nothing else', () => {
+    expect(withoutTitle({ title: 'Hello', text: 'Hello\nFirst line' })).toBe('First line');
+    expect(withoutTitle({ title: 'Hello', text: 'Hello' })).toBe('');
+    expect(withoutTitle({ title: 'Hello', text: 'Hello there' })).toBe('Hello there');
+    expect(withoutTitle({ text: 'Plain' })).toBe('Plain');
   });
 });

@@ -260,7 +260,7 @@ function MessagePane({ s, model, id, active, thread }: { s: State; model: SheetM
             </div>
           )}
           {post.title && <strong class="slack-post-title">{post.title}</strong>}
-          <PostBody post={post} row={i + 1} renderText={messageText} />
+          <PostBody post={post} row={i + 1} renderText={messageText} titled={!!post.title} />
           <Reactions likes={count(post.counts.like) ?? count(post.counts.score)} />
           {!thread && replies && (
             <ReplyBar

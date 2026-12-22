@@ -204,6 +204,8 @@ function BossDocument() {
   );
 }
 
+const titled = (row: SheetModel['rows'][number], i: number) => !!row.post?.title && (row.tone === 'strong' || i === 0);
+
 function Items({ s, model }: { s: State; model: SheetModel }) {
   const sel = currentSel();
   const rows: ComponentChildren = model.rows.map(
@@ -219,7 +221,7 @@ function Items({ s, model }: { s: State; model: SheetModel }) {
           }}
           onDblClick={() => actions.openCurrent()}
         >
-          {row.post.title && (row.tone === 'strong' || i === 0) && <h1>{row.post.title}</h1>}
+          {titled(row, i) && <h1>{row.post.title}</h1>}
           <div class="doc-byline">
             <span class="doc-chip">
               <I n="person" />
@@ -227,7 +229,7 @@ function Items({ s, model }: { s: State; model: SheetModel }) {
             </span>
             {formatTime(row.post.time) || row.post.timeLabel} · {row.post.ordinal || row.no}
           </div>
-          <PostBody post={row.post} row={i + 1} />
+          <PostBody post={row.post} row={i + 1} titled={titled(row, i)} />
         </section>
       ),
   );

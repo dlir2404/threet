@@ -3,16 +3,25 @@ import type { Post } from '../../shared/types';
 import { actions } from '../actions';
 import { textColumn } from '../sheet';
 
+export function withoutTitle({ title, text }: Pick<Post, 'title' | 'text'>): string {
+  if (!title || !(text === title || text.startsWith(title + '\n'))) return text;
+  return text.slice(title.length).trimStart();
+}
+
 export function PostBody({
   post,
   row,
   renderText,
+  titled = false,
 }: {
   post: Post;
   row: number;
   /** Skin-specific inline formatting of the text. */
   renderText?: (text: string) => ComponentChildren;
+  /** The skin already shows the title as a heading: some sites repeat it as the first line of the text. */
+  titled?: boolean;
 }) {
+  const text = titled ? withoutTitle(post) : post.text;
   return (
     <div class="post-body">
       {post.quotes?.map((q, i) => (
@@ -28,7 +37,7 @@ export function PostBody({
           <span>{q.text}</span>
         </button>
       ))}
-      <div class="post-text">{renderText ? renderText(post.text) : post.text}</div>
+      {text && <div class="post-text">{renderText ? renderText(text) : text}</div>}
       {!!post.media.length && (
         <div class="post-media">
           {post.media.map((m, i) => (
