@@ -115,6 +115,14 @@ export const columnsMark: Mark = {
   body: '<rect x=".5" y=".5" width="23" height="23" rx="5.5" fill="#1868db"/><rect x="5" y="5" width="5.8" height="13.5" rx="1.3" fill="#fff"/><rect x="13.2" y="5" width="5.8" height="8.5" rx="1.3" fill="#fff"/>',
 };
 
+/** A hall with columns on a red seal. */
+export const columnsHallMark: Mark = {
+  viewBox: '0 0 24 24',
+  body:
+    '<circle cx="12" cy="12" r="11.5" fill="#c9252b"/><circle cx="12" cy="12" r="9.6" fill="none" stroke="#fff" stroke-width=".9"/>' +
+    '<path d="M12 5.4l5.6 3.3H6.4zM7.3 9.6h1.9v5.6H7.3zm3.75 0h1.9v5.6h-1.9zm3.75 0h1.9v5.6h-1.9zM6.2 16h11.6v1.7H6.2z" fill="#fff"/>',
+};
+
 /** Tab icon: the mark centred in a square, as a data URL. */
 export function markIcon({ viewBox, body }: Mark): string {
   const [, , w, h] = viewBox.split(' ').map(Number);

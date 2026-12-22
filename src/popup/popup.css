@@ -35,7 +35,7 @@
 }
 body {
   margin: 0;
-  width: 460px;
+  width: 540px;
   overflow-x: hidden;
   background: var(--bg);
   color: var(--ink);
@@ -147,7 +147,7 @@ h2 {
   font-weight: 600;
 }
 .skin-cards {
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 12px 8px;
   margin: 0;
 }

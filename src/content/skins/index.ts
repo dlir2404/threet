@@ -28,6 +28,8 @@ import { LinearApp } from './linear/App';
 import linearCss from './linear/linear.css';
 import { TrelloApp } from './trello/App';
 import trelloCss from './trello/trello.css';
+import { LawApp } from './law/App';
+import lawCss from './law/law.css';
 import type { JSX } from 'preact';
 import type { State } from '../store';
 import type { SheetModel } from '../sheet';
@@ -85,6 +87,8 @@ skins.confluence = { ...skins.confluence, App: ConfluenceApp, css: confluenceCss
 skins.linear = { ...skins.linear, App: LinearApp, css: linearCss };
 
 skins.trello = { ...skins.trello, App: TrelloApp, css: trelloCss };
+
+skins.law = { ...skins.law, App: LawApp, css: lawCss };
 
 const styles = new Map<string, string>();
 /** Shared styles plus those of a skin, light or dark. */

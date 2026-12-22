@@ -20,6 +20,7 @@ const PLACES: Partial<Record<SkinId, string>> = {
   confluence: 'Tìm trong trang',
   linear: 'Tìm trong issue',
   trello: 'Tìm trong bảng',
+  law: 'Tìm trong văn bản',
 };
 
 /**

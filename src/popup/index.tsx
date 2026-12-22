@@ -165,7 +165,7 @@ function Popup() {
               ? 'Đang kiểm tra tab…'
               : status
                 ? `${status.visible ? 'Đang bật' : 'Đang tắt'} trên ${status.site}`
-                : 'Chỉ dùng được trên Threads, Reddit và voz.vn'}
+                : 'Chỉ dùng được trên Threads, Reddit, X và voz.vn'}
           </p>
         </div>
         <input

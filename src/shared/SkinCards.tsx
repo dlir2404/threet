@@ -1,5 +1,5 @@
 import type { JSX } from 'preact';
-import { AVAILABLE_SKIN_IDS, skinInfo, type SkinId } from './skins';
+import { SKIN_IDS, skinInfo, type SkinId } from './skins';
 
 const lines = (x: number, ys: number[], widths: number[], color: string, h = 2) =>
   ys.map((y, i) => <rect key={y} x={x} y={y} width={widths[i % widths.length]} height={h} rx={h / 2} fill={color} />);
@@ -336,8 +336,24 @@ const thumbs: Record<SkinId, () => JSX.Element> = {
   law: () => (
     <>
       <rect width="96" height="60" fill="#fff" />
-      <rect width="96" height="12" fill="#d97706" />
-      {lines(6, [18, 24, 30, 36, 42, 48], [84, 78, 84, 60], '#c3c9d1')}
+      <rect width="96" height="8" fill="#eb9f3e" />
+      <circle cx="9" cy="7" r="5.6" fill="#c9252b" />
+      {lines(18, [3.2], [22], '#b3261e', 2)}
+      <rect x="4" y="17" width="18" height="38" rx="1.5" fill="#fdf3e6" />
+      <rect x="4" y="17" width="18" height="5" rx="1.5" fill="#f3b256" />
+      {lines(6.5, [26, 31, 36, 41, 46], [13, 11, 13, 9, 12], '#8b93a0', 1.4)}
+      <rect x="26" y="17" width="16" height="5" rx="1" fill="#eb9f3e" />
+      <rect x="43" y="17" width="14" height="5" rx="1" fill="#e9e4df" />
+      <rect x="26" y="22" width="66" height=".9" fill="#eb9f3e" />
+      {[27, 37, 47].map((y, i) => (
+        <g key={y}>
+          {i === 1 && <rect x="26" y={y - 2} width="66" height="9" fill="#f4f4f4" />}
+          <rect x="27.5" y={y} width="4" height="4" rx=".8" fill={i ? '#d4d4d4' : '#e2231a'} />
+          {lines(34, [y], [37], '#3a3d42', 1.7)}
+          {lines(34, [y + 3.4], [25], '#5b86b8', 1.3)}
+          {lines(77, [y, y + 3.4], [13, 10], '#b9bdc4', 1.2)}
+        </g>
+      ))}
     </>
   ),
 };
@@ -345,7 +361,7 @@ const thumbs: Record<SkinId, () => JSX.Element> = {
 export function SkinCards({ value, onChange }: { value: SkinId; onChange: (id: SkinId) => void }) {
   return (
     <div class="skin-cards" role="group" aria-label="Giao diện">
-      {AVAILABLE_SKIN_IDS.map((id) => (
+      {SKIN_IDS.map((id) => (
         <button
           key={id}
           type="button"

@@ -1,4 +1,4 @@
-import { AVAILABLE_SKIN_IDS, skinInfo } from '../../../shared/skins';
+import { SKIN_IDS, skinInfo } from '../../../shared/skins';
 import { site } from '../../site';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { actions } from '../../actions';
@@ -10,7 +10,7 @@ const SEP: MenuItem = { sep: true };
 
 function menus(s: State): Record<string, MenuItem[]> {
   return {
-    'Giao diện': AVAILABLE_SKIN_IDS.map(id=>({label:skinInfo[id].name, checked:id===s.settings.skin, action:()=>actions.setSkin(id)})),
+    'Giao diện': SKIN_IDS.map(id=>({label:skinInfo[id].name, checked:id===s.settings.skin, action:()=>actions.setSkin(id)})),
     File: [
       dummy('New', undefined, { sub: true }), dummy('Open', '⌘O'), dummy('Import'), dummy('Make a copy'), SEP,
       dummy('Share', undefined, { sub: true }), dummy('Email', undefined, { sub: true }), dummy('Download', undefined, { sub: true }), SEP,

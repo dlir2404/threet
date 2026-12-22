@@ -9,7 +9,7 @@ import { UpdateDialog } from './Update';
 import { DirectVideo, VideoMirror } from './Video';
 import { I, useStore, type MenuItem } from './common';
 
-const OWN_PROGRESS: SkinId[] = ['outlook', 'github', 'teams', 'jira', 'notion', 'chatgpt', 'zalo', 'confluence', 'linear', 'trello'];
+const OWN_PROGRESS: SkinId[] = ['outlook', 'github', 'teams', 'jira', 'notion', 'chatgpt', 'zalo', 'confluence', 'linear', 'trello', 'law'];
 
 export function App() {
   const s = useStore();

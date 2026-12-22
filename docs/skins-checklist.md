@@ -1,6 +1,6 @@
 # Skin verification
 
-Current source: Sheets, Excel, Google Docs, Gmail, Outlook, Slack, GitHub, Teams, Jira, Notion, ChatGPT, Zalo, Confluence, Linear and Trello. The legal-library renderer is pending its required document-page reference; its card is hidden until it is implemented.
+Current source: Sheets, Excel, Google Docs, Gmail, Outlook, Slack, GitHub, Teams, Jira, Notion, ChatGPT, Zalo, Confluence, Linear, Trello and the legal library.
 
 ## Completed automated checks
 
@@ -52,6 +52,6 @@ Run each row with Sheets, Excel, Docs, Gmail, Outlook, Slack, GitHub, Teams, Jir
 
 ## Remaining plan work
 
-- Obtain the detailed legal document reference required by `skins-plan.md`, implement phase 6, and compare list/detail views against the references.
+- X: check the home feed, long scrolling and video while signed in (only public pages were checked).
 - Complete the live manual matrix, then finish phase 7 for all five skins.
 - No push, tag or release is part of this work.

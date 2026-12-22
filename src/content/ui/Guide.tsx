@@ -15,14 +15,14 @@ interface Section {
 }
 
 export const GUIDE: Section[] = [
-  {title:'Chọn giao diện',body:()=> <><p>Bấm icon threet trên thanh Chrome để chọn giao diện, đặt tên tài liệu hoặc bật/tắt cho tab hiện tại. Trong trang, mở menu <b>Giao diện</b> (Sheets), <b>Extensions</b> (Docs) <b>Settings</b> (GitHub, Notion), nút ⋯ góc phải (Teams, ChatGPT, Linear, Trello) hoặc bánh răng (các giao diện còn lại) để đổi ngay.</p><p>Mục <b>Màu nền</b> trong popup chọn sáng, tối hoặc theo máy. Google Sheets và Docs chỉ có bản sáng, vì bản web thật của chúng không có chế độ tối.</p><SkinCards value={store.state.settings.skin} onChange={id=>actions.setSkin(id)}/><p>Slack có danh sách channel và DM tuỳ chỉnh trong popup. Các tên mặc định và nội dung boss key đều là hư cấu.</p></>},
+  {title:'Chọn giao diện',body:()=> <><p>Bấm icon threet trên thanh Chrome để chọn giao diện, đặt tên tài liệu hoặc bật/tắt cho tab hiện tại. Trong trang, mở menu <b>Giao diện</b> (Sheets, Văn bản luật), <b>Extensions</b> (Docs) <b>Settings</b> (GitHub, Notion), nút ⋯ góc phải (Teams, ChatGPT, Linear, Trello) hoặc bánh răng (các giao diện còn lại) để đổi ngay.</p><p>Mục <b>Màu nền</b> trong popup chọn sáng, tối hoặc theo máy. Google Sheets, Docs và Văn bản luật chỉ có bản sáng, vì bản web thật của chúng không có chế độ tối.</p><SkinCards value={store.state.settings.skin} onChange={id=>actions.setSkin(id)}/><p>Slack có danh sách channel và DM tuỳ chỉnh trong popup. Các tên mặc định và nội dung boss key đều là hư cấu.</p></>},
   {
     title: 'Bắt đầu',
     body: () => (
       <>
         <p>
           <b>threet</b> phủ giao diện làm việc lên trang {site().name}. Nội dung lấy trực tiếp từ trang {site().name} thật bên dưới,
-          nên bạn vẫn đăng nhập và đọc như bình thường, chỉ là nhìn giống đang làm việc. Hiện hỗ trợ Threads, Reddit và voz.vn.
+          nên bạn vẫn đăng nhập và đọc như bình thường, chỉ là nhìn giống đang làm việc. Hiện hỗ trợ Threads, Reddit, X và voz.vn.
         </p>
         <ul>
           <li>Mỗi <b>hàng</b> là một bài viết. Hàng <b>5.1</b> là trả lời hiện ngay dưới bài 5 (Threads), hay bình luận con của bình luận 5 (khi mở một bài).</li>
@@ -77,7 +77,7 @@ export const GUIDE: Section[] = [
     body: () => (
       <ul>
         <li><b>Tìm trong thớt voz:</b> <K>⌘F</K> hoặc <K>/</K>, nhập <b>từ khoá</b> và/hoặc <b>người đăng</b>, bấm <K>Enter</K>. voz tìm trên cả thớt (đang ở box thì cả box), kết quả mở thành tab <b>🔍</b>; <K>Enter</K> ở một kết quả nhảy thẳng tới trang có bài đó.</li>
-        <li><b>Threads, Reddit:</b> <K>⌘F</K> tìm trong các dòng đã tải (cả chữ lẫn tên người đăng), ô khớp tô xanh; <K>Enter</K> / <K>⇧Enter</K> tới kết quả sau / trước, nút phễu chỉ hiện dòng khớp.</li>
+        <li><b>Threads, Reddit, X:</b> <K>⌘F</K> tìm trong các dòng đã tải (cả chữ lẫn tên người đăng), ô khớp tô xanh; <K>Enter</K> / <K>⇧Enter</K> tới kết quả sau / trước, nút phễu chỉ hiện dòng khớp.</li>
         <li>Gõ không dấu thì khớp mọi dấu (“sua” ra cả “sữa”, “sửa”), gõ có dấu thì khớp đúng dấu. <K>Esc</K> đóng ô tìm.</li>
         <li><b>Thớt nhiều trang:</b> mỗi lần hiện một trang như voz, góc phải dưới ghi <b>Trang 3 / 150</b>. <K>,</K> <K>.</K> sang trang trước / sau, <K>g</K> rồi gõ số trang (hoặc “cuối”) để nhảy tới. Hai nút ⏮ ⏭ về trang đầu / cuối.</li>
         <li><b>Trích dẫn:</b> khung xám ở đầu ô là đoạn bài đó trích. Bấm vào khung (hoặc <K>q</K>) để tới bài gốc: khác trang thì tự mở trang đó, khác thớt thì mở tab mới; <K>Backspace</K> để quay lại chỗ cũ.</li>

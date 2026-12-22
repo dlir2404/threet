@@ -10,7 +10,7 @@ import { subjectOf } from './gmail/mail';
 import { personKey, Picture } from './slack/avatars';
 import { BOSS_WORK, type Work } from './work';
 
-/** Shared by the skins that show a list of items and one open item (GitHub, Teams, Jira, Notion, ChatGPT, Zalo, Confluence, Linear, Trello). */
+/** Shared by the skins that show a list of items and one open item (GitHub, Teams, Jira, Notion, ChatGPT, Zalo, Confluence, Linear, Trello, legal library). */
 
 const count = (v?: string) => (v && v !== '0' ? v : undefined);
 export const likesOf = (p: Post) => count(p.counts.like) ?? count(p.counts.score);

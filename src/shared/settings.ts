@@ -1,4 +1,4 @@
-import { defaultTitles, isSkin, AVAILABLE_SKIN_IDS, SKIN_IDS, type SkinId } from './skins';
+import { defaultTitles, isSkin, SKIN_IDS, type SkinId } from './skins';
 export const THEMES = ['light', 'dark', 'system'] as const;
 export type Theme = (typeof THEMES)[number];
 export interface Settings {
@@ -78,7 +78,7 @@ export function avatarUrl(v: unknown): string | undefined {
 /** Normalize old settings without dropping unrelated preferences. */
 export function normalizeSettings(saved: Partial<Settings> = {}): Settings {
   const skin =
-    isSkin(saved.skin) && AVAILABLE_SKIN_IDS.includes(saved.skin as (typeof AVAILABLE_SKIN_IDS)[number])
+    isSkin(saved.skin) && SKIN_IDS.includes(saved.skin as (typeof SKIN_IDS)[number])
       ? saved.skin
       : 'sheets';
   const titles = defaultTitles();

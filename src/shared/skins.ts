@@ -1,8 +1,6 @@
-import { bubbleMark, columnsMark, knotMark, stripesMark, wikiMark, teamMark, ticketMark, pageMark, chatMark, codeMark, envelopeMark, mailMark, markIcon, type Mark } from './marks';
+import { bubbleMark, columnsMark, columnsHallMark, knotMark, stripesMark, wikiMark, teamMark, ticketMark, pageMark, chatMark, codeMark, envelopeMark, mailMark, markIcon, type Mark } from './marks';
 
 export const SKIN_IDS = ['sheets', 'excel', 'docs', 'gmail', 'outlook', 'slack', 'github', 'teams', 'jira', 'notion', 'chatgpt', 'zalo', 'confluence', 'linear', 'trello', 'law'] as const;
-// The legal document renderer awaits its required reference page.
-export const AVAILABLE_SKIN_IDS = SKIN_IDS.filter((id) => id !== 'law');
 export type SkinId = (typeof SKIN_IDS)[number];
 export const skinInfo: Record<SkinId, { name: string; defaultTitle: string; grid: boolean; color: string; /** The app has a dark mode of its own (on the web, Google Sheets and Docs do not). */ dark: boolean }> =
   {
@@ -21,13 +19,13 @@ export const skinInfo: Record<SkinId, { name: string; defaultTitle: string; grid
     confluence: { name: 'Confluence', defaultTitle: 'Team space', grid: false, color: '#1868db', dark: true },
     linear: { name: 'Linear', defaultTitle: 'Workspace', grid: false, color: '#5e6ad2', dark: true },
     trello: { name: 'Trello', defaultTitle: 'Project board', grid: false, color: '#1868db', dark: true },
-    law: { name: 'Thư viện văn bản', defaultTitle: 'Thư Viện Văn Bản', grid: false, color: '#d16a08', dark: false },
+    law: { name: 'Văn bản luật', defaultTitle: 'Thư Viện Văn Bản', grid: false, color: '#eb9f3e', dark: false },
   };
 export const isSkin = (v: unknown): v is SkinId => SKIN_IDS.includes(v as SkinId);
 export const defaultTitles = () =>
   Object.fromEntries(SKIN_IDS.map((id) => [id, skinInfo[id].defaultTitle])) as Record<SkinId, string>;
 
-const marks: Partial<Record<SkinId, Mark>> = { gmail: mailMark, outlook: envelopeMark, slack: chatMark, github: codeMark, teams: teamMark, jira: ticketMark, notion: pageMark, chatgpt: knotMark, zalo: bubbleMark, confluence: wikiMark, linear: stripesMark, trello: columnsMark };
+const marks: Partial<Record<SkinId, Mark>> = { gmail: mailMark, outlook: envelopeMark, slack: chatMark, github: codeMark, teams: teamMark, jira: ticketMark, notion: pageMark, chatgpt: knotMark, zalo: bubbleMark, confluence: wikiMark, linear: stripesMark, trello: columnsMark, law: columnsHallMark };
 /** Tab icons. Sheets has its own in content/ui/common.tsx. */
 export function skinFavicon(id: SkinId): string {
   const mark = marks[id];

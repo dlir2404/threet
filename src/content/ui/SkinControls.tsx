@@ -2,11 +2,11 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { actions } from '../actions';
 import type { State } from '../store';
-import { AVAILABLE_SKIN_IDS, skinInfo } from '../../shared/skins';
+import { SKIN_IDS, skinInfo } from '../../shared/skins';
 import { openMenu } from './common';
 
 const skinItems = (s: State) =>
-  AVAILABLE_SKIN_IDS.map((id) => ({
+  SKIN_IDS.map((id) => ({
     label: skinInfo[id].name,
     checked: id === s.settings.skin,
     action: () => actions.setSkin(id),
