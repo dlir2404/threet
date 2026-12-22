@@ -2,6 +2,7 @@ import type { ComponentChildren } from 'preact';
 import type { Post } from '../../shared/types';
 import { actions } from '../actions';
 import { textColumn } from '../sheet';
+import { PostVideo } from './PostVideo';
 
 export function withoutTitle({ title, text }: Pick<Post, 'title' | 'text'>): string {
   if (!title || !(text === title || text.startsWith(title + '\n'))) return text;
@@ -40,20 +41,22 @@ export function PostBody({
       {text && <div class="post-text">{renderText ? renderText(text) : text}</div>}
       {!!post.media.length && (
         <div class="post-media">
-          {post.media.map((m, i) => (
-            <button
-              title={m.alt || (m.kind === 'video' ? 'Play video' : 'Open image')}
-              onClick={(e) => {
-                e.stopPropagation();
-                actions.openMedia(post.media, i, post.code);
-              }}
-            >
-              {m.src && (
-                <img src={m.src} alt={m.alt || ''} loading="lazy" referrerpolicy="origin-when-cross-origin" />
-              )}
-              {m.kind === 'video' && <span>▶ Video</span>}
-            </button>
-          ))}
+          {post.media.map((m, i) =>
+            m.kind === 'video' ? (
+              <PostVideo key={m.vkey ?? i} media={post.media} index={i} code={post.code} />
+            ) : (
+              <button
+                key={i}
+                title={m.alt || 'Open image'}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  actions.openMedia(post.media, i, post.code);
+                }}
+              >
+                {m.src && <img src={m.src} alt={m.alt || ''} loading="lazy" referrerpolicy="origin-when-cross-origin" />}
+              </button>
+            ),
+          )}
         </div>
       )}
       {post.link && (

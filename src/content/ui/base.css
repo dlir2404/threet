@@ -247,6 +247,16 @@ table.cols .tri { display: inline-block; width: 0; height: 0; border-left: 7px s
 .post-media button { position: relative; max-width: 100%; }
 .post-media img { max-height: 180px; max-width: 100%; border-radius: 5px; display: block; }
 .post-media span { display: block; padding: 5px; }
+.post-media .post-video { display: block; min-width: 96px; min-height: 96px; padding: 0; border-radius: 5px; overflow: hidden; background: #1f2226; }
+.post-media .post-video.blank { width: 320px; aspect-ratio: 16 / 9; background: linear-gradient(135deg, #3a4048, #1f2226); }
+.post-media .post-video img { max-height: 320px; margin: 0 auto; }
+.post-video video { display: block; max-width: 100%; max-height: 320px; margin: 0 auto; pointer-events: none; }
+.post-video i { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(0, 0, 0, 0.6); color: #fff; }
+.post-video:hover i { background: rgba(0, 0, 0, 0.8); }
+.post-media .post-video i svg { width: 32px; height: 32px; }
+.post-media .vm { max-width: 100%; }
+.post-media .vm video { max-width: 100%; max-height: 420px; }
+.post-media .vm span, .post-media .vm button { padding: 0; font: 11px var(--ui-font); color: #e8eaed; }
 .post-link { color: #1264a3; display: inline-block; margin-top: 8px; }
 .post-body .qblock { display: block; width: 100%; text-align: left; padding: 8px 12px; background: #f4f5f7; border-left: 3px solid #bdc1c6; margin: 8px 0; color: #444; }
 .post-body .qblock span { display: block; white-space: pre-wrap; }
@@ -255,3 +265,11 @@ table.cols .tri { display: inline-block; width: 0; height: 0; border-left: 7px s
 .round-btn { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--ink2); }
 .round-btn:hover { background: var(--hover); }
 .round-btn svg { width: 24px; height: 24px; }
+
+/* Outlines of messages that are still loading. */
+.sk-item { display: flex; gap: 12px; padding: 16px; }
+.sk-item > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
+.sk-item i { height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--sk, #e9ebee) 30%, var(--sk-light, #f6f7f8) 50%, var(--sk, #e9ebee) 70%) 0 0 / 300% 100%; animation: sk 1.4s linear infinite; }
+.sk-item .sk-face { width: 40px; height: 40px; flex: none; border-radius: 50%; }
+@keyframes sk { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .sk-item i { animation: none; } }

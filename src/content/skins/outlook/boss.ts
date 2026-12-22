@@ -1,0 +1,13 @@
+/** Fictional inbox, written for the disguise. */
+export const BOSS_MAIL: { from: string; subject: string; body: string; daysAgo: number; hour: number; minute: number; unread?: boolean }[] = [
+  { from: 'Facilities Team', subject: 'Equipment inventory for this quarter', body: 'Hello everyone,\n\nPlease review the equipment list for your team and reply with any corrections by Friday afternoon.\n\nItems that are no longer in use can be returned to the storage room on the second floor.\n\nThank you,\nFacilities Team', daysAgo: 0, hour: 8, minute: 42, unread: true },
+  { from: 'Jordan Lee', subject: 'Re: Draft of the quarterly plan', body: 'Hi all,\n\nI updated the timeline and moved two milestones to the following week. Could you take another look at section 3 before the review?\n\nThe open questions are listed at the end of the document.\n\nBest,\nJordan', daysAgo: 0, hour: 8, minute: 15, unread: true },
+  { from: 'Finance Office', subject: 'Reminder: expense reports', body: 'Reports received after the 25th will be processed in the next payment period.\n\nPlease attach all receipts as a single file.', daysAgo: 0, hour: 7, minute: 58 },
+  { from: 'Sam Taylor', subject: 'Notes from the Monday meeting', body: 'Here are the notes and the action items from the meeting. Let me know if I missed anything.\n\n1. Confirm the review dates\n2. Update the shared checklist\n3. Collect feedback from each team', daysAgo: 1, hour: 15, minute: 45 },
+  { from: 'Learning and Development', subject: 'Session on the new approval process', body: 'The session takes 45 minutes, with time for questions at the end. A recording will be available afterwards.', daysAgo: 1, hour: 10, minute: 35 },
+  { from: 'Alex Morgan', subject: 'Summary of last month', body: 'The figures have been checked. Rows that still need confirmation are marked in yellow.', daysAgo: 1, hour: 9, minute: 20 },
+  { from: 'IT Support', subject: 'Planned maintenance this weekend', body: 'Shared drives will be unavailable from Saturday 10 PM to Sunday 2 AM. No action is needed.', daysAgo: 1, hour: 9, minute: 5 },
+  { from: 'Jordan Lee', subject: 'Re: Report template feedback', body: 'Agreed. A shorter introduction and a comparison table would make it easier to read.', daysAgo: 4, hour: 19, minute: 45 },
+  { from: 'People Team', subject: 'Remaining leave days', body: 'Please check your remaining leave days and tell us if anything looks wrong.', daysAgo: 4, hour: 17, minute: 5 },
+  { from: 'Sam Taylor', subject: 'Checklist before the handover', body: 'The list covers documents, access and contact persons for each area.', daysAgo: 5, hour: 17, minute: 30 },
+];

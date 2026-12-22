@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { textOf } from '../src/content/dom';
-import { parseGroups, parsePostPath, parseThread } from '../src/sites/threads/parser';
+import { parseGroups, parsePost, parsePostPath, parseThread } from '../src/sites/threads/parser';
 
 const FEED = resolve(__dirname, 'fixtures/feed-home.html');
 const hasFeed = existsSync(FEED);
@@ -25,6 +25,36 @@ describe('textOf', () => {
   it('turns <br> and blocks into newlines', () => {
     const d = new DOMParser().parseFromString('<span>a<br>b<div>c</div>d</span>', 'text/html');
     expect(textOf(d.body.firstElementChild!)).toBe('a\nb\nc\nd');
+  });
+});
+
+describe('action counts', () => {
+  const button = (n = '') => `<div role="button"><svg></svg>${n && `<span dir="auto">${n}</span>`}</div>`;
+  const post = (above: string) => {
+    const d = new DOMParser().parseFromString(
+      `<div data-pressable-container="true"><div><a href="/@a/post/ABC"><time datetime="2026-10-12T09:00:00Z">1h</time></a>${button()}</div>
+       <span dir="auto">Hello</span><div>${above}</div><div>${button('98')}${button('5')}${button()}${button('2')}</div><div>${button('Top')}${button('View activity')}</div></div>`,
+      'text/html',
+    );
+    return parsePost(d.body.firstElementChild!)!;
+  };
+  it('ignores buttons labelled with words, such as "View activity"', () => {
+    expect(post('').counts).toEqual({ like: '98', reply: '5', repost: '', share: '2' });
+    expect(post(button('View activity') + button('Top') + button('Follow') + button('More')).counts.like).toBe('98');
+  });
+});
+
+describe('videos', () => {
+  const media = (src: string) => {
+    const d = new DOMParser().parseFromString(
+      `<div data-pressable-container="true"><a href="/@a/post/ABC"><time datetime="2026-10-12T09:00:00Z">1h</time></a><video src="${src}"></video></div>`,
+      'text/html',
+    );
+    return parsePost(d.body.firstElementChild!)!.media;
+  };
+  it('plays files from the CDN directly and mirrors page-local streams', () => {
+    expect(media('https://cdn.example/a.mp4')).toMatchObject([{ kind: 'video', play: 'https://cdn.example/a.mp4', vkey: 'ABC:v0' }]);
+    expect(media('blob:https://www.threads.com/x')[0].play).toBeUndefined();
   });
 });
 

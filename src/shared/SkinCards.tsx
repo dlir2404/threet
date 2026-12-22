@@ -74,6 +74,28 @@ const thumbs: Record<SkinId, () => JSX.Element> = {
       {lines(48, [36.5, 45, 54], [40, 33, 37], '#b4bac2')}
     </>
   ),
+  outlook: () => (
+    <>
+      <rect width="96" height="60" fill="#f0f0f0" />
+      <rect width="96" height="8" fill="#0f6cbd" />
+      <rect x="28" y="2.2" width="34" height="3.8" rx="1" fill="#fff" />
+      <rect x="3" y="11" width="90" height="7" rx="1.5" fill="#fff" />
+      <rect x="5" y="12.5" width="13" height="4" rx="1" fill="#0f6cbd" />
+      {[22, 28, 34, 40, 46].map((x, i) => (
+        <rect key={x} x={x} y="12.7" width="3.5" height="3.5" rx="1" fill={['#9aa0a6', '#5fb35c', '#d0646d', '#a76fb1', '#5b9bd5'][i]} />
+      ))}
+      <rect x="3" y="28" width="17" height="5" rx="1.2" fill="#cfe4fa" />
+      {lines(5, [23, 29.5, 37, 43], [12, 11, 13, 9], '#aab0b7')}
+      <rect x="23" y="21" width="29" height="39" rx="1.5" fill="#fff" />
+      <rect x="23" y="21" width="29" height="10" fill="#cfe4fa" />
+      <rect x="23" y="31" width="1.4" height="10" fill="#0f6cbd" />
+      {[23.5, 33.5, 43.5, 53.5].map((y) => lines(27, [y, y + 3.6], [13, 21], '#a5abb3', 1.8))}
+      <rect x="55" y="21" width="38" height="39" rx="1.5" fill="#fff" />
+      <circle cx="60.5" cy="27" r="2.8" fill="#e8b28f" />
+      {lines(65, [25.5], [16], '#5f6b7a')}
+      {lines(59, [34, 39, 44, 49], [29, 26, 29, 15], '#c3c9d1')}
+    </>
+  ),
   slack: () => (
     <>
       <rect width="96" height="60" fill="#1a1d21" />

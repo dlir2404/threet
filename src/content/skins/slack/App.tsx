@@ -5,6 +5,7 @@ import { actions } from '../../actions';
 import { buildModel, textColumn, type SheetModel } from '../../sheet';
 import type { State, Tab } from '../../store';
 import { SkinMenu, SkinTitle } from '../../ui/SkinControls';
+import { EmptySheet } from '../../ui/Loading';
 import { PostBody } from '../../ui/PostBody';
 import { Pager } from '../../ui/Pager';
 import { FindBar } from '../../ui/FindBar';
@@ -287,7 +288,7 @@ function MessagePane({ s, model, id, active, thread }: { s: State; model: SheetM
         style={{ fontSize: 15 * s.settings.zoom }}
       >
         {!rows.length && (
-          <div class="reading-empty">{s.loading ? 'Đang tải nội dung…' : 'Chưa có tin nhắn. Bấm R để tải lại.'}</div>
+          <EmptySheet s={s} n={4}>Chưa có tin nhắn. Bấm R để tải lại.</EmptySheet>
         )}
         {thread
           ? model.rows.map((row, i) => (
@@ -306,7 +307,7 @@ function MessagePane({ s, model, id, active, thread }: { s: State; model: SheetM
                 {day.rows.map(({ row, index }, j) => row.post && message(row.post, index, day.rows[j - 1]?.row.post, day.label))}
               </section>
             ))}
-        {active && model.pageable && (
+        {active && model.pageable && !!rows.length && (
           <button class="reader-load" disabled={s.loading} onClick={() => actions.loadMore()}>
             Tải thêm
           </button>

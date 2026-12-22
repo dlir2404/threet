@@ -5,6 +5,7 @@ import { actions, currentSel } from '../../actions';
 import { textColumn, type SheetModel, type SheetRow } from '../../sheet';
 import type { State, Tab } from '../../store';
 import { FindBar } from '../../ui/FindBar';
+import { EmptySheet } from '../../ui/Loading';
 import { Pager } from '../../ui/Pager';
 import { PostBody } from '../../ui/PostBody';
 import { SkinMenu } from '../../ui/SkinControls';
@@ -228,8 +229,8 @@ function Inbox({ s, model, mails, scroll }: { s: State; model: SheetModel; mails
             </div>
           ))}
         </div>
-        {!mails.length && <p class="reading-empty">{s.loading ? 'Đang tải…' : 'Không có thư nào. Bấm R để tải lại.'}</p>}
-        {model.pageable && !s.boss && <LoadMore s={s} />}
+        {!mails.length && <EmptySheet s={s} n={4}>Không có thư nào. Bấm R để tải lại.</EmptySheet>}
+        {model.pageable && !s.boss && !!mails.length && <LoadMore s={s} />}
       </div>
     </>
   );
@@ -324,8 +325,8 @@ function Conversation({ s, model, title, folder, scroll }: { s: State; model: Sh
                 </article>
               ),
           )}
-          {!model.rows.length && <p class="reading-empty">{s.loading ? 'Đang tải…' : 'Không có thư nào. Bấm R để tải lại.'}</p>}
-          {model.pageable && <LoadMore s={s} />}
+          {!model.rows.length && <EmptySheet s={s} n={4}>Không có thư nào. Bấm R để tải lại.</EmptySheet>}
+          {model.pageable && !!model.rows.length && <LoadMore s={s} />}
         </div>
       </div>
       <div class="gm-reply" aria-hidden="true">

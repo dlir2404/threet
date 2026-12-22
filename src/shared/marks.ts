@@ -25,6 +25,19 @@ export const chatMark: Mark = {
   body: arm('#36c5f0', 0) + arm('#2eb67d', 90) + arm('#ecb22e', 180) + arm('#e01e5a', 270),
 };
 
+/** Open envelope with a letter tile. */
+export const envelopeMark: Mark = {
+  viewBox: '0 0 24 24',
+  body:
+    '<defs>' +
+    '<linearGradient id="ol-m1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ccbff"/><stop offset=".5" stop-color="#3f7fe8"/><stop offset="1" stop-color="#4a35c8"/></linearGradient>' +
+    '<linearGradient id="ol-m2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7fe0ff"/><stop offset="1" stop-color="#3a9cf5"/></linearGradient>' +
+    '<linearGradient id="ol-m3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f8df0"/><stop offset="1" stop-color="#1b3fb0"/></linearGradient>' +
+    '<clipPath id="ol-m4"><path d="M11.8 1.5q1.2-.7 2.4 0l7.7 4.6Q23 6.8 23 8.1V18.5a3.5 3.5 0 0 1-3.5 3.5h-13A3.5 3.5 0 0 1 3 18.5V8.1q0-1.3 1.1-2z"/></clipPath>' +
+    '</defs><g clip-path="url(#ol-m4)"><path d="M3 0h20v22H3z" fill="url(#ol-m1)"/><path d="M3 11.5L17 3l3 2L3 15z" fill="#a4e0ff" fill-opacity=".45"/><path d="M23 9L3 21v1h20z" fill="url(#ol-m2)"/><path d="M3 12l16 10H3z" fill="#7fdcff" fill-opacity=".8"/></g>' +
+    '<rect x="1" y="10" width="11" height="11" rx="2.5" fill="url(#ol-m3)"/><ellipse cx="6.5" cy="15.5" rx="2.5" ry="2.8" fill="none" stroke="#fff" stroke-width="1.7"/>',
+};
+
 /** Tab icon: the mark centred in a square, as a data URL. */
 export function markIcon({ viewBox, body }: Mark): string {
   const [, , w, h] = viewBox.split(' ').map(Number);

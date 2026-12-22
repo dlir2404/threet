@@ -27,7 +27,8 @@ export function App() {
     >
       <skin.App s={s} model={model} />
       {s.menu && <Menu />}
-      {s.toast && !s.boss && <div class="toast">{s.toast}</div>}
+      {/* Outlook shows its own progress line instead. */}
+      {s.toast && !s.boss && !(s.toast === 'Working…' && s.settings.skin === 'outlook') && <div class="toast">{s.toast}</div>}
       {s.help && <Guide s={s} />}
       {s.updateOpen && s.update && !s.boss && <UpdateDialog info={s.update} current={chrome.runtime.getManifest().version} />}
       {s.lightbox && <Lightbox lb={s.lightbox} />}

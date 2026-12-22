@@ -326,7 +326,7 @@ function sameCounts(a: Post['counts'], b: Post['counts']): boolean {
 
 function samePost(a: Post, b: Post): boolean {
   return a.text === b.text && sameCounts(a.counts, b.counts) && a.media.length === b.media.length
-    && a.media.every((m, i) => !!m.full === !!b.media[i].full);
+    && a.media.every((m, i) => !!m.full === !!b.media[i].full && !!m.play === !!b.media[i].play);
 }
 
 /** A re-parse may miss a video's poster (Threads drops it once the video plays): keep the old one. */

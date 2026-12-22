@@ -223,6 +223,7 @@ button.slack-avatar:hover { filter: brightness(0.85); }
 .slack-message .post-media { margin: 0 0 4px; gap: 8px; }
 .slack-message .post-media::before { content: 'image.png  ▾'; flex: 0 0 100%; font-size: 13px; line-height: 20px; margin-bottom: -6px; color: rgba(232, 232, 232, 0.7); }
 .slack-message .post-media img { max-height: 260px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(232, 232, 232, 0.13); }
+.skin-slack .skeleton { --sk: #2c3035; --sk-light: #3a3f45; }
 .slack-message .post-media button { max-width: min(460px, 100%); }
 .slack-message .post-media span { font-size: 12px; color: var(--slack-icon); }
 .slack-message .qblock { background: none; border-left: 4px solid #565856; color: var(--slack-text); padding: 0 12px; margin: 4px 0; }

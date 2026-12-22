@@ -4,6 +4,7 @@ import type { State } from '../../store';
 import { actions, currentSel } from '../../actions';
 import { formatTime, textColumn, type SheetModel } from '../../sheet';
 import { SkinTitle, ReadingMenus } from '../../ui/SkinControls';
+import { EmptySheet } from '../../ui/Loading';
 import { PostBody } from '../../ui/PostBody';
 import { Pager } from '../../ui/Pager';
 import { FindBar } from '../../ui/FindBar';
@@ -236,10 +237,10 @@ function Items({ s, model }: { s: State; model: SheetModel }) {
   return (
     <>
       {!model.rows.length && (
-        <p class="reading-empty">{s.loading ? 'Đang tải nội dung…' : 'Chưa có nội dung. Bấm R để tải lại.'}</p>
+        <EmptySheet s={s}>Chưa có nội dung. Bấm R để tải lại.</EmptySheet>
       )}
       {rows}
-      {model.pageable && (
+      {model.pageable && !!model.rows.length && (
         <button class="reader-load" disabled={s.loading} onClick={() => actions.loadMore()}>
           Tải thêm
         </button>

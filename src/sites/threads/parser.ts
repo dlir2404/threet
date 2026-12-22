@@ -148,8 +148,13 @@ export function parsePost(root: Element): Post | null {
   const quoted = quotedRoot ? parsePost(quotedRoot) ?? undefined : undefined;
 
   // Action bar: like / reply / repost / share buttons (own [role=button] with an icon).
+  // They carry a number or nothing: wordy ones ("View activity", the sort order) are something else.
+  const label = (b: Element) => {
+    const s = b.querySelector('span[dir="auto"]');
+    return s ? textOf(s).trim() : '';
+  };
   const buttons = own<HTMLElement>(root, '[role="button"]').filter(
-    (b) => b.querySelector('svg') && !b.parentElement?.closest('[role="button"]'),
+    (b) => b.querySelector('svg') && !b.parentElement?.closest('[role="button"]') && /^(\d|$)/.test(label(b)),
   );
   // The bar is the smallest block holding exactly four of them; the detail page adds
   // follow/more/sort/activity buttons around it, so "last four" is not enough.
@@ -165,11 +170,7 @@ export function parsePost(root: Element): Post | null {
     if (actions) break;
   }
   actions ??= buttons.slice(-4);
-  const countOf = (b?: Element) => {
-    if (!b) return '';
-    const s = b.querySelector('span[dir="auto"]');
-    return s ? textOf(s) : '';
-  };
+  const countOf = (b?: Element) => (b ? label(b) : '');
   const counts: Counts = {
     like: countOf(actions[0]),
     reply: countOf(actions[1]),
@@ -253,8 +254,10 @@ export function parsePost(root: Element): Post | null {
     const src = v.getAttribute('src') || v.querySelector('source')?.getAttribute('src') || '';
     const vkey = `${ref.code}:v${vn++}`;
     registerVideo(vkey, v);
-    // src is a page-local blob: URL; previews use the poster image, or a frame once it plays.
-    media.push({ kind: 'video', src, full: v.getAttribute('poster') || posterFor(v) || frameOf(v), vkey });
+    // Mostly a page-local blob: URL, mirrored from the live element; previews use the poster image, or a
+    // frame once it plays. Some are plain files on the CDN: those can't be mirrored, but play directly.
+    const play = /^https:/.test(src) ? src : undefined;
+    media.push({ kind: 'video', src, full: v.getAttribute('poster') || posterFor(v) || (play ? undefined : frameOf(v)), play, vkey });
   }
 
 

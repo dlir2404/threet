@@ -119,6 +119,19 @@ import gridView from '@material-symbols/svg-400/outlined/grid_view.svg';
 import chat from '@material-symbols/svg-400/outlined/chat_bubble.svg';
 import iosShare from '@material-symbols/svg-400/outlined/ios_share.svg';
 import moreHoriz from '@material-symbols/svg-400/outlined/more_horiz.svg';
+import bolt from '@material-symbols/svg-400/outlined/bolt.svg';
+import drafts from '@material-symbols/svg-400/outlined/drafts.svg';
+import flag from '@material-symbols/svg-400/outlined/flag.svg';
+import pin from '@material-symbols/svg-400/outlined/keep.svg';
+import shield from '@material-symbols/svg-400/outlined/gpp_maybe.svg';
+import sweep from '@material-symbols/svg-400/outlined/cleaning_services.svg';
+import swap from '@material-symbols/svg-400/outlined/swap_vert.svg';
+import notifications from '@material-symbols/svg-400/outlined/notifications.svg';
+import lightbulb from '@material-symbols/svg-400/outlined/lightbulb.svg';
+import eventAvailable from '@material-symbols/svg-400/outlined/event_available.svg';
+import folder from '@material-symbols/svg-400/outlined/folder.svg';
+import sync from '@material-symbols/svg-400/outlined/sync.svg';
+import editSquare from '@material-symbols/svg-400/outlined/edit_square.svg';
 
 export const icons = {
   search, undo, redo, print, formatPaint, attachMoney, percent, decimalDecrease, decimalIncrease,
@@ -133,5 +146,6 @@ export const icons = {
   contentPaste, contentCut, contentCopy, textIncrease, textDecrease, valignTop, valignCenter, alignCenter, alignRight, indentDecrease,
   indentIncrease, textAngle, tableChart, dataTable, tableView, addRow, tableRows, numbers, eraser, filterAlt,
   gridView, chat, iosShare, moreHoriz,
+  bolt, drafts, flag, pin, shield, sweep, swap, notifications, lightbulb, eventAvailable, folder, sync, editSquare,
 };
 export type IconName = keyof typeof icons;

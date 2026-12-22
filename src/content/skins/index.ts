@@ -6,6 +6,8 @@ import { ExcelApp } from './excel/App';
 import excelCss from './excel/excel.css';
 import { GmailApp } from './gmail/App';
 import gmailCss from './gmail/gmail.css';
+import { OutlookApp } from './outlook/App';
+import outlookCss from './outlook/outlook.css';
 import type { JSX } from 'preact';
 import type { State } from '../store';
 import type { SheetModel } from '../sheet';
@@ -41,5 +43,7 @@ skins.excel = { ...skins.excel, App: ExcelApp, css: sheetsCss + excelCss };
 skins.docs = { ...skins.docs, App: DocsApp, css: docsCss };
 
 skins.gmail = { ...skins.gmail, App: GmailApp, css: gmailCss };
+
+skins.outlook = { ...skins.outlook, App: OutlookApp, css: outlookCss };
 
 skins.slack = { ...skins.slack, App: SlackApp, css: slackCss };
