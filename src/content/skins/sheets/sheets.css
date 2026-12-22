@@ -17,7 +17,7 @@
 .menubar { display: flex; height: 24px; margin-left: -1px; }
 .menubar .mi {
   padding: 0 7px; height: 24px; line-height: 24px; border-radius: 4px; font-size: 14px; color: var(--ink);
-  letter-spacing: 0.1px; cursor: default;
+  letter-spacing: 0.1px; cursor: default; white-space: nowrap;
 }
 .menubar .mi:hover, .menubar .mi.open { background: var(--hover); }
 .title-right { display: flex; align-items: center; gap: 4px; margin-top: 4px; flex: none; }
