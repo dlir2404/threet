@@ -45,6 +45,8 @@ There is no API key or threet backend. Posts are parsed locally using your exist
 
 Click the threet icon to switch without reloading, or switch in the page: the **Giao diện** menu in Sheets, **Extensions** in Google Docs, **Settings** in GitHub and Notion, the ⋯ button at the top right in Teams, the gear in Excel, Gmail, Outlook, Slack and Jira. Each skin remembers its own document/workspace title, and the browser title and favicon follow it. The popup also toggles the current tab and opens the guide.
 
+**Màu nền** in the popup sets light, dark or the computer's own setting for every skin at once. Google Sheets and Google Docs stay light, because their web apps have no dark mode.
+
 For Slack, expand **Đổi tên channel và DM** in the popup and enter one name per line. Channel names label the open list tabs in order; extra channel names and DM names are decorative. Additional list tabs receive generic names. Click an avatar to set that person's picture from an image URL. These settings do not connect to Slack or send messages. Defaults and boss conversations are fictional; no saved Slack workspace, channel, user, avatar or message is bundled.
 
 A legal-document-library skin is planned; it is not selectable yet.

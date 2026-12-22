@@ -3,6 +3,7 @@ import { actions } from '../actions';
 import { buildModel } from '../sheet';
 import { store, type State } from '../store';
 import { skins, type SkinId } from '../skins';
+import { isDark } from '../theme';
 import { Guide } from './Guide';
 import { UpdateDialog } from './Update';
 import { DirectVideo, VideoMirror } from './Video';
@@ -22,7 +23,7 @@ export function App() {
   const skin = skins[s.settings.skin];
   return (
     <div
-      class={`app skin-${s.settings.skin}`}
+      class={`app skin-${s.settings.skin} ${isDark(s.settings, s.systemDark) ? 'dark' : ''}`}
       onMouseDown={(e) => {
         if (s.menu && !(e.target as HTMLElement).closest('.menu, .mi, .tb, .stab, .round-btn')) store.set({ menu: undefined });
       }}

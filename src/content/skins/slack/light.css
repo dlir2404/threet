@@ -1,0 +1,35 @@
+/* Light theme of Slack: the side bars keep their colour, the message area turns white. Loaded after slack.css. */
+:is(.slack-main, .slack-profile, .skin-slack .menu, .skin-slack .findbar) {
+  --slack-pane: #fff;
+  --slack-text: #1d1c1d;
+  --slack-strong: #1d1c1d;
+  --slack-muted: #616061;
+  --slack-icon: #616061;
+  --slack-line: rgba(29, 28, 29, 0.13);
+  --slack-link: #1264a3;
+  --hover: #1d1c1d0f;
+  --ink: #1d1c1d;
+  --ink2: #454447;
+  --ink3: #616061;
+  color: #1d1c1d;
+}
+.slack-channel-tabs > b { box-shadow: inset 0 -2px #611f69; }
+.slack-message:hover, .skin-slack .slack-message.selected { background: #f8f8f8; }
+.skin-slack .slack-message.found { background: #fff4bd; }
+.slack-scroller { scrollbar-color: #bbbabb transparent; }
+.slack-mention { background: rgba(29, 155, 209, 0.1); }
+.slack-message .post-media::before { color: #616061; }
+.slack-message .post-media img { box-shadow: 0 0 0 1px rgba(29, 28, 29, 0.13); }
+.skin-slack .skeleton { --sk: #e9e9ea; --sk-light: #f6f6f6; }
+.slack-message .qblock { border-left-color: #ddd; }
+.slack-reactions > span, .slack-compose-actions > .slack-attach { background: #1d1c1d0f; }
+.slack-reactions .slack-icon { color: #616061; }
+.slack-composer { background: #fff; border-color: #bbbabb; }
+.slack-formatting { background: #f8f8f8; }
+.slack-composer-placeholder, .slack-broadcast { color: #616061; }
+.slack-profile { background: #fff; box-shadow: 0 0 0 1px rgba(29, 28, 29, 0.13), 0 8px 24px rgba(0, 0, 0, 0.2); }
+.slack-profile input { background: #fff; border-color: #bbbabb; }
+.slack-profile p.err { color: #c01343; }
+.slack-profile-foot button { border-color: #bbbabb; }
+.skin-slack .menu, .skin-slack .findbar { background: #fff; box-shadow: 0 0 0 1px rgba(29, 28, 29, 0.13), 0 4px 12px rgba(0, 0, 0, 0.15); }
+.skin-slack .findbar.site .fb-field { border-color: #bbbabb; }

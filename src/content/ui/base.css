@@ -286,5 +286,6 @@ table.cols .tri { display: inline-block; width: 0; height: 0; border-left: 7px s
 .reading-progress::after { content: ''; display: block; width: 35%; height: 100%; background: var(--sel); animation: reading-progress 1.4s linear infinite; }
 @keyframes reading-progress { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
 
-/* A dark Threads page would otherwise pass on its dark scroll bars. */
-.app:not(.skin-slack) { color-scheme: light; }
+/* Not the colour scheme of the page underneath. */
+.app { color-scheme: light; }
+.app.dark { color-scheme: dark; }

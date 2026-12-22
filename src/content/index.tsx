@@ -1,7 +1,8 @@
 import { render } from 'preact';
 import css from './ui/base.css';
 import cardsCss from '../shared/skin-cards.css';
-import { skins } from './skins';
+import { skins, styleOf } from './skins';
+import { isDark } from './theme';
 import { normalizeSettings } from '../shared/settings';
 import fontsCss from '../../build/fonts.css';
 import { App } from './ui/App';
@@ -29,11 +30,9 @@ function mountHost(): HTMLElement {
   const host = document.createElement(HOST_TAG);
   const shadow = host.attachShadow({ mode: 'open' });
   const style = document.createElement('style');
+  style.dataset.skin = '1';
   style.textContent = css + cardsCss;
   shadow.appendChild(style);
-  const skinStyle = document.createElement('style');
-  skinStyle.dataset.skin = '1';
-  shadow.appendChild(skinStyle);
   const cover = document.createElement('div');
   cover.className = 'cover';
   shadow.appendChild(cover);
@@ -152,16 +151,20 @@ async function main() {
   const pageStyle = document.createElement('style');
   pageStyle.textContent = 'html,body{scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important}';
   let wasOn = true;
-  let activeSkin = '';
+  let activeStyle = '';
+  const systemDark = matchMedia('(prefers-color-scheme: dark)');
+  store.set({ systemDark: systemDark.matches });
+  systemDark.addEventListener('change', () => store.set({ systemDark: systemDark.matches }));
   const skinStyle = shadow.querySelector<HTMLStyleElement>('style[data-skin]')!;
   const sync = () => {
     const s = store.state;
     const on = s.settings.enabled && s.visible;
     writeHidden(!s.visible);
     host.hidden = !on;
-    if (activeSkin !== s.settings.skin) {
-      activeSkin = s.settings.skin;
-      skinStyle.textContent = skins[s.settings.skin].css;
+    const skinCss = styleOf(s.settings.skin, isDark(s.settings, s.systemDark), css + cardsCss);
+    if (activeStyle !== skinCss) {
+      activeStyle = skinCss;
+      skinStyle.textContent = skinCss;
       if (on) setTimeout(() => actions.focusGrid(), 0);
     }
     syncFrames();

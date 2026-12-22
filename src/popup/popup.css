@@ -146,6 +146,52 @@ h2 {
   grid-template-columns: repeat(4, 1fr);
   margin: 0;
 }
+.theme {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  font-weight: 600;
+}
+.theme small {
+  display: block;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.theme > div {
+  display: flex;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--field);
+}
+.theme label {
+  position: relative;
+  cursor: pointer;
+}
+.theme input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.theme label span {
+  display: block;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.theme :checked + span {
+  background: var(--accent);
+  color: #fff;
+}
+.theme :focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
 .field {
   display: block;
   margin-top: 16px;

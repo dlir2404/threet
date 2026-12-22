@@ -69,6 +69,8 @@ export interface State {
   /** Selection per tab id. r/c are 0-based over the data grid (r=0 is the header row). */
   sel: Record<string, Sel>;
   settings: Settings;
+  /** The computer is set to dark colours. */
+  systemDark: boolean;
   toast?: string;
   /** Cell currently opened in the in-place reader (F2 / double-click on text). */
   reading?: Sel;
@@ -155,6 +157,7 @@ class Store {
     pager: {},
     sel: {},
     settings: { ...DEFAULT_SETTINGS },
+    systemDark: false,
     help: false,
   };
   private listeners = new Set<Listener>();

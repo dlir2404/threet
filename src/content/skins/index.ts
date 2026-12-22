@@ -1,5 +1,7 @@
 import { SlackApp } from './slack/App';
 import slackCss from './slack/slack.css';
+import slackLightCss from './slack/light.css';
+import { darkCss, palettes } from '../theme';
 import { DocsApp } from './docs/App';
 import docsCss from './docs/docs.css';
 import { ExcelApp } from './excel/App';
@@ -63,3 +65,18 @@ skins.teams = { ...skins.teams, App: TeamsApp, css: teamsCss };
 skins.jira = { ...skins.jira, App: JiraApp, css: jiraCss };
 
 skins.notion = { ...skins.notion, App: NotionApp, css: notionCss };
+
+const styles = new Map<string, string>();
+/** Shared styles plus those of a skin, light or dark. */
+export function styleOf(id: SkinId, dark: boolean, shared: string): string {
+  const key = `${id} ${dark}`;
+  let css = styles.get(key);
+  if (css === undefined) {
+    css = shared + skins[id].css;
+    // Slack is written dark, the others light.
+    if (id === 'slack') css += dark ? '' : slackLightCss;
+    else if (dark && palettes[id]) css = darkCss(css, palettes[id]);
+    styles.set(key, css);
+  }
+  return css;
+}

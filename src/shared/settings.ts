@@ -1,9 +1,13 @@
 import { defaultTitles, isSkin, AVAILABLE_SKIN_IDS, SKIN_IDS, type SkinId } from './skins';
+export const THEMES = ['light', 'dark', 'system'] as const;
+export type Theme = (typeof THEMES)[number];
 export interface Settings {
   enabled: boolean;
   /** Legacy Sheets title, kept for backwards compatibility. */
   title: string;
   skin: SkinId;
+  /** Colours of the skins that have both; "system" follows the computer. */
+  theme: Theme;
   skinTitles: Record<SkinId, string>;
   slackChannels: string[];
   slackDMs: string[];
@@ -32,6 +36,7 @@ const OLD_CHANNELS = 'general,project-updates,planning';
 export const DEFAULT_SETTINGS: Settings = {
   enabled: true,
   skin: 'sheets',
+  theme: 'system',
   skinTitles: defaultTitles(),
   slackChannels: [
     'general',
@@ -95,6 +100,7 @@ export function normalizeSettings(saved: Partial<Settings> = {}): Settings {
     ...DEFAULT_SETTINGS,
     ...saved,
     skin,
+    theme: THEMES.includes(saved.theme as Theme) ? (saved.theme as Theme) : DEFAULT_SETTINGS.theme,
     skinTitles: titles,
     title: titles.sheets,
     colTitles: prefix(saved.colTitles),

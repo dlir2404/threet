@@ -4,19 +4,19 @@ export const SKIN_IDS = ['sheets', 'excel', 'docs', 'gmail', 'outlook', 'slack',
 // The legal document renderer awaits its required reference page.
 export const AVAILABLE_SKIN_IDS = SKIN_IDS.filter((id) => id !== 'law');
 export type SkinId = (typeof SKIN_IDS)[number];
-export const skinInfo: Record<SkinId, { name: string; defaultTitle: string; grid: boolean; color: string }> =
+export const skinInfo: Record<SkinId, { name: string; defaultTitle: string; grid: boolean; color: string; /** The app has a dark mode of its own (on the web, Google Sheets and Docs do not). */ dark: boolean }> =
   {
-    sheets: { name: 'Google Sheets', defaultTitle: 'Q4 Planning - Tracker', grid: true, color: '#0f9d58' },
-    excel: { name: 'Excel', defaultTitle: 'Q4 Planning.xlsx', grid: true, color: '#107c41' },
-    docs: { name: 'Google Docs', defaultTitle: 'Quarterly planning', grid: false, color: '#4285f4' },
-    gmail: { name: 'Gmail', defaultTitle: 'Hộp thư đến', grid: false, color: '#d93025' },
-    outlook: { name: 'Outlook', defaultTitle: 'Mail', grid: false, color: '#0f6cbd' },
-    slack: { name: 'Slack', defaultTitle: 'Project Workspace', grid: false, color: '#06384e' },
-    github: { name: 'GitHub', defaultTitle: 'team / handbook', grid: false, color: '#1f2328' },
-    teams: { name: 'Teams', defaultTitle: 'Project chat', grid: false, color: '#5b5fc7' },
-    jira: { name: 'Jira', defaultTitle: 'Team planning', grid: false, color: '#1868db' },
-    notion: { name: 'Notion', defaultTitle: 'Project hub', grid: false, color: '#191919' },
-    law: { name: 'Thư viện văn bản', defaultTitle: 'Thư Viện Văn Bản', grid: false, color: '#d16a08' },
+    sheets: { name: 'Google Sheets', defaultTitle: 'Q4 Planning - Tracker', grid: true, color: '#0f9d58', dark: false },
+    excel: { name: 'Excel', defaultTitle: 'Q4 Planning.xlsx', grid: true, color: '#107c41', dark: true },
+    docs: { name: 'Google Docs', defaultTitle: 'Quarterly planning', grid: false, color: '#4285f4', dark: false },
+    gmail: { name: 'Gmail', defaultTitle: 'Hộp thư đến', grid: false, color: '#d93025', dark: true },
+    outlook: { name: 'Outlook', defaultTitle: 'Mail', grid: false, color: '#0f6cbd', dark: true },
+    slack: { name: 'Slack', defaultTitle: 'Project Workspace', grid: false, color: '#06384e', dark: true },
+    github: { name: 'GitHub', defaultTitle: 'team / handbook', grid: false, color: '#1f2328', dark: true },
+    teams: { name: 'Teams', defaultTitle: 'Project chat', grid: false, color: '#5b5fc7', dark: true },
+    jira: { name: 'Jira', defaultTitle: 'Team planning', grid: false, color: '#1868db', dark: true },
+    notion: { name: 'Notion', defaultTitle: 'Project hub', grid: false, color: '#191919', dark: true },
+    law: { name: 'Thư viện văn bản', defaultTitle: 'Thư Viện Văn Bản', grid: false, color: '#d16a08', dark: false },
   };
 export const isSkin = (v: unknown): v is SkinId => SKIN_IDS.includes(v as SkinId);
 export const defaultTitles = () =>

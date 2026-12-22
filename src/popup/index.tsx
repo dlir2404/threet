@@ -1,7 +1,7 @@
 import { render } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { SkinCards } from '../shared/SkinCards';
-import { normalizeSettings, patchSettings, type SettingsPatch, type Settings } from '../shared/settings';
+import { normalizeSettings, patchSettings, THEMES, type Theme, type SettingsPatch, type Settings } from '../shared/settings';
 import { skinInfo, type SkinId } from '../shared/skins';
 
 /** What the name of each skin stands for. */
@@ -15,6 +15,8 @@ const TITLE_LABELS: Partial<Record<SkinId, string>> = {
   jira: 'Tên space',
   notion: 'Tên trang',
 };
+
+const THEME_NAMES: Record<Theme, string> = { light: 'Sáng', dark: 'Tối', system: 'Theo máy' };
 
 type Status = { visible: boolean; skin: string; site: string };
 let writes = Promise.resolve();
@@ -143,6 +145,20 @@ function Popup() {
         <section>
         <h2>Giao diện</h2>
         <SkinCards value={skin} onChange={(skin) => save({ skin })} />
+        <div class="theme">
+          <span>
+            Màu nền
+            {!skinInfo[skin].dark && <small>{skinInfo[skin].name} chỉ có bản sáng</small>}
+          </span>
+          <div role="radiogroup" aria-label="Màu nền">
+            {THEMES.map((theme) => (
+              <label key={theme}>
+                <input type="radio" name="theme" checked={settings.theme === theme} onChange={() => save({ theme })} />
+                <span>{THEME_NAMES[theme]}</span>
+              </label>
+            ))}
+          </div>
+        </div>
         <label class="field">
           {TITLE_LABELS[skin] ?? 'Tên tài liệu'}
           <TextSetting
