@@ -20,7 +20,7 @@ function maybeOpen() {
   const u = s.update;
   if (autoShown || !u || s.updateOpen) return;
   if (!s.settings.checkUpdates || s.settings.skipVersion === u.version || Date.now() < s.settings.updateSnoozeUntil) return;
-  if (!s.visible || !s.settings.enabled || s.boss || s.help || s.lightbox) return;
+  if (!s.visible || !s.settings.enabled || s.boss || s.help || s.lightbox || s.donateOpen) return;
   autoShown = true;
   store.set({ updateOpen: true });
 }

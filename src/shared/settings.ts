@@ -28,6 +28,8 @@ export interface Settings {
   updateSnoozeUntil: number;
   /** "Skip this version". */
   skipVersion: string;
+  /** Day ("2026-12-22") on which the donation dialog was told to stay away. */
+  donateHiddenOn: string;
 }
 
 /** Defaults of the first Slack skin; settings still holding them get the current list. */
@@ -62,6 +64,7 @@ export const DEFAULT_SETTINGS: Settings = {
   checkUpdates: true,
   updateSnoozeUntil: 0,
   skipVersion: '',
+  donateHiddenOn: '',
 };
 
 /** A usable picture link, or undefined. Only https: the supported sites block plain-http images. */

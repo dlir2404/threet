@@ -4,6 +4,7 @@ import { buildModel } from '../sheet';
 import { store, type State } from '../store';
 import { skins, type SkinId } from '../skins';
 import { isDark } from '../theme';
+import { Donate } from './Donate';
 import { Guide } from './Guide';
 import { UpdateDialog } from './Update';
 import { DirectVideo, VideoMirror } from './Video';
@@ -34,6 +35,7 @@ export function App() {
       {s.toast && !s.boss && !(s.toast === 'Working…' && OWN_PROGRESS.includes(s.settings.skin)) && <div class="toast">{s.toast}</div>}
       {s.help && <Guide s={s} />}
       {s.updateOpen && s.update && !s.boss && <UpdateDialog info={s.update} current={chrome.runtime.getManifest().version} />}
+      {s.donateOpen && !s.boss && <Donate />}
       {s.lightbox && <Lightbox lb={s.lightbox} />}
     </div>
   );

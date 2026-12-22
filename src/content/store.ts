@@ -79,6 +79,7 @@ export interface State {
   /** Newer release found on GitHub (only set when it is newer than this build). */
   update?: UpdateInfo;
   updateOpen?: boolean;
+  donateOpen?: boolean;
   /** Column index whose title is being edited in place. */
   editingHeader?: number;
   /** Sheet tab being renamed in place. */

@@ -1,0 +1,23 @@
+.app .dn { position: absolute; inset: 0; z-index: 66; display: flex; background: rgba(15, 20, 28, .86); overflow: auto; font-family: var(--ui-font); animation: dn-in .18s ease-out; }
+.app .dn .dn-box { position: relative; margin: auto; padding: 20px 56px; display: flex; flex-direction: column; align-items: center; color: #fff; }
+.app .dn h2 { margin: 0 0 18px; font-size: 30px; line-height: 38px; font-weight: 700; text-align: center; color: #fff; }
+.app .dn h2 b { display: block; color: #ffd75e; }
+.app .dn .dn-x { position: absolute; top: 16px; right: 0; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #1c2636; color: #fff; border: 1px solid rgba(255, 255, 255, .35); cursor: pointer; }
+.app .dn .dn-x svg { width: 20px; height: 20px; }
+.app .dn .dn-x:hover { background: #2c3a52; }
+.app .dn .dn-stage { display: flex; align-items: flex-end; }
+.app .dn .dn-mascot { width: 220px; height: 260px; margin-right: -14px; position: relative; }
+.app .dn .dn-card { width: 268px; padding: 16px 20px 14px; border-radius: 18px; background: #fff; color: #1b1f24; text-align: center; box-shadow: 0 16px 40px rgba(0, 0, 0, .35); }
+.app .dn .dn-bank { font-size: 17px; font-weight: 700; color: #1434cb; }
+.app .dn .dn-qr { display: block; width: 228px; height: 228px; }
+.app .dn .dn-card small { display: block; font-size: 12px; line-height: 16px; color: #5c6570; }
+.app .dn .dn-cut { margin: 12px 0 10px; border-top: 1px dashed #b9c0c8; }
+.app .dn .dn-name { font-size: 14px; line-height: 20px; font-weight: 500; user-select: text; }
+.app .dn .dn-num { font: inherit; font-size: 17px; line-height: 24px; font-weight: 700; padding: 2px 12px; border-radius: 12px; color: #1b1f24; background: #eef1f5; border: 0; cursor: pointer; user-select: text; }
+.app .dn .dn-num:hover { background: #dfe5ec; }
+.app .dn .dn-hide { margin-top: 18px; display: flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 10px; font-size: 14px; background: #1c2636; color: #fff; cursor: pointer; }
+.app .dn .dn-hide input { width: 17px; height: 17px; margin: 0; accent-color: #1fa463; }
+@keyframes dn-in { from { opacity: 0; } }
+@media (max-width: 620px) { .app .dn .dn-mascot { display: none; } .app .dn .dn-box { padding: 20px 16px; } .app .dn .dn-x { right: 8px; top: 8px; } .app .dn h2 { font-size: 22px; line-height: 30px; padding: 0 44px; } }
+@media (max-height: 560px) { .app .dn h2 { font-size: 20px; line-height: 26px; margin-bottom: 10px; } .app .dn .dn-qr { width: 180px; height: 180px; margin: auto; } .app .dn .dn-hide { margin-top: 10px; } }
+@media (prefers-reduced-motion: reduce) { .app .dn { animation: none; } }

@@ -152,7 +152,7 @@ export function Guide({ s }: { s: State }) {
           <div class="g-content">{sec.body()}</div>
         </div>
         <div class="foot">
-          <span class="g-hint">← → chuyển mục · Esc đóng</span>
+          <span class="g-hint">← → chuyển mục · Esc đóng · <button class="up-link" onClick={() => actions.openDonate()}>Ủng hộ tác giả</button></span>
           <button onClick={() => actions.toggleHelp()}>Đã hiểu</button>
         </div>
       </div>

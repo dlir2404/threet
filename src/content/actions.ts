@@ -1,3 +1,4 @@
+import { dayOf } from '../shared/donate';
 import { skinInfo, type SkinId } from '../shared/skins';
 import { normalizeSettings } from '../shared/settings';
 import type { Media } from '../shared/types';
@@ -276,6 +277,17 @@ export const actions = {
     actions.focusGrid();
   },
 
+  openDonate() {
+    if (store.state.help) actions.toggleHelp();
+    store.set({ donateOpen: true, menu: undefined });
+  },
+
+  closeDonate(hideToday = false) {
+    store.set({ donateOpen: false });
+    if (hideToday) actions.saveSettings({ donateHiddenOn: dayOf(new Date()) });
+    actions.focusGrid();
+  },
+
   toggleUpdateChecks() {
     const on = !store.state.settings.checkUpdates;
     actions.saveSettings({ checkUpdates: on });
@@ -291,6 +303,7 @@ export const actions = {
 
   closeOverlays(): boolean {
     const s = store.state;
+    if (s.donateOpen) return actions.closeDonate(), true;
     if (s.updateOpen) return actions.closeUpdate('later'), true;
     if (s.menu) return store.set({ menu: undefined }), true;
     if (s.profile) return actions.closeProfile(), true;
@@ -314,7 +327,7 @@ export const actions = {
   },
 
   toggleBoss() {
-    store.set((s) => ({ boss: !s.boss, reading: undefined, lightbox: undefined, menu: undefined, profile: undefined, help: false, updateOpen: false }));
+    store.set((s) => ({ boss: !s.boss, reading: undefined, lightbox: undefined, menu: undefined, profile: undefined, help: false, updateOpen: false, donateOpen: false }));
   },
 
   toggleVisible() {

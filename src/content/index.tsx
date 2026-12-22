@@ -16,6 +16,7 @@ import { log, logError } from './log';
 import { restoreCache, startCache } from './cache';
 import { syncFrames } from './frames';
 import { startUpdates } from './update';
+import { startDonate } from './donate';
 import { actions } from './actions';
 
 /**
@@ -198,6 +199,7 @@ async function main() {
     const s = store.state;
     reply({visible:s.visible && s.settings.enabled,skin:s.settings.skin,site:adapter.name});
   });
+  startDonate();
   startUpdates();
   log('mounted', location.href);
 }
