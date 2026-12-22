@@ -18,43 +18,72 @@ export interface Palette {
   extra?: string;
 }
 
-/** Dark colours of each app, as published or estimated from pictures. Whatever is not listed is derived. */
+/** Dark colours of each app, read from the app itself, its published design tokens or pictures of it. Whatever is not listed is derived. */
 export const palettes: Partial<Record<SkinId, Palette>> = {
+  // Read from github.com in dark mode.
   github: {
     base: '#0d1117',
     ink: '#f0f6fc',
     map: {
-      '#f6f8fa': '#151b23', '#d1d9e0': '#3d444d', '#59636e': '#9198a1', '#1f2328': '#f0f6fc', '#eff2f5': '#212830',
+      '#f6f8fa': '#151b23', '#d1d9e0': '#3d444d', '#59636e': '#9198a1', '#1f2328': '#f0f6fc', '#eff2f5': '#212830', '#ddf4ff': '#121d2f',
       'ink:#0969da': '#4493f8', '#0969da': '#1f6feb', '#1f883d': '#238636', 'ink:#1a7f37': '#3fb950', '#fd8c73': '#f78166',
     },
-    extra: '.gh-head { background: #010409; } .gh-mark { filter: invert(1); } .gh-label { color: #f0f6fc; } .gh-label:is(.question, .performance) { background: #5a2a63; color: #f0b6f7; }',
+    // Labels: a faint fill with bright text and a thin outline.
+    extra: `.gh-head { background: #010409; } .gh-mark { filter: invert(1); }
+      .gh-label { --hue: 84, 174, 255; line-height: 18px; border: 1px solid rgba(var(--hue), 0.3); color: #a8d1ff; }
+      .skin-github .gh-label.gh-label { background: rgba(var(--hue), 0.18); }
+      .gh-label:is(.screenshot, .documentation) { --hue: 86, 211, 100; color: #9be9a8; }
+      .gh-label:is(.recording, .enhancement) { --hue: 162, 238, 239; color: #a2eeef; }
+      .gh-label:is(.question, .performance) { --hue: 216, 118, 227; color: #dd8ae7; }
+      .gh-label.bug { --hue: 215, 58, 74; color: #f2a5ad; }`,
   },
+  // Fluent's published Teams dark tokens; which surface uses which was read from a picture.
   teams: {
-    base: '#1f1f1f',
+    base: '#292929',
     ink: '#ffffff',
     map: {
-      '#ebebeb': '#0f0f0f', '#f5f5f5': '#2e2e2e', '#e8ebfa': '#383966', '#616161': '#adadad', '#424242': '#d6d6d6',
-      'ink:#5b5fc7': '#9299f7', 'ink:#4f52b2': '#9299f7', '#e0e0e0': '#3a3a3a',
+      '#ebebeb': '#141414', '#f5f5f5': '#292929', '#e8ebfa': '#2f2f4a', '#dedede': '#292929', '#e6e6e6': '#383838', '#616161': '#adadad', '#424242': '#d6d6d6',
+      '#d1d1d1': '#525252', '#e0e0e0': '#3d3d3d', 'ink:#5b5fc7': '#7f85f5', 'ink:#4f52b2': '#7f85f5', '#5b5fc7': '#7f85f5', '#bdbdbd': '#5c5c5c', '#a4a6dc': '#7f85f5',
     },
-    extra: '.tm-list { background: #171717; } .skin-teams .tm-chat:hover { background: #262626; } .skin-teams .tm-chat.selected { background: #333333; }',
+    extra: `.tm-list { background: #1a1a1a; } .tm-main { background: #1f1f1f; } .tm-search { background: #1f1f1f; box-shadow: 0 0 0 1px #3d3d3d; }
+      .skin-teams .tm-chat:hover { background: #242424; } .skin-teams .tm-chat.selected { background: #2e2e2e; }
+      .tm-pills > * { background: none; } .tm-pills .on { background: #4f52b2; border-color: #4f52b2; } .tm-compose { background: #292929; }`,
   },
+  // Atlassian's published dark tokens.
   jira: {
     base: '#1f1f21',
-    ink: '#e2e3e6',
+    ink: '#cecfd2',
     map: {
-      '#f8f8f8': '#26272a', '#f0f1f2': '#303134', '#dddee1': '#3d3f43', '#505258': '#a9abaf', '#6b6e76': '#96999e', '#292a2e': '#cecfd2',
-      '#8c8f97': '#7e8188', 'ink:#1868db': '#669df1', '#e9f2fe': '#1c2b42',
+      '#f8f8f8': '#242528', '#f0f1f2': '#303134', '#dddee1': '#37383b', '#505258': '#a9abaf', '#6b6e76': '#96999e', '#292a2e': '#cecfd2',
+      '#8c8f97': '#7e8188', '#1868db': '#669df1', '#e9f2fe': '#1c2b42', '#cfe1fd': '#123263', 'ink:#123263': '#cfe1fd', '#baf3db': '#164b35', 'ink:#164b35': '#baf3db',
+      '#5b7f24': '#94c748',
     },
+    // Bold buttons are bright, with dark text.
+    extra: `.ji-create, .ji-state:is(.progress, .review, .done) { color: #1f1f21; } .ji-status:not(.progress, .review, .done) { background: #4b4d51; }
+      .ji-search, .ji-find { background: #242528; }`,
   },
+  // Read from a public Notion page in dark mode.
   notion: {
     base: '#191919',
     ink: '#f0efed',
-    map: { '#f9f8f7': '#202020', '#e9e9e7': '#303030', '#37352f': '#e6e5e3', '#7d7a75': '#9b9a97', '#5f5e5b': '#a8a7a4', '#91918e': '#8d8c89', '#e3e2e0': '#454442' },
+    map: {
+      '#f9f8f7': '#202020', '#eeeeec': '#2c2c2b', '#e9e9e7': '#2c2c2b', '#37352f': '#f0efed', '#7d7a75': '#ada9a3', '#5f5e5b': '#ada9a3', '#73726e': '#ada9a3',
+      '#91918e': '#7d7a75', '#a4a4a2': '#7d7a75', '#c7c6c4': '#5f5e59', '#e8e7e4': '#383836', '#f1f1ef': '#2c2c2b', '#fafaf9': '#202020', '#eff6fd': '#1e2834',
+      '#e3e2e0': '#383836', '#d3e5ef': '#233850', 'ink:#183347': '#e5f2fc', '#5b97bd': '#5e9fe8', '#dbeddb': '#263d30', 'ink:#1c3829': '#e8f1ec', '#6c9b7d': '#46a171',
+      '#2383e2': '#2783de',
+    },
+    extra: '.nt-nav.on, .nt-views .on { background: #2c2c2b; } .nt-status i { background: #8e8b86; }',
   },
+  // Measured on a picture of Gmail's Dark theme: Compose stays white, the open folder and the search box are grey.
   gmail: {
-    base: '#1f1f1f',
-    ink: '#e8eaed',
-    map: { '#f8fafd': '#111111', '#f2f6fc': '#161616', '#e9eef6': '#2d2e30', '#eaebef': '#262729', '#d3e3fd': '#004a77', '#c2e7ff': '#004a77', 'ink:#001d35': '#c2e7ff', 'ink:#0b57d0': '#a8c7fa', '#0b57d0': '#a8c7fa' },
+    base: '#2c2c2c',
+    ink: '#ffffff',
+    map: {
+      '#f8fafd': '#111111', '#f2f6fc': '#161616', '#e9eef6': '#474747', '#eaebef': '#2b2b2b', '#d3e3fd': '#595959', 'ink:#001d35': '#ffffff', '#0b57d0': '#ffffff',
+      '#444746': '#dedede', '#5e5e5e': '#bdbdbd', '#5f6368': '#a8a8a8',
+    },
+    extra: `.gm-compose { background: #ffffff; color: #5f6368; } .skin-gmail { --sel: #8ab4f8; } .skin-gmail .reader-load { color: #8ab4f8; }
+      .skin-gmail .post-link { color: #8ab4f8; } .skin-gmail .dialog { --sel: #8ab4f8; }`,
   },
   // Measured on a picture of the new Outlook in dark mode: the header loses its blue.
   outlook: {
@@ -67,11 +96,17 @@ export const palettes: Partial<Record<SkinId, Palette>> = {
       .skin-outlook .ol-mail.selected { background: #4d5865; } .skin-outlook .ol-mail.selected small { color: #d6d6d6; }
       .ol-face span { background: var(--tint-ink); color: var(--tint); }`,
   },
+  // Measured on a picture of Excel for Windows with dark cells.
   excel: {
-    base: '#1c1c1c',
-    ink: '#f2f2f2',
-    map: { '#f0f0f0': '#0f0f0f', '#f5f5f5': '#262626', '#e0e0e0': '#3a3a3a', '#caead8': '#0f4a2a', '#0e5c2f': '#9fd8b8', '#616161': '#adadad', 'ink:#107c41': '#4cc38a' },
-    extra: '.skin-excel { --sel: #21a366; } .xl-share { background: #107c41; }',
+    base: '#000000',
+    ink: '#ffffff',
+    map: {
+      '#f0f0f0': '#131313', '#f5f5f5': '#131313', '#e1e1e1': '#262626', '#d6d6d6': '#333333', '#e0e0e0': '#454545', '#ebebeb': '#3d3d3d', '#c7c7c7': '#666666',
+      '#caead8': '#5c5c5c', '#0e5c2f': '#ffffff', '#616161': '#bdbdbd', '#424242': '#d6d6d6', 'ink:#107c41': '#4cc38a',
+    },
+    extra: `.skin-excel { --sel: #21a366; } .xl-share { background: #107c41; } .xl-ribbon, .xl-collapse { background: #292929; }
+      .skin-excel .fbar :is(.namebox, .fx, .content, .expand) { background: #282828; } .xl-search, .xl-out { background: #1f1f1f; }
+      .skin-excel :is(.menu, .findbar, .dialog, .hovercard, .notecard, .reader) { background: #242424; } .skin-excel .stab.on { color: #ffffff; }`,
   },
 };
 
