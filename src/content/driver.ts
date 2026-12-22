@@ -250,7 +250,7 @@ function finishLoading(path: string, grew: boolean) {
 function findAnchor(path: string): HTMLAnchorElement | undefined {
   return Array.from(document.querySelectorAll<HTMLAnchorElement>('a[href]')).find((a) => {
     const href = a.getAttribute('href') ?? '';
-    if (href.includes('/media')) return false;
+    if (/\/media|\/status\/\d+\/./.test(href)) return false;
     try {
       const u = new URL(href, location.origin);
       return u.origin === location.origin && routeOf(u.pathname).path === path;
@@ -521,7 +521,7 @@ export async function liveVideo(vkey: string, code: string): Promise<HTMLVideoEl
   const pagePath = frame ? active : routeOf(location.pathname).path;
   const idx = itemIndex.get(pagePath)?.get(code);
   const list = site().findList(doc);
-  const target = idx != null ? list?.children[idx] : doc.querySelector(`a[href*="/post/${code}"] time`);
+  const target = idx != null ? list?.children[idx] : doc.querySelector(`a[href*="/post/${code}"] time, article a[href$="/status/${code}"]`);
   if (!target) return null;
   target.scrollIntoView({ block: 'center' });
   for (let t = 0; t < 30 && !el; t++) {

@@ -5,7 +5,8 @@
       "threads.com",
       "threads.net"
     ],
-    "selfFrame": true
+    "selfFrame": true,
+    "holdVideos": true
   },
   "reddit": {
     "name": "Reddit",
@@ -20,5 +21,18 @@
       "voz.vn"
     ],
     "selfFrame": false
+  },
+  "x": {
+    "name": "X",
+    "domains": [
+      "x.com",
+      "twitter.com"
+    ],
+    "subdomains": [
+      "www",
+      "mobile"
+    ],
+    "selfFrame": false,
+    "holdVideos": true
   }
 }

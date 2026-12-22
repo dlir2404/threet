@@ -3,7 +3,7 @@
   "version": "0.7.0",
   "private": true,
   "type": "module",
-  "description": "Read Threads in a Google Sheets disguise (Chrome extension).",
+  "description": "Read Threads, Reddit, X and voz in an office-app disguise (Chrome extension).",
   "license": "Apache-2.0",
   "author": "dlir2404",
   "repository": {

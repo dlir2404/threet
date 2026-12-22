@@ -67,7 +67,7 @@ function send(obj: unknown) {
 async function pickTab(tabId?: number): Promise<chrome.tabs.Tab> {
   if (tabId != null) return chrome.tabs.get(tabId);
   const tabs = await chrome.tabs.query({ url: SITE_URLS });
-  if (!tabs.length) throw new Error('No supported tab open (Threads, Reddit or voz.vn).');
+  if (!tabs.length) throw new Error('No supported tab open (Threads, Reddit, X or voz.vn).');
   return tabs.find((t) => t.active && t.highlighted) ?? tabs.find((t) => t.active) ?? tabs[0];
 }
 

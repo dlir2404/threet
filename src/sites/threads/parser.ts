@@ -1,5 +1,5 @@
 import type { Counts, Media, Post, PostGroup, ThreadRow } from '../../shared/types';
-import { largestFromSrcset, markInline, textOf } from '../../content/dom';
+import { largestFromSrcset, listOf, markInline, onScreen, textOf } from '../../content/dom';
 import { frameOf, registerVideo } from '../../content/media';
 
 /**
@@ -291,49 +291,16 @@ function isPostContainer(c: Element): boolean {
 }
 
 /**
- * The element whose children are the feed items. Chosen as the ancestor with the most
- * children that hold a post, so a multi-column layout picks one column, not the column row.
- * Ties go to the deepest candidate.
- */
-/**
  * Post containers that are actually on screen. Threads keeps previous pages mounted but
  * hidden (zero size); without layout (jsdom) every container counts.
  */
 function liveContainers(scope: ParentNode): Element[] {
   const all = topContainers(scope).filter(isPostContainer);
-  const sized = all.filter((c) => {
-    const r = c.getBoundingClientRect();
-    return r.width > 0 && r.height > 0;
-  });
-  return sized.length ? sized : all;
+  return onScreen(all);
 }
 
 export function findList(scope: ParentNode): Element | null {
-  const containers = liveContainers(scope);
-  if (!containers.length) return null;
-  if (containers.length === 1) return containers[0].parentElement;
-  const score = new Map<Element, Set<Element>>();
-  for (const c of containers) {
-    let child: Element = c;
-    for (let p = c.parentElement; p; child = p, p = p.parentElement) {
-      let set = score.get(p);
-      if (!set) score.set(p, (set = new Set()));
-      set.add(child);
-    }
-  }
-  let best: Element | null = null;
-  let bestN = 0;
-  for (const c of containers) {
-    // Walk from deep to shallow so ties keep the deeper element.
-    for (let p = c.parentElement; p; p = p.parentElement) {
-      const n = score.get(p)!.size;
-      if (n > bestN) {
-        best = p;
-        bestN = n;
-      }
-    }
-  }
-  return best;
+  return listOf(liveContainers(scope));
 }
 
 /**

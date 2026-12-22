@@ -42,7 +42,7 @@ export function textOf(el: Element): string {
     if (tag === 'IMG') {
       // Threads renders some emoji as <img alt="😀">.
       const alt = e.getAttribute('alt') ?? '';
-      if ([...alt].length <= 2) out += alt;
+      if ([...alt].length <= 2 || /^[\p{Extended_Pictographic}\p{Regional_Indicator}\p{Emoji_Modifier}\u200d\ufe0f]+$/u.test(alt)) out += alt;
       return;
     }
     // Threads renders inline chips (links, mentions) as <div style=display:inline-*>.
@@ -71,4 +71,45 @@ export function largestFromSrcset(srcset: string | null): string | undefined {
     if (url && (!best || w > best.w)) best = { url, w };
   }
   return best?.url;
+}
+
+/** The elements that take up room, or all of them where nothing is laid out (jsdom). */
+export function onScreen(all: Element[]): Element[] {
+  const sized = all.filter((c) => {
+    const r = c.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  });
+  return sized.length ? sized : all;
+}
+
+/**
+ * The element whose children are the feed items, given the posts. Chosen as the ancestor with the
+ * most children that hold a post, so a multi-column layout picks one column, not the column row.
+ * Ties go to the deepest candidate.
+ */
+export function listOf(containers: Element[]): Element | null {
+  if (!containers.length) return null;
+  if (containers.length === 1) return containers[0].parentElement;
+  const score = new Map<Element, Set<Element>>();
+  for (const c of containers) {
+    let child: Element = c;
+    for (let p = c.parentElement; p; child = p, p = p.parentElement) {
+      let set = score.get(p);
+      if (!set) score.set(p, (set = new Set()));
+      set.add(child);
+    }
+  }
+  let best: Element | null = null;
+  let bestN = 0;
+  for (const c of containers) {
+    // Walk from deep to shallow so ties keep the deeper element.
+    for (let p = c.parentElement; p; p = p.parentElement) {
+      const n = score.get(p)!.size;
+      if (n > bestN) {
+        best = p;
+        bestN = n;
+      }
+    }
+  }
+  return best;
 }

@@ -61,8 +61,10 @@ function copyIcons() {
 const SITES = JSON.parse(readFileSync(join(root, 'src/sites/hosts.json'), 'utf8'));
 
 function manifest() {
-  const matches = Object.values(SITES).flatMap((s) => s.domains.map((d) => `*://*.${d}/*`));
-  const framed = Object.values(SITES).filter((s) => s.selfFrame).flatMap((s) => s.domains.map((d) => `*://*.${d}/*`));
+  // `subdomains` lists the ones to run on; without it, all of them.
+  const urls = (s) => s.domains.flatMap((d) => (s.subdomains ? [d, ...s.subdomains.map((n) => `${n}.${d}`)] : [`*.${d}`])).map((h) => `*://${h}/*`);
+  const matches = Object.values(SITES).flatMap(urls);
+  const held = Object.values(SITES).filter((s) => s.holdVideos).flatMap(urls);
   const m = {
     manifest_version: 3,
     name: dev ? 'threet (dev)' : 'threet',
@@ -81,7 +83,7 @@ function manifest() {
     content_scripts: [
       { matches, js: ['content.js'], run_at: 'document_start' },
       // Keeps mirrored videos playing; also needed in the iframes that back detail sheets.
-      { matches: framed, js: ['page.js'], run_at: 'document_start', world: 'MAIN', all_frames: true },
+      { matches: held, js: ['page.js'], run_at: 'document_start', world: 'MAIN', all_frames: true },
     ],
     web_accessible_resources: [{ resources: ['fonts/*'], matches }],
   };
