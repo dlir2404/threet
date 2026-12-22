@@ -1,190 +1,160 @@
+/* Excel for the web with the classic ribbon, after Microsoft's own support screenshots.
+   Loaded after sheets.css, whose grid it restyles. */
 .skin-excel {
-  --sel: #217346;
-  --sel-hdr: #e2efda;
-  --sel-hdr-ink: #217346;
-  --cell-font: Calibri, 'Segoe UI', Arial, sans-serif;
-  --hdr-line: #d4d4d4;
-  --hdr-bg: #f3f3f3;
-  background: #fff;
-  font-family: Calibri, 'Segoe UI', Arial, sans-serif;
+  --sel: #107c41;
+  --sel-hdr: #caead8;
+  --sel-hdr-ink: #0e5c2f;
+  --line: #e1e1e1;
+  --hdr-line: #d6d6d6;
+  --hdr-bg: #f5f5f5;
+  --xl-bg: #f0f0f0;
+  --xl-ink: #242424;
+  --ui-font: 'Segoe UI', 'Segoe UI Web', system-ui, sans-serif;
+  /* Lato stands in for Aptos and Calibri, which Macs lack; it is already bundled and covers Vietnamese. */
+  --cell-font: 'Aptos Narrow', Calibri, 'threet Lato', sans-serif;
+  background: var(--xl-bg);
+  color: var(--xl-ink);
+  font-family: var(--ui-font);
 }
-.excel-title {
-  height: 48px;
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 0 20px;
-  background: #217346;
-  color: white;
+.xl-down { display: inline-block; flex: none; width: 5px; height: 5px; margin: -3px 2px 0 3px; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
+
+/* ---------- Title row ---------- */
+.xl-top { position: relative; height: 48px; flex: none; display: flex; align-items: center; padding: 0 12px 0 10px; }
+.xl-round, .skin-excel .skin-switch { width: 34px; height: 34px; flex: none; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 4px; }
+.xl-round:hover, .skin-excel .skin-switch:hover { background: #e0e0e0; }
+.xl-round svg, .skin-excel .skin-switch svg { width: 20px; height: 20px; }
+.xl-mark { width: 22px; height: 22px; flex: none; margin: 0 10px 0 12px; }
+.skin-excel .skin-title { field-sizing: content; min-width: 40px; max-width: 24vw; padding: 4px 6px; font-size: 14px; color: var(--xl-ink); }
+.xl-saved { display: flex; margin-right: 10px; color: #4a4a4a; }
+.xl-saved svg { width: 18px; height: 18px; }
+.xl-search { position: absolute; left: 50%; transform: translateX(-50%); width: min(468px, 34vw); height: 32px; padding: 0 10px; display: flex; align-items: center; gap: 10px; border: 1px solid #e0e0e0; border-bottom-color: #c7c7c7; border-radius: 4px; background: #fff; color: #616161; font-size: 14px; }
+.xl-search:hover { border-color: #b8b8b8; }
+.xl-search span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.xl-search svg { width: 18px; height: 18px; flex: none; transform: scaleX(-1); }
+.skin-excel .skin-switch { margin-left: auto; margin-right: 12px; }
+.xl-me { width: 32px; height: 32px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #c3d7e8; color: #2b4a63; }
+.xl-me svg { width: 20px; height: 20px; }
+
+/* ---------- Ribbon tabs ---------- */
+.xl-tabs { height: 36px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 12px; }
+.skin-excel .reading-menus { flex: 1; min-width: 0; height: 36px; flex-wrap: wrap; overflow: hidden; gap: 0; }
+.skin-excel .reading-menus button { position: relative; height: 36px; padding: 0 11px; border-radius: 4px; font-size: 14px; color: #424242; }
+.skin-excel .reading-menus button:hover { background: none; color: #000; }
+.skin-excel .reading-menus button:nth-child(2) { color: var(--xl-ink); font-weight: 600; }
+.skin-excel .reading-menus button:nth-child(2)::after { content: ''; position: absolute; left: 11px; right: 11px; bottom: 4px; height: 2px; border-radius: 1px; background: var(--sel); }
+.xl-out, .xl-share { height: 28px; flex: none; padding: 0 9px; display: flex; align-items: center; gap: 6px; border: 1px solid #d1d1d1; border-radius: 4px; background: #fff; font-size: 13px; }
+.xl-share { padding: 0 10px; border-color: var(--sel); background: var(--sel); color: #fff; font-weight: 600; }
+.xl-out svg, .xl-share svg { width: 16px; height: 16px; }
+
+/* ---------- Ribbon ---------- */
+.xl-ribbon { position: relative; height: 96px; flex: none; display: flex; margin: 2px 8px 6px; padding: 5px 4px 3px; border-radius: 8px; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18), 0 0 1px rgba(0, 0, 0, 0.2); overflow: hidden; font-size: 12px; }
+.xl-ribbon section { flex: none; display: flex; flex-direction: column; justify-content: space-between; padding: 0 7px; border-right: 1px solid #e0e0e0; }
+.xl-ribbon section > small { height: 14px; font-size: 11px; line-height: 14px; color: #616161; text-align: center; white-space: pre; }
+.xl-group { flex: 1; display: flex; align-items: center; gap: 4px; }
+.xl-rows { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.xl-row { display: flex; align-items: center; }
+.xl-b { height: 24px; min-width: 26px; padding: 0 3px; display: flex; align-items: center; justify-content: center; gap: 4px; border-radius: 4px; white-space: nowrap; font-size: 12px; }
+.xl-b:hover, .xl-big:hover { background: #ebebeb; }
+.xl-b.on { background: #e0e0e0; box-shadow: inset 0 0 0 1px #8a8a8a; }
+.xl-ico { position: relative; display: flex; }
+.xl-ico svg { width: 18px; height: 18px; }
+.xl-b.blue .xl-ico { color: #0f6cbd; }
+.xl-ico i { position: absolute; left: 1px; right: 1px; bottom: 0; height: 4px; }
+.xl-comma { font: 900 18px/12px Georgia, serif; margin-top: -8px; }
+.xl-ribbon section:first-child { color: #a6a6a6; }
+.xl-big { height: 74px; min-width: 44px; padding: 5px 5px 0; display: flex; flex-direction: column; align-items: center; border-radius: 4px; font-size: 12px; line-height: 15px; text-align: center; }
+.xl-big > span { height: 29px; }
+.xl-big svg { width: 25px; height: 25px; }
+.xl-big .xl-down { margin: 2px 0 0; }
+.xl-field { height: 24px; margin-bottom: 2px; padding: 0 5px 0 6px; display: flex; align-items: center; justify-content: space-between; border: 1px solid #c7c7c7; background: #fff; white-space: nowrap; }
+.xl-field.font { width: 134px; border-radius: 3px 0 0 3px; }
+.xl-field.size { width: 48px; border-left: 0; border-radius: 0 3px 3px 0; }
+.xl-field.number { width: 142px; margin-bottom: 6px; border-radius: 3px; }
+.xl-collapse { position: absolute; right: 6px; bottom: 4px; background: #fff; }
+.xl-collapse svg { display: block; width: 18px; height: 18px; }
+.xl-ribbon .narrow { display: none; }
+
+/* ---------- Formula bar ---------- */
+.skin-excel .fbar { min-height: 26px; margin: 0 8px 5px; gap: 6px; border: 0; background: none; }
+.skin-excel .fbar :is(.namebox, .fx, .content) { height: 26px; border: 1px solid #d6d6d6; border-radius: 4px; background: #fff; }
+.skin-excel .fbar .namebox { width: 118px; padding: 0 3px 0 8px; font-size: 13px; }
+.skin-excel .fbar .div { display: none; }
+.skin-excel .fbar .fx { width: 74px; gap: 5px; letter-spacing: 0; }
+.fbar .fx svg { width: 16px; height: 16px; color: #b0b0b0; }
+.fbar .fx em { font-size: 15px; color: var(--xl-ink); }
+.skin-excel .fbar .content { max-height: none; padding: 3px 32px 3px 8px; font-size: 14px; line-height: 18px; }
+.skin-excel .fbar.expanded .content { height: auto; min-height: 26px; max-height: 170px; }
+.skin-excel .fbar .expand { position: absolute; right: 2px; top: 2px; height: 22px; padding-top: 1px; background: #fff; }
+
+/* ---------- Grid ---------- */
+.skin-excel .grid-wrap { border-top-color: #d6d6d6; }
+.skin-excel .grid { font-size: 13px; }
+.skin-excel .c { height: 20px; min-height: 20px; padding: 0 4px; line-height: 19px; }
+.skin-excel .c.wrap { white-space: nowrap; }
+.skin-excel .c.wrap .clamp { display: block; white-space: nowrap; }
+/* A forum quote follows the reply on the same line, so that the row shows the reply itself. */
+.skin-excel .c.wrap:has(.qblock) { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 10px; }
+.skin-excel .c.wrap:has(.qblock) .clamp { flex: none; max-width: 100%; }
+.skin-excel .qblock { flex: 0 1 auto; min-width: 0; display: block; margin: 0; padding: 0; border: 0; background: none; font-size: inherit; line-height: inherit; color: #8a8a8a; white-space: nowrap; text-overflow: ellipsis; }
+.skin-excel :is(.ch, .corner) { height: 20px; line-height: 20px; }
+.skin-excel :is(.ch, .rh) { font-size: 12px; color: #424242; }
+.skin-excel .rh { padding: 0; line-height: 19px; }
+.skin-excel :is(.ch.on, .rh.on) { background: var(--sel-hdr); color: var(--sel-hdr-ink); }
+.skin-excel .ch.on { box-shadow: inset 0 -2px 0 var(--sel); }
+.skin-excel .rh.on { box-shadow: inset -2px 0 0 var(--sel); }
+.skin-excel .corner { box-shadow: inset -1px -1px 0 var(--hdr-line); }
+.skin-excel .corner::after { content: ''; position: absolute; right: 4px; bottom: 4px; border: 5px solid; border-color: transparent #b4b4b4 #b4b4b4 transparent; }
+/* Header row as an Excel table header with filter buttons, one row high; a thin line marks the frozen pane. */
+.skin-excel .r.frozen { top: 20px; }
+.skin-excel .r.frozen :is(.c, .rh) { height: 20px; border-bottom: 1px solid #9b9b9b; }
+.skin-excel .hc { display: block; padding: 0 20px 0 4px; background: #107c41; text-align: left; line-height: 19px; white-space: nowrap; text-overflow: ellipsis; }
+.skin-excel .hc.blank { background: #fff; }
+.skin-excel .hc:not(.blank)::before { content: ''; position: absolute; right: 2px; top: 2px; width: 15px; height: 15px; border: 1px solid #ababab; border-radius: 2px; background: #fff; }
+.skin-excel .hc:not(.blank)::after { content: ''; position: absolute; right: 6px; top: 8px; width: 0; height: 0; border: 4px solid transparent; border-top-color: #444; border-bottom: 0; background: none; }
+.skin-excel .hc.sel { box-shadow: inset 0 0 0 2px #0b3d20; }
+/* Excel cells hold plain values: no chips. */
+.skin-excel .chip { height: auto; padding: 0; margin: 0; border-radius: 0; background: none !important; color: inherit !important; font-size: inherit; line-height: inherit; }
+.skin-excel :is(.chip svg, .ddcell) { display: none; }
+.skin-excel .schip { height: auto; padding: 0; margin: 0; border-radius: 0; background: none; color: #0563c1; font-size: inherit; line-height: inherit; text-decoration: underline; }
+.skin-excel .schip svg { display: none; }
+.skin-excel .c .lnk { color: #0563c1; }
+.skin-excel .c .note { border-top-color: #e3170a; }
+.skin-excel .add-rows { display: none; }
+.skin-excel .reader { font-size: 14px; line-height: 19px; }
+.skin-excel .grid::-webkit-scrollbar, .skin-excel .grid::-webkit-scrollbar-corner { background: #f5f5f5; }
+.skin-excel .grid::-webkit-scrollbar-thumb { border: 4px solid #f5f5f5; background: #a6a6a6; }
+
+/* ---------- Sheet tabs: arrows, all sheets, tabs, add ---------- */
+.skin-excel .tabs { height: 32px; padding: 0 8px; gap: 0; border-top-color: #d6d6d6; background: var(--xl-bg); }
+.skin-excel .tabs .round-btn { width: 28px; height: 28px; border-radius: 4px; }
+.skin-excel .tabs .round-btn svg { width: 18px; height: 18px; }
+.skin-excel .tabs > .round-btn:last-child, .skin-excel .tabs > :is(.vsep, .status-right) { display: none; }
+.skin-excel .tabs .nav { order: 1; gap: 0; }
+.skin-excel .tabs > .round-btn:nth-child(2) { order: 2; }
+.skin-excel .tabs .lst { order: 3; flex: 0 1 auto; height: 32px; margin: 0 6px; align-items: flex-start; }
+.skin-excel .tabs > .round-btn:first-child { order: 4; }
+.skin-excel .tabs .pager { order: 5; margin-left: auto; }
+.skin-excel .stab { height: 29px; margin: 0; padding: 0 16px; border-right: 1px solid #d6d6d6; border-radius: 0; font-size: 13px; font-weight: 400; color: #424242; }
+.skin-excel .stab.on { border-radius: 0 0 4px 4px; background: #fff; color: var(--sel); font-weight: 600; box-shadow: inset 0 -2px 0 var(--sel), 0 0 2px rgba(0, 0, 0, 0.25); }
+.skin-excel .stab .dd { display: none; }
+
+/* ---------- Status bar ---------- */
+.xl-status { height: 24px; flex: none; display: flex; align-items: center; gap: 4px; padding: 0 12px; border-top: 1px solid #e0e0e0; font-size: 12px; color: #424242; }
+.xl-count { margin: 0 18px 0 auto; }
+.xl-status button { height: 20px; padding: 0 4px; display: flex; align-items: center; border-radius: 3px; font-size: 12px; }
+.xl-status button:hover { background: #e0e0e0; }
+.xl-status svg { width: 16px; height: 16px; }
+
+@media (max-width: 1340px) {
+  .xl-ribbon .wide { display: none; }
+  .xl-ribbon .narrow { display: flex; }
 }
-.excel-title .skin-mark {
-  height: 25px;
-  width: 23px;
+@media (max-width: 1000px) {
+  .xl-text { display: none; }
+  .xl-search { width: 26vw; }
 }
-.excel-title .skin-title {
-  width: 230px;
-  font-size: 14px;
-}
-.excel-title > button svg {
-  width: 19px;
-  height: 19px;
-}
-.excel-autosave {
-  border: 1px solid #fff9;
-  border-radius: 20px;
-  padding: 2px 10px;
-  font-size: 11px;
-}
-.excel-search {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: #fff3;
-  padding: 7px 14px;
-  border-radius: 4px;
-  width: min(340px, 30vw);
-  margin: auto;
-  font-size: 13px;
-}
-.excel-search svg {
-  width: 17px;
-  height: 17px;
-}
-.excel-avatar {
-  border-radius: 50%;
-  background: #fff;
-  color: #217346;
-  width: 28px;
-  height: 28px;
-  text-align: center;
-  padding-top: 6px;
-}
-.skin-excel > .reading-menus {
-  padding: 4px 12px;
-  border-bottom: 1px solid #ddd;
-  background: #f9f9f9;
-}
-.skin-excel .reading-menus > button:nth-child(2) {
-  color: #217346;
-  font-weight: 700;
-  border-bottom: 2px solid #217346;
-}
-.excel-ribbon {
-  display: flex;
-  height: 108px;
-  flex: none;
-  background: #fafafa;
-  border-bottom: 1px solid #ddd;
-  padding: 7px 8px;
-  gap: 8px;
-  overflow: hidden;
-}
-.excel-ribbon section {
-  display: flex;
-  flex-direction: column;
-  padding: 0 12px 0 4px;
-  border-right: 1px solid #d3d3d3;
-  gap: 6px;
-  flex: none;
-}
-.excel-ribbon section > div {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.excel-ribbon section > div > div {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-.excel-ribbon button {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 12px;
-  padding: 2px;
-}
-.excel-ribbon button:hover {
-  background: #e3e9e5;
-}
-.excel-ribbon svg {
-  width: 18px;
-  height: 18px;
-}
-.excel-ribbon .paste {
-  display: flex;
-  flex-direction: column;
-}
-.excel-ribbon .paste svg {
-  width: 29px;
-  height: 29px;
-}
-.excel-ribbon small {
-  font-size: 11px;
-  color: #777;
-  text-align: center;
-  margin-top: auto;
-}
-.excel-field {
-  padding: 4px 8px;
-  border: 1px solid #ddd;
-  background: #fff;
-  font-size: 12px;
-  min-width: 54px;
-}
-.skin-excel .fbar {
-  height: 29px;
-  margin: 4px 0;
-  border: 1px solid #ddd;
-}
-.skin-excel .fx:before {
-  content: '×  ✓ ';
-  font: 15px Arial;
-  color: #666;
-}
-.skin-excel .fx {
-  width: 76px;
-}
-.skin-excel .r:not(.frozen) {
-  height: 20px;
-}
-.skin-excel .r:not(.frozen) .c {
-  min-height: 20px;
-  height: 20px;
-}
-.skin-excel .r.frozen {
-  height: auto;
-}
-.skin-excel .tabs {
-  background: #f4f4f4;
-  height: 33px;
-}
-.skin-excel .stab {
-  border-radius: 0;
-  font-size: 12px;
-}
-.skin-excel .stab.on {
-  border-bottom: 3px solid #217346;
-  background: #fff;
-  color: #217346;
-}
-.excel-status {
-  height: 25px;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  padding: 0 12px;
-  background: #f3f3f3;
-  font-size: 12px;
-  border-top: 1px solid #ddd;
-}
-.excel-count {
-  margin-left: auto;
-  margin-right: 30px;
-}
-.excel-status input {
-  width: 100px;
-  accent-color: #217346;
-  height: 12px;
+@media (max-width: 760px) {
+  .xl-search { position: static; transform: none; width: 34px; margin-left: auto; border: 0; background: none; }
+  .xl-search span { display: none; }
+  .skin-excel .skin-switch { margin-left: 4px; }
 }

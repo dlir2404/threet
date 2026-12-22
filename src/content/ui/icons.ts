@@ -95,6 +95,30 @@ import unfoldLess from '@material-symbols/svg-400/outlined/unfold_less.svg';
 import label from '@material-symbols/svg-400/outlined/label-fill.svg';
 import checkbox from '@material-symbols/svg-400/outlined/check_box_outline_blank.svg';
 import attach from '@material-symbols/svg-400/outlined/attach_file.svg';
+import contentPaste from '@material-symbols/svg-400/outlined/content_paste.svg';
+import contentCut from '@material-symbols/svg-400/outlined/content_cut.svg';
+import contentCopy from '@material-symbols/svg-400/outlined/content_copy.svg';
+import textIncrease from '@material-symbols/svg-400/outlined/text_increase.svg';
+import textDecrease from '@material-symbols/svg-400/outlined/text_decrease.svg';
+import valignTop from '@material-symbols/svg-400/outlined/vertical_align_top.svg';
+import valignCenter from '@material-symbols/svg-400/outlined/vertical_align_center.svg';
+import alignCenter from '@material-symbols/svg-400/outlined/format_align_center.svg';
+import alignRight from '@material-symbols/svg-400/outlined/format_align_right.svg';
+import indentDecrease from '@material-symbols/svg-400/outlined/format_indent_decrease.svg';
+import indentIncrease from '@material-symbols/svg-400/outlined/format_indent_increase.svg';
+import textAngle from '@material-symbols/svg-400/outlined/text_rotation_angleup.svg';
+import tableChart from '@material-symbols/svg-400/outlined/table_chart.svg';
+import dataTable from '@material-symbols/svg-400/outlined/data_table.svg';
+import tableView from '@material-symbols/svg-400/outlined/table_view.svg';
+import addRow from '@material-symbols/svg-400/outlined/add_row_below.svg';
+import tableRows from '@material-symbols/svg-400/outlined/table_rows.svg';
+import numbers from '@material-symbols/svg-400/outlined/123.svg';
+import eraser from '@material-symbols/svg-400/outlined/ink_eraser.svg';
+import filterAlt from '@material-symbols/svg-400/outlined/filter_alt.svg';
+import gridView from '@material-symbols/svg-400/outlined/grid_view.svg';
+import chat from '@material-symbols/svg-400/outlined/chat_bubble.svg';
+import iosShare from '@material-symbols/svg-400/outlined/ios_share.svg';
+import moreHoriz from '@material-symbols/svg-400/outlined/more_horiz.svg';
 
 export const icons = {
   search, undo, redo, print, formatPaint, attachMoney, percent, decimalDecrease, decimalIncrease,
@@ -106,5 +130,8 @@ export const icons = {
   inbox, inboxFill, snooze, send, draft, shoppingBag, tag, group, info, archive,
   report, trash, markUnread, moveTo, tune, settings, help, apps, reply, replyAll,
   forward, mood, unfoldLess, label, checkbox, attach,
+  contentPaste, contentCut, contentCopy, textIncrease, textDecrease, valignTop, valignCenter, alignCenter, alignRight, indentDecrease,
+  indentIncrease, textAngle, tableChart, dataTable, tableView, addRow, tableRows, numbers, eraser, filterAlt,
+  gridView, chat, iosShare, moreHoriz,
 };
 export type IconName = keyof typeof icons;

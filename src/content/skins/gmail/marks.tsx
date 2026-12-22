@@ -1,4 +1,5 @@
 import type { ComponentChildren } from 'preact';
+import { mailMark } from '../../../shared/marks';
 
 /** Coloured marks of the skin, drawn from scratch as plain shapes with gradients. */
 function Gradient({ id, stops, ...at }: { id: string; stops: [number, string][]; x1?: number; y1?: number; x2?: number; y2?: number }) {
@@ -11,26 +12,9 @@ function Gradient({ id, stops, ...at }: { id: string; stops: [number, string][];
   );
 }
 
-export function MailMark() {
-  const folds = 'M3.3 22V3.7L15 13 26.7 3.7';
-  return (
-    <svg class="gm-mark" viewBox="0 0 30 23" aria-hidden="true">
-      <defs>
-        <Gradient id="gm-m1" x1={16} x2={27.5} stops={[[0, '#ff4641'], [0.5, '#ff7a2a'], [1, '#ffc800']]} />
-        <Gradient id="gm-m2" y1={3} y2={22} stops={[[0, '#ffc800'], [0.2, '#8fc93a'], [0.42, '#0ebc5f'], [0.65, '#12a5a0'], [0.85, '#3186ff']]} />
-        <radialGradient id="gm-m3" gradientUnits="userSpaceOnUse" cx="2.5" cy="2.5" r="8">
-          <stop offset="0.1" stop-color="#ff63a0" />
-          <stop offset="1" stop-color="#ff63a0" stop-opacity="0" />
-        </radialGradient>
-      </defs>
-      <g fill="none" stroke-width="6.6" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M26.7 3.7V23" stroke="url(#gm-m2)" stroke-linecap="butt" />
-        <path d={folds} stroke="url(#gm-m1)" />
-        <path d={folds} stroke="url(#gm-m3)" />
-      </g>
-    </svg>
-  );
-}
+export const MailMark = () => (
+  <svg class="gm-mark" viewBox={mailMark.viewBox} aria-hidden="true" dangerouslySetInnerHTML={{ __html: mailMark.body }} />
+);
 
 const App = ({ children }: { children: ComponentChildren }) => (
   <svg viewBox="0 0 20 20" aria-hidden="true">

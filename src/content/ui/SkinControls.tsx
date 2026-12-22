@@ -80,25 +80,6 @@ export function SkinTitle({ s }: { s: State }) {
     />
   );
 }
-export function SkinMark({ s }: { s: State }) {
-  return (
-    <svg class="skin-mark" viewBox="0 0 32 36" aria-hidden="true">
-      <rect x="2" y="1" width="28" height="34" rx="5" fill={skinInfo[s.settings.skin].color} />
-      <path
-        d={
-          s.settings.skin === 'slack'
-            ? 'M9 11h14v10H15l-5 4v-4H9z'
-            : s.settings.skin === 'law'
-              ? 'M8 25h16M16 9v16M9 13h14M9 13l-3 7h6zm14 0-3 7h6z'
-              : 'M9 11h14M9 17h14M9 23h9'
-        }
-        fill="none"
-        stroke="white"
-        stroke-width="2"
-      />
-    </svg>
-  );
-}
 export function ReadingMenus({
   s,
   names = ['File', 'Edit', 'View', 'Insert', 'Format', 'Tools', 'Extensions', 'Help'],
@@ -106,8 +87,8 @@ export function ReadingMenus({
 }: {
   s: State;
   names?: string[];
-  /** Menu that holds the skin list, instead of a separate "Giao diện" entry. */
-  skinsIn?: string;
+  /** Menu that holds the skin list, instead of a separate "Giao diện" entry; null when the skin offers it elsewhere. */
+  skinsIn?: string | null;
 }) {
   return (
     <nav class="reading-menus">
@@ -144,7 +125,7 @@ export function ReadingMenus({
           {name}
         </button>
       ))}
-      {!skinsIn && <SkinMenu s={s} />}
+      {skinsIn === undefined && <SkinMenu s={s} />}
     </nav>
   );
 }

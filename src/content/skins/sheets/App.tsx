@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
 import { actions, currentSel, MIN_COLS } from '../../actions';
 import { cellFull, colLetter, type SheetModel } from '../../sheet';
@@ -22,7 +23,7 @@ export function SheetsApp({s, model}: {s: State; model: SheetModel}) {
   return <><TitleBar s={s}/><Toolbar s={s} onZoom={zoomMenu}/><FormulaBar s={s} model={model}/><Grid s={s} model={model}/><SheetTabs s={s}/></>;
 }
 
-export function FormulaBar({ s, model }: { s: State; model: SheetModel }) {
+export function FormulaBar({ s, model, children = 'fx' }: { s: State; model: SheetModel; children?: ComponentChildren }) {
   const sel = currentSel();
   const cols = model.columns;
   const col = cols[sel.c];
@@ -39,7 +40,7 @@ export function FormulaBar({ s, model }: { s: State; model: SheetModel }) {
         <I n="dropDown" />
       </div>
       <div class="div" />
-      <div class="fx">fx</div>
+      <div class="fx">{children}</div>
       <div class="content">{text}</div>
       <button class="expand" title="Expand formula bar (⌘⇧U)" onClick={() => actions.toggleFormula()}>
         <I n={expanded ? 'chevronUp' : 'chevronDown'} />
