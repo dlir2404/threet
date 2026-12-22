@@ -1,4 +1,21 @@
-/* Light theme of Slack: the side bars keep their colour, the message area turns white. Loaded after slack.css. */
+/* Light theme of Slack with "Darker sidebars" off: only the window frame and the rail keep the theme colour.
+   Loaded after slack.css. */
+.slack-sidebar {
+  --slack-strong: #0b2b3f;
+  --slack-nav: #3f5866;
+  --slack-nav-hover: rgba(0, 61, 97, 0.08);
+  --slack-line: rgba(0, 61, 97, 0.16);
+  --hover: rgba(0, 61, 97, 0.08);
+  background: #eef5f9;
+}
+.workspace-heading .skin-title:focus { background: #fff; color: #0b2b3f; }
+.slack-sidebar-search { border-color: rgba(0, 61, 97, 0.25); background: #fff; }
+.slack-sidebar-scroll:hover { scrollbar-color: rgba(0, 61, 97, 0.3) transparent; }
+.slack-tools { border-color: rgba(0, 61, 97, 0.14); }
+.slack-channel.on, .slack-channel.on:hover { color: #fff; }
+.slack-dm-face i { border-color: #eef5f9; }
+.slack-dm-face i.away { background: #eef5f9; }
+.slack-more-unreads { color: #fff; }
 :is(.slack-main, .slack-profile, .skin-slack .menu, .skin-slack .findbar) {
   --slack-pane: #fff;
   --slack-text: #1d1c1d;
