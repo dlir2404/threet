@@ -223,8 +223,8 @@ Match the layout, spacing, colour palette and typography from them.
   - The comment count shown as "Lượt xem/Hỏi đáp: N".
   - Enter opens the thread.
 - **Thread tabs** = a document page:
-  - Breadcrumb, then a header block with the quốc hiệu style lines ("CỘNG HÒA XÃ HỘI CHỦ NGHĨA
-    VIỆT NAM / Độc lập - Tự do - Hạnh phúc"), and the title in caps centred.
+  - Breadcrumb, then the title centred with the author and date under it. No national name, motto
+    or document number: a post must not pass for a document issued by the state.
   - The focal post is the preamble.
   - Each reply is an article: "**Điều {n}.** {author}" heading (n = running index or ordinal),
     then `PostBody` with quotes as indented "trích dẫn" blocks.

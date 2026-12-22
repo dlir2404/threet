@@ -11,7 +11,7 @@ import { PostBody } from '../../ui/PostBody';
 import { SkinMenu, SkinTitle } from '../../ui/SkinControls';
 import { useSelScroll } from '../../ui/useSelScroll';
 import { I } from '../../ui/common';
-import { type Entry, Face, heading, type Item, itemsOf, likesOf, LoadMore, numberOf, useReading, useThread } from '../reading';
+import { type Entry, Face, heading, type Item, itemsOf, likesOf, LoadMore, useReading, useThread } from '../reading';
 import { parseTime, viAgo, viClock } from '../when';
 import { BOSS_WORK_VI } from '../work';
 
@@ -20,11 +20,6 @@ const day = (iso?: string) => {
   const d = parseTime(iso);
   return d ? `${two(d.getDate())}/${two(d.getMonth() + 1)}/${d.getFullYear()}` : '';
 };
-const longDay = (iso?: string) => {
-  const d = parseTime(iso) ?? new Date();
-  return `ngày ${two(d.getDate())} tháng ${two(d.getMonth() + 1)} năm ${d.getFullYear()}`;
-};
-
 function Header({ s }: { s: State }) {
   return (
     <header class="lw-top">
@@ -288,22 +283,10 @@ function Document({ s, model, title, opener, toList }: { s: State; model: SheetM
           {entries.slice(0, at).map((e) => section(e, 'lw-ground', <h4>Căn cứ ý kiến của {e.post.author}:</h4>))}
           {first && (
             <>
-              <div class="lw-head">
-                <p>
-                  <b>{first.post.author}</b>
-                  <i>--------</i>
-                  <span>Số: {numberOf(first.post.code)}/VB-TH</span>
-                </p>
-                <p>
-                  <b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b>
-                  <b>Độc lập - Tự do - Hạnh phúc</b>
-                  <i>---------------</i>
-                  <em>{longDay(first.post.time)}</em>
-                </p>
-              </div>
-              <h1>
-                VĂN BẢN<span>{heading(first.post)}</span>
-              </h1>
+              <h1>{heading(first.post)}</h1>
+              <p class="lw-by">
+                Người đăng: <b>{first.post.author}</b> | Ngày đăng: {day(first.post.time) || first.post.timeLabel}
+              </p>
               {section(first, 'lw-base')}
               {!!articles.length && <h2>NHỮNG QUY ĐỊNH CHUNG</h2>}
             </>

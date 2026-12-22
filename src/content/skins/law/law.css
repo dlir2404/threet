@@ -125,14 +125,8 @@
 .lw-index button { display: block; line-height: 22px; color: #1f5fa8; }
 .lw-cols { display: flex; align-items: flex-start; border: 1px solid var(--lw-line); border-top: 0; }
 .lw-text { flex: 1; min-width: 0; padding: 32px 12px 20px; user-select: text; }
-.lw-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 34px; text-align: center; }
-.lw-head p { margin: 0; flex: 1 1 58%; }
-.lw-head p:first-child { flex-basis: 38%; min-width: 0; overflow-wrap: anywhere; }
-.lw-head :is(b, i, span, em) { display: block; line-height: 16px; }
-.lw-head i { font-style: normal; }
-.lw-head :is(span, em) { margin-top: 14px; }
 .lw-text h1 { margin: 0 0 18px; font-size: 16px; line-height: 24px; text-align: center; overflow-wrap: anywhere; }
-.lw-text h1 span { display: block; padding: 0 24px; }
+.lw-by { margin: -8px 0 20px; font-size: 12px; text-align: center; color: #666; }
 .lw-text h2 { margin: 18px 0; font-size: 15px; line-height: 20px; text-align: center; }
 .lw-text h4 { margin: 0 0 5px; font-size: 13px; line-height: 18px; }
 .lw-text h4 small { margin-left: 8px; font-size: 11px; font-weight: 400; color: #777; }
