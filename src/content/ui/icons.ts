@@ -69,6 +69,32 @@ import addToDrive from '@material-symbols/svg-400/outlined/add_to_drive.svg';
 import article from '@material-symbols/svg-400/outlined/article.svg';
 import person from '@material-symbols/svg-400/outlined/person.svg';
 import transform from '@material-symbols/svg-400/outlined/change_circle.svg';
+import inbox from '@material-symbols/svg-400/outlined/inbox.svg';
+import inboxFill from '@material-symbols/svg-400/outlined/inbox-fill.svg';
+import snooze from '@material-symbols/svg-400/outlined/schedule.svg';
+import send from '@material-symbols/svg-400/outlined/send.svg';
+import draft from '@material-symbols/svg-400/outlined/draft.svg';
+import shoppingBag from '@material-symbols/svg-400/outlined/shopping_bag.svg';
+import tag from '@material-symbols/svg-400/outlined/sell.svg';
+import group from '@material-symbols/svg-400/outlined/group.svg';
+import info from '@material-symbols/svg-400/outlined/info.svg';
+import archive from '@material-symbols/svg-400/outlined/archive.svg';
+import report from '@material-symbols/svg-400/outlined/report.svg';
+import trash from '@material-symbols/svg-400/outlined/delete.svg';
+import markUnread from '@material-symbols/svg-400/outlined/mark_email_unread.svg';
+import moveTo from '@material-symbols/svg-400/outlined/move_to_inbox.svg';
+import tune from '@material-symbols/svg-400/outlined/tune.svg';
+import settings from '@material-symbols/svg-400/outlined/settings.svg';
+import help from '@material-symbols/svg-400/outlined/help.svg';
+import apps from '@material-symbols/svg-400/outlined/apps.svg';
+import reply from '@material-symbols/svg-400/outlined/reply.svg';
+import replyAll from '@material-symbols/svg-400/outlined/reply_all.svg';
+import forward from '@material-symbols/svg-400/outlined/forward.svg';
+import mood from '@material-symbols/svg-400/outlined/mood.svg';
+import unfoldLess from '@material-symbols/svg-400/outlined/unfold_less.svg';
+import label from '@material-symbols/svg-400/outlined/label-fill.svg';
+import checkbox from '@material-symbols/svg-400/outlined/check_box_outline_blank.svg';
+import attach from '@material-symbols/svg-400/outlined/attach_file.svg';
 
 export const icons = {
   search, undo, redo, print, formatPaint, attachMoney, percent, decimalDecrease, decimalIncrease,
@@ -77,5 +103,8 @@ export const icons = {
   videocam, star, driveMove, cloudDone, lock, dropDown, add, menu, chevronLeft, chevronRight, remove,
   check, close, image, playCircle, openInNew, keyboard, refresh, arrowBack, formatColorText, arrowRight, playArrow, pause, volumeOff, volumeUp, firstPage, lastPage,
   spellcheck, underline, highlighter, lineSpacing, checklist, listBulleted, listNumbered, moreVert, edit, domain, addToDrive, article, person, transform,
+  inbox, inboxFill, snooze, send, draft, shoppingBag, tag, group, info, archive,
+  report, trash, markUnread, moveTo, tune, settings, help, apps, reply, replyAll,
+  forward, mood, unfoldLess, label, checkbox, attach,
 };
 export type IconName = keyof typeof icons;

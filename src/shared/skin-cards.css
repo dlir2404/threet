@@ -61,6 +61,22 @@
   width: 55%;
   padding: 4px 7px;
 }
+.preview-gmail .preview-top {
+  height: 14px;
+  background: #e9eef6;
+}
+.preview-gmail .preview-side {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  width: 24%;
+  height: 9px;
+  border-radius: 0 5px 5px 0;
+  background: #d3e3fd;
+}
+.preview-gmail .preview-paper {
+  margin-left: 30%;
+}
 .preview-slack {
   background: #1a1d21;
 }

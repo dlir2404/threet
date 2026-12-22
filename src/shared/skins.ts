@@ -1,4 +1,4 @@
-export const SKIN_IDS = ['sheets', 'excel', 'docs', 'slack', 'law'] as const;
+export const SKIN_IDS = ['sheets', 'excel', 'docs', 'gmail', 'slack', 'law'] as const;
 // The legal document renderer awaits its required reference page.
 export const AVAILABLE_SKIN_IDS = SKIN_IDS.filter((id) => id !== 'law');
 export type SkinId = (typeof SKIN_IDS)[number];
@@ -7,6 +7,7 @@ export const skinInfo: Record<SkinId, { name: string; defaultTitle: string; grid
     sheets: { name: 'Google Sheets', defaultTitle: 'Q4 Planning - Tracker', grid: true, color: '#0f9d58' },
     excel: { name: 'Excel', defaultTitle: 'Q4 Planning.xlsx', grid: true, color: '#217346' },
     docs: { name: 'Google Docs', defaultTitle: 'Quarterly planning', grid: false, color: '#4285f4' },
+    gmail: { name: 'Gmail', defaultTitle: 'Hộp thư đến', grid: false, color: '#d93025' },
     slack: { name: 'Slack', defaultTitle: 'Project Workspace', grid: false, color: '#06384e' },
     law: { name: 'Thư viện văn bản', defaultTitle: 'Thư Viện Văn Bản', grid: false, color: '#d16a08' },
   };
@@ -21,7 +22,9 @@ export function skinFavicon(id: SkinId): string {
       ? 'M8 10h16v16H8zM8 15h16M8 21h16M14 10v16'
       : id === 'slack'
         ? 'M8 10h16v12h-9l-5 4v-4H8z'
-        : 'M9 11h14M9 17h14M9 23h9';
+        : id === 'gmail'
+          ? 'M7 11h18v14H7zM7 12l9 7 9-7'
+          : 'M9 11h14M9 17h14M9 23h9';
   return (
     'data:image/svg+xml,' +
     encodeURIComponent(

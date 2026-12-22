@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { avatarUrl } from '../../../shared/settings';
 import { actions } from '../../actions';
@@ -24,11 +25,11 @@ function DefaultAvatar({ id }: { id: string }) {
   );
 }
 
-/** Tries each picture in turn, then falls back to the blank one. */
-function Picture({ id, sources, onFail }: { id: string; sources: (string | undefined)[]; onFail?: (src: string) => void }) {
+/** Tries each picture in turn (the user's own choice first), then falls back to a blank one. */
+export function Picture({ id, sources, onFail, fallback }: { id: string; sources: (string | undefined)[]; onFail?: (src: string) => void; fallback?: ComponentChildren }) {
   const [failed, setFailed] = useState<string[]>([]);
   const src = sources.find((x) => x && !failed.includes(x));
-  if (!src) return <DefaultAvatar id={id} />;
+  if (!src) return <>{fallback ?? <DefaultAvatar id={id} />}</>;
   return (
     <img
       key={src}

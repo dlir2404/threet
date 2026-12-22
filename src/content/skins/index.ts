@@ -4,6 +4,8 @@ import { DocsApp } from './docs/App';
 import docsCss from './docs/docs.css';
 import { ExcelApp } from './excel/App';
 import excelCss from './excel/excel.css';
+import { GmailApp } from './gmail/App';
+import gmailCss from './gmail/gmail.css';
 import type { JSX } from 'preact';
 import type { State } from '../store';
 import type { SheetModel } from '../sheet';
@@ -37,5 +39,7 @@ export const skins = Object.fromEntries(
 skins.excel = { ...skins.excel, App: ExcelApp, css: sheetsCss + excelCss };
 
 skins.docs = { ...skins.docs, App: DocsApp, css: docsCss };
+
+skins.gmail = { ...skins.gmail, App: GmailApp, css: gmailCss };
 
 skins.slack = { ...skins.slack, App: SlackApp, css: slackCss };

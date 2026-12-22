@@ -128,7 +128,7 @@ function Popup() {
         <h2>Giao diện</h2>
         <SkinCards value={skin} onChange={(skin) => save({ skin })} />
         <label class="field">
-          {skin === 'slack' ? 'Tên workspace' : skin === 'law' ? 'Tên trang' : 'Tên tài liệu'}
+          {skin === 'slack' ? 'Tên workspace' : skin === 'law' ? 'Tên trang' : skin === 'gmail' ? 'Tên hộp thư' : 'Tên tài liệu'}
           <TextSetting
             key={skin}
             value={settings.skinTitles[skin]}

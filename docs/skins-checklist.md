@@ -1,6 +1,6 @@
 # Skin verification
 
-Current source: Sheets, Excel, Google Docs and Slack. The legal-library renderer is pending its required document-page reference; its card is hidden until it is implemented.
+Current source: Sheets, Excel, Google Docs, Gmail and Slack. The legal-library renderer is pending its required document-page reference; its card is hidden until it is implemented.
 
 ## Completed automated checks
 
@@ -10,6 +10,7 @@ Current source: Sheets, Excel, Google Docs and Slack. The legal-library renderer
 - Popup in Chrome: skin selection, per-skin title persistence, preserving unrelated preferences, custom channel/DM names, toggle and help. Fixed a race where a storage notification could overwrite an in-progress text edit.
 - Visual references and comparisons remain under ignored `test/fixtures/skins/`. Excel uses Microsoft's official ribbon screenshots; Docs uses a public document. Slack comparison images redact reference text and avatars. Source/demo data is independently written.
 - Docs follows the current pageless layout, measured on a redacted copy of the web app: 65 px title bar, 40 px toolbar, 280 px tabs panel, 689 px text column. Icons are Material Symbols; the document mark is drawn from scratch. Skins are switched from Extensions; there is no status bar.
+- Gmail: sizes and colours measured on redacted copies of the inbox and conversation pages (default density). Labels are Gmail's standard Vietnamese interface strings; user labels, senders, subjects and addresses are never copied. The envelope mark is drawn from scratch, icons are Material Symbols, the boss inbox is fictional.
 
 These browser checks use synthetic data. They do not verify the current DOM, authenticated navigation or media playback of live sites.
 
@@ -23,7 +24,7 @@ These browser checks use synthetic data. They do not verify the current DOM, aut
 
 ## Live manual matrix (not yet run for these changes)
 
-Run each row with Sheets, Excel, Docs and Slack on an authenticated tab.
+Run each row with Sheets, Excel, Docs, Gmail and Slack on an authenticated tab.
 
 | Check | Threads | Reddit | voz |
 |---|---|---|---|

@@ -22,7 +22,7 @@
 
 ## About
 
-threet is a Chrome extension that displays Threads, Reddit and voz.vn through an office-style interface. Sheets and Excel show posts as rows; Google Docs shows paragraphs; Slack shows messages and threads. They share the same loaded posts, search, navigation, media viewer and keyboard controls.
+threet is a Chrome extension that displays Threads, Reddit and voz.vn through an office-style interface. Sheets and Excel show posts as rows; Google Docs shows paragraphs; Gmail shows an inbox and conversations; Slack shows messages and threads. They share the same loaded posts, search, navigation, media viewer and keyboard controls.
 
 It is inspired by [Stealth Reader](https://thedeceiver.site), which does the same for novels. The name is *threads* + *sheet*.
 
@@ -35,9 +35,10 @@ There is no API key or threet backend. Posts are parsed locally using your exist
 | Google Sheets | Grid, formula bar, worksheet tabs | Fictional budget |
 | Excel | Green title bar, ribbon, grid, worksheet tabs | Fictional budget |
 | Google Docs | Pageless document, document tabs and outline | Fictional review policy |
+| Gmail | Inbox list, conversations with reply chains, labels for open tabs | Fictional work inbox |
 | Slack | Dark navy sidebar, channels, messages and thread replies | Fictional planning conversation |
 
-Click the threet icon to switch without reloading, or switch in the page: the **Giao diện** menu in Sheets and Excel, **Extensions** in Google Docs, the gear in Slack. Each skin remembers its own document/workspace title, and the browser title and favicon follow it. The popup also toggles the current tab and opens the guide.
+Click the threet icon to switch without reloading, or switch in the page: the **Giao diện** menu in Sheets and Excel, **Extensions** in Google Docs, the gear in Gmail and Slack. Each skin remembers its own document/workspace title, and the browser title and favicon follow it. The popup also toggles the current tab and opens the guide.
 
 For Slack, expand **Channels & Direct messages** in the popup and enter one name per line. Channel names label the open list tabs in order; extra channel names and DM names are decorative. Additional list tabs receive generic names. Click an avatar to set that person's picture from an image URL. These settings do not connect to Slack or send messages. Defaults and boss conversations are fictional; no saved Slack workspace, channel, user, avatar or message is bundled.
 
