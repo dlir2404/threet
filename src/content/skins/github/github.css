@@ -68,6 +68,8 @@
 
 /* ---------- Issue ---------- */
 .gh-issue { max-width: 1280px; margin: 0 auto; padding: 24px; }
+.gh-back { display: flex; align-items: center; gap: 6px; height: 28px; margin: -8px 0 8px -8px; padding: 0 10px 0 8px; border-radius: 6px; color: #0969da; font-weight: 500; }
+.gh-back:hover { background: var(--gh-soft); }
 .gh-title { display: flex; align-items: flex-start; gap: 12px; }
 .gh-title h1 { flex: 1; min-width: 0; margin: 0 0 8px; font-size: 26px; line-height: 34px; font-weight: 400; overflow-wrap: anywhere; user-select: text; }
 .gh-title h1 span { color: var(--gh-muted); }

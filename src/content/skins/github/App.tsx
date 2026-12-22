@@ -172,6 +172,9 @@ function Issue({ s, model, title, no, opener }: { s: State; model: SheetModel; t
   return (
     <div class="gh-scroll scroller" tabIndex={0} {...scroll}>
       <div class="gh-issue" style={{ zoom: s.settings.zoom }}>
+        <button class="gh-back" title="Quay lại (Backspace)" onClick={() => actions.back()}>
+          <G n="back" /> Back
+        </button>
         <div class="gh-title">
           <h1>
             {first ? heading(first) : title} {first && <span>#{no}</span>}

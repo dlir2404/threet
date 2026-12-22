@@ -206,6 +206,7 @@ function Issue({ s, model, title, no, opener, toList }: { s: State; model: Sheet
       <div class="ji-scroll scroller" tabIndex={0} {...scroll}>
         <div class="ji-issue" style={{ zoom: s.settings.zoom }}>
           <div class="ji-crumbs">
+            <button class="ji-icon ji-back" title="Quay lại (Backspace)" aria-label="Quay lại" onClick={() => actions.back()}><I n="arrowBack" /></button>
             <button onClick={toList}>Spaces</button> / <i class="ji-space" /> <button onClick={toList}>{s.settings.skinTitles.jira}</button>
             {first && (
               <>
