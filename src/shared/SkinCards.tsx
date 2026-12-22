@@ -1,24 +1,133 @@
+import type { JSX } from 'preact';
 import { AVAILABLE_SKIN_IDS, skinInfo, type SkinId } from './skins';
+
+const lines = (x: number, ys: number[], widths: number[], color: string, h = 2) =>
+  ys.map((y, i) => <rect key={y} x={x} y={y} width={widths[i % widths.length]} height={h} rx={h / 2} fill={color} />);
+
+function Grid({ top, accent }: { top: number; accent: string }) {
+  return (
+    <>
+      <rect y={top} width="96" height={60 - top} fill="#fff" />
+      <rect y={top} width="96" height="6" fill="#f1f3f4" />
+      <rect y={top} width="9" height={60 - top} fill="#f1f3f4" />
+      <path d={`M9 ${top}V60M31 ${top}V60M53 ${top}V60M75 ${top}V60M0 ${top + 6}H96M0 ${top + 14}H96M0 ${top + 22}H96M0 ${top + 30}H96`} stroke="#dfe2e6" stroke-width=".7" />
+      {lines(12, [top + 9, top + 17, top + 25], [14, 11, 15], '#b4bac2')}
+      {lines(56, [top + 9, top + 17, top + 25], [12, 15, 9], '#b4bac2')}
+      <rect x="31" y={top + 14} width="22" height="8" fill={accent} fill-opacity=".12" stroke={accent} stroke-width="1.4" />
+    </>
+  );
+}
+
+/** Miniatures of the skins, on a 96 by 60 canvas. */
+const thumbs: Record<SkinId, () => JSX.Element> = {
+  sheets: () => (
+    <>
+      <rect width="96" height="60" fill="#f9fbfd" />
+      <rect x="5" y="4" width="6" height="8" rx="1.2" fill="#0f9d58" />
+      {lines(14, [5, 9], [24, 32], '#aeb6c0')}
+      <rect x="78" y="4.5" width="13" height="7" rx="3.5" fill="#c2e7ff" />
+      <rect x="4" y="15" width="88" height="7" rx="3.5" fill="#e6ecf5" />
+      <Grid top={25} accent="#1a73e8" />
+    </>
+  ),
+  excel: () => (
+    <>
+      <rect width="96" height="60" fill="#ededed" />
+      <rect x="5" y="2.5" width="6" height="6" rx="1.2" fill="#107c41" />
+      {lines(14, [4.5], [18], '#aeb6b0')}
+      <rect x="38" y="2.5" width="30" height="6" rx="1.5" fill="#fff" />
+      <rect x="80" y="2.5" width="12" height="6" rx="1.5" fill="#107c41" />
+      <rect x="3" y="11" width="90" height="11" rx="2.5" fill="#fff" />
+      {[6, 17, 28, 45, 56, 73].map((x) => (
+        <rect key={x} x={x} y="13" width="7" height="7" rx="1.5" fill="#cdd2d0" />
+      ))}
+      <Grid top={24} accent="#107c41" />
+    </>
+  ),
+  docs: () => (
+    <>
+      <rect width="96" height="60" fill="#f9fbfd" />
+      <rect x="5" y="4" width="6" height="8" rx="1.2" fill="#4285f4" />
+      {lines(14, [5, 9], [24, 32], '#aeb6c0')}
+      <rect x="78" y="4.5" width="13" height="7" rx="3.5" fill="#c2e7ff" />
+      <rect x="4" y="15" width="88" height="7" rx="3.5" fill="#e6ecf5" />
+      <rect x="24" y="25" width="72" height="35" fill="#fff" />
+      <rect x="4" y="28" width="16" height="5" rx="2.5" fill="#d3e3fd" />
+      {lines(6, [37, 42], [12, 9], '#cbd1d8')}
+      <rect x="34" y="29" width="30" height="4" rx="2" fill="#5f6b7a" />
+      {lines(34, [38, 43, 48, 53], [50, 46, 50, 28], '#c3c9d1')}
+    </>
+  ),
+  gmail: () => (
+    <>
+      <rect width="96" height="60" fill="#f6f8fc" />
+      <path d="M6 11V5l4 3.2L14 5v6" fill="none" stroke="#ea4335" stroke-width="2" stroke-linejoin="round" />
+      <rect x="26" y="4" width="46" height="8" rx="4" fill="#e3e9f3" />
+      <rect x="4" y="17" width="15" height="8" rx="3" fill="#c2e7ff" />
+      <path d="M0 29h18a2.5 2.5 0 0 1 0 5H0z" fill="#d3e3fd" />
+      {lines(4, [38, 43, 48], [12, 9, 11], '#c3c9d1')}
+      <path d="M26 20a3 3 0 0 1 3-3h63a3 3 0 0 1 3 3v40H26z" fill="#fff" />
+      <path d="M26 33h69v18H26z" fill="#f2f6fc" />
+      {[21, 28].map((y) => lines(30, [y], [13], '#4b5563'))}
+      {[21, 28].map((y) => lines(48, [y], [38], '#4b5563'))}
+      {lines(30, [36.5, 45, 54], [11, 14, 10], '#b4bac2')}
+      {lines(48, [36.5, 45, 54], [40, 33, 37], '#b4bac2')}
+    </>
+  ),
+  slack: () => (
+    <>
+      <rect width="96" height="60" fill="#1a1d21" />
+      <rect width="96" height="8" fill="#00344c" />
+      <rect x="30" y="2.5" width="36" height="3.5" rx="1.7" fill="#3f6d82" />
+      <rect y="8" width="9" height="52" fill="#00293b" />
+      {[12, 21, 30].map((y) => (
+        <rect key={y} x="2" y={y} width="5" height="5" rx="1.5" fill="#4a7488" />
+      ))}
+      <rect x="9" y="8" width="23" height="52" fill="#0b2f40" />
+      <rect x="11" y="19" width="19" height="6" rx="2" fill="#1d6f98" />
+      {lines(13, [13, 21, 29, 35, 41], [14, 12, 13, 10, 12], '#7f9eac')}
+      {[14, 27, 40].map((y, i) => (
+        <g key={y}>
+          <rect x="36" y={y} width="7" height="7" rx="2" fill={['#e8a33d', '#2eb67d', '#d9517c'][i]} />
+          {lines(46, [y], [15], '#d1d2d3')}
+          {lines(46, [y + 5], [[42, 34, 39][i]], '#5b6067')}
+        </g>
+      ))}
+      <rect x="36" y="51.5" width="55" height="6" rx="2" fill="none" stroke="#565a60" stroke-width=".8" />
+    </>
+  ),
+  law: () => (
+    <>
+      <rect width="96" height="60" fill="#fff" />
+      <rect width="96" height="12" fill="#d97706" />
+      {lines(6, [18, 24, 30, 36, 42, 48], [84, 78, 84, 60], '#c3c9d1')}
+    </>
+  ),
+};
+
 export function SkinCards({ value, onChange }: { value: SkinId; onChange: (id: SkinId) => void }) {
   return (
     <div class="skin-cards" role="group" aria-label="Giao diện">
       {AVAILABLE_SKIN_IDS.map((id) => (
         <button
+          key={id}
           type="button"
           class={`skin-card ${id === value ? 'selected' : ''}`}
           aria-pressed={id === value}
           onClick={() => onChange(id)}
         >
-          <div class={`skin-preview preview-${id}`} aria-hidden="true">
-            <div class="preview-top" />
-            <div class="preview-side" />
-            <div class="preview-paper">
-              {[0, 1, 2, 3].map((i) => (
-                <i key={i} />
-              ))}
-            </div>
-          </div>
-          <span>{skinInfo[id].name}</span>
+          <span class="skin-thumb" aria-hidden="true">
+            <svg class="skin-art" viewBox="0 0 96 60">
+              {thumbs[id]()}
+            </svg>
+            {id === value && (
+              <svg class="skin-check" viewBox="0 0 16 16">
+                <circle cx="8" cy="8" r="8" />
+                <path d="M4.6 8.2l2.3 2.3 4.5-4.8" />
+              </svg>
+            )}
+          </span>
+          <span class="skin-name">{skinInfo[id].name}</span>
         </button>
       ))}
     </div>

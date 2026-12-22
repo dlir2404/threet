@@ -30,7 +30,8 @@ function TextSetting({
       focused.current = true;
     },
     onInput: (e: Event) => setDraft((e.currentTarget as HTMLInputElement).value),
-    onBlur: () => {
+    onBlur: (e: Event) => {
+      const draft = (e.currentTarget as HTMLInputElement).value;
       focused.current = false;
       onCommit(draft);
       if (!multiline && !draft.trim()) setDraft(placeholder || value);
@@ -104,27 +105,30 @@ function Popup() {
   return (
     <main>
       <header>
-        <img src="icons/icon-32.png" alt="" />
-        <strong>threet</strong>
-        <small>v{chrome.runtime.getManifest().version}</small>
-      </header>
-      <p class="status">
-        {!ready
-          ? 'Đang kiểm tra tab…'
-          : status
-            ? `${status.visible ? 'Đang bật' : 'Đang tắt'} trên ${status.site}`
-            : 'Tab này không được hỗ trợ (Threads, Reddit, voz.vn)'}
-      </p>
-      <label class="toggle">
-        <span>Hiện giao diện ngụy trang</span>
+        <img src="icons/icon-48.png" alt="" />
+        <div>
+          <h1>threet</h1>
+          <p class="status">
+            {!ready
+              ? 'Đang kiểm tra tab…'
+              : status
+                ? `${status.visible ? 'Đang bật' : 'Đang tắt'} trên ${status.site}`
+                : 'Chỉ dùng được trên Threads, Reddit và voz.vn'}
+          </p>
+        </div>
         <input
           type="checkbox"
+          role="switch"
+          class="switch"
+          aria-label="Hiện giao diện ngụy trang"
+          title="Hiện giao diện ngụy trang"
           checked={!!status?.visible}
           disabled={!status}
           onChange={() => void message('threet:toggle')}
         />
-      </label>
+      </header>
       <fieldset disabled={!ready}>
+        <section>
         <h2>Giao diện</h2>
         <SkinCards value={skin} onChange={(skin) => save({ skin })} />
         <label class="field">
@@ -138,44 +142,55 @@ function Popup() {
         </label>
         {skin === 'slack' && (
           <details>
-            <summary>Channels &amp; Direct messages</summary>
-            <p class="hint">
-              Mỗi dòng một tên. Channel đặt tên cho các tab đang mở; tên còn dư và DM dùng để trang trí. Có
-              thể để trống DM.
-            </p>
-            <label class="field">
-              Channels
-              <TextSetting
-                multiline
-                value={settings.slackChannels.join('\n')}
-                onCommit={(value) => save({ slackChannels: value.split('\n') })}
-              />
-            </label>
-            <label class="field">
-              Direct messages
-              <TextSetting
-                multiline
-                value={settings.slackDMs.join('\n')}
-                onCommit={(value) => save({ slackDMs: value.split('\n') })}
-              />
-            </label>
+            <summary>Đổi tên channel và DM (mỗi dòng một tên)</summary>
+            <div class="names">
+              <label class="field">
+                Channels
+                <TextSetting
+                  multiline
+                  value={settings.slackChannels.join('\n')}
+                  onCommit={(value) => save({ slackChannels: value.split('\n') })}
+                />
+              </label>
+              <label class="field">
+                Direct messages
+                <TextSetting
+                  multiline
+                  value={settings.slackDMs.join('\n')}
+                  onCommit={(value) => save({ slackDMs: value.split('\n') })}
+                />
+              </label>
+            </div>
           </details>
         )}
+        </section>
       </fieldset>
       <footer>
-        <p>Esc: boss key · ⌥T: bật/tắt · F1: hướng dẫn</p>
-        <button disabled={!status} onClick={() => void message('threet:help')}>
-          Hướng dẫn
-        </button>
-        <label>
+        <label class="row">
+          Tự kiểm tra cập nhật
           <input
             type="checkbox"
+            role="switch"
+            class="switch"
             disabled={!ready}
             checked={settings.checkUpdates}
             onChange={(e) => save({ checkUpdates: e.currentTarget.checked })}
-          />{' '}
-          Tự kiểm tra cập nhật
+          />
         </label>
+        <div class="row">
+          <button disabled={!status} onClick={() => void message('threet:help')}>
+            Hướng dẫn
+          </button>
+          <span class="keys">
+            <span>
+              <kbd>Esc</kbd> boss key
+            </span>
+            <span>
+              <kbd>⌥T</kbd> bật/tắt
+            </span>
+          </span>
+          <span>v{chrome.runtime.getManifest().version}</span>
+        </div>
       </footer>
       {error && <p role="alert">{error}</p>}
     </main>

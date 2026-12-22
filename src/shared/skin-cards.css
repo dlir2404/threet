@@ -1,112 +1,81 @@
+/* Skin picker, used by the popup and the in-page guide. Colours come from variables the popup overrides in dark mode. */
 .skin-cards {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 12px 10px;
+  margin: 0 4px 14px;
 }
 .skin-card {
-  border: 1px solid #d5d9e0;
-  border-radius: 9px;
-  padding: 6px;
-  background: #fff;
-  color: #30333a;
-  text-align: left;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--card-ink, #5f6368);
   font: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
   cursor: pointer;
 }
-.skin-card.selected {
-  outline: 2px solid #1a73e8;
-  border-color: transparent;
-}
-.skin-card > span {
+.skin-thumb {
   display: block;
-  padding: 6px 2px 2px;
-  font-size: 12px;
-}
-.skin-preview {
-  height: 72px;
-  border: 1px solid #e0e3e7;
-  border-radius: 5px;
-  overflow: hidden;
   position: relative;
-  background: #f5f7f9;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--card-line, #dadce0);
+  transition: box-shadow 0.12s;
 }
-.preview-top {
-  height: 18px;
-  background: #e7eee9;
-  border-bottom: 1px solid #dce1e5;
-}
-.preview-paper {
-  margin: 5px 8px;
-  background: #fff;
-  height: 50px;
-}
-.preview-paper i {
-  height: 8px;
-  border-bottom: 1px solid #e1e4e8;
+/* Specific enough to beat the icon sizes that skins set on every svg. */
+.skin-card .skin-thumb .skin-art {
   display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
 }
-.preview-sheets .preview-paper,
-.preview-excel .preview-paper {
-  background: repeating-linear-gradient(90deg, transparent 0 22px, #e1e4e8 22px 23px), #fff;
+.skin-name {
+  display: block;
+  margin-top: 7px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.preview-excel .preview-top {
-  background: #217346;
-  height: 22px;
+.skin-card:hover .skin-thumb {
+  box-shadow: 0 0 0 1px var(--card-hover, #9aa0a6);
 }
-.preview-docs .preview-top {
-  background: #dbe8ff;
+.skin-card.selected {
+  color: var(--card-strong, #1f1f1f);
+  font-weight: 600;
 }
-.preview-docs .preview-paper {
-  margin: 5px auto;
-  width: 55%;
-  padding: 4px 7px;
-}
-.preview-gmail .preview-top {
-  height: 14px;
-  background: #e9eef6;
-}
-.preview-gmail .preview-side {
-  position: absolute;
-  top: 20px;
-  left: 0;
-  width: 24%;
-  height: 9px;
-  border-radius: 0 5px 5px 0;
-  background: #d3e3fd;
-}
-.preview-gmail .preview-paper {
-  margin-left: 30%;
-}
-.preview-slack {
-  background: #1a1d21;
-}
-.preview-slack .preview-top {
-  height: 10px;
-  background: #00344c;
-}
-.preview-slack .preview-side {
-  position: absolute;
-  top: 10px;
-  bottom: 0;
-  width: 30%;
-  background: #0b222e;
-}
-.preview-slack .preview-paper {
-  margin-left: 35%;
-  background: #1a1d21;
-}
-.preview-law .preview-top {
-  background: #fff1db;
-  border-top: 4px solid #d97706;
-}
-.preview-law .preview-paper i {
-  height: 12px;
-  border-bottom: 3px double #d7dfe7;
+.skin-card.selected .skin-thumb {
+  box-shadow: 0 0 0 2px var(--card-gap, #fff), 0 0 0 4px var(--card-accent, #188038);
 }
 .skin-card:focus-visible {
-  outline: 3px solid #1a73e8;
+  outline: none;
 }
-
-.preview-slack .preview-paper i {
-  border-bottom-color: #4a5055;
+.skin-card:focus-visible .skin-thumb {
+  outline: 2px solid var(--card-accent, #188038);
+  outline-offset: 5px;
+}
+.skin-card .skin-thumb .skin-check {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff;
+}
+.skin-check circle {
+  fill: #188038;
+}
+.skin-check path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skin-thumb {
+    transition: none;
+  }
 }
