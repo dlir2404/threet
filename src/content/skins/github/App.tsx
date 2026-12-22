@@ -10,7 +10,7 @@ import { Pager } from '../../ui/Pager';
 import { PostBody } from '../../ui/PostBody';
 import { SkinMenu, SkinTitle } from '../../ui/SkinControls';
 import { useSelScroll } from '../../ui/useSelScroll';
-import { Face, headline, itemsOf, likesOf, LoadMore, numberOf, peopleOf, useReading, useThread, type Item } from '../reading';
+import { Face, heading, itemsOf, likesOf, LoadMore, numberOf, peopleOf, useReading, useThread, type Item } from '../reading';
 import { ago } from '../when';
 import { G, type GhIcon } from './icons';
 
@@ -174,7 +174,7 @@ function Issue({ s, model, title, opener }: { s: State; model: SheetModel; title
       <div class="gh-issue" style={{ zoom: s.settings.zoom }}>
         <div class="gh-title">
           <h1>
-            {first ? headline(first).title : title} {first && <span>#{numberOf(first.code)}</span>}
+            {first ? heading(first) : title} {first && <span>#{numberOf(first.code)}</span>}
           </h1>
           <span class="gh-new">New issue</span>
           <G n="copy" />

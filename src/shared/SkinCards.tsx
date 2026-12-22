@@ -199,6 +199,32 @@ const thumbs: Record<SkinId, () => JSX.Element> = {
       ))}
     </>
   ),
+  notion: () => (
+    <>
+      <rect width="96" height="60" fill="#fff" />
+      <rect width="24" height="60" fill="#f9f8f7" />
+      <rect x="3" y="4" width="5" height="5" rx="1.3" fill="#55534e" />
+      {lines(10, [5.5], [10], '#7d7a75')}
+      <rect x="2" y="28" width="20" height="5.5" rx="1.3" fill="#ecebe9" />
+      {lines(8, [14.5, 20.5, 29.7, 36.5, 43], [10, 8, 12, 9, 11], '#bcb9b3')}
+      {[14.5, 20.5, 29.7, 36.5, 43].map((y) => (
+        <rect key={y} x="4" y={y - .3} width="2.6" height="2.6" rx=".7" fill="#a5a29a" />
+      ))}
+      <rect x="32" y="8" width="7" height="7" rx="1.5" fill="#f0b429" />
+      <rect x="42" y="9.5" width="30" height="4.5" rx="1.5" fill="#373530" />
+      <rect x="32" y="20" width="12" height="5" rx="2.5" fill="#ecebe9" />
+      {lines(47, [21.5], [9], '#bcb9b3')}
+      {lines(60, [21.5], [9], '#bcb9b3')}
+      <path d="M32 29h60M32 37h60M32 45h60M32 53h60M66 29v31M80 29v31" stroke="#e9e9e7" stroke-width=".8" fill="none" />
+      {[32, 40, 48, 56].map((y, i) => (
+        <g key={y}>
+          {lines(34, [y], [[24, 19, 26, 21][i]], '#55534e')}
+          {lines(68, [y], [8], '#bcb9b3')}
+          <rect x="82" y={y - .8} width="9" height="3.6" rx="1.8" fill={['#d3e5ef', '#dbeddb', '#e3e2e0', '#d3e5ef'][i]} />
+        </g>
+      ))}
+    </>
+  ),
   law: () => (
     <>
       <rect width="96" height="60" fill="#fff" />

@@ -144,6 +144,9 @@ import globe from '@material-symbols/svg-400/outlined/language.svg';
 import board from '@material-symbols/svg-400/outlined/view_kanban.svg';
 import share from '@material-symbols/svg-400/outlined/share.svg';
 import eye from '@material-symbols/svg-400/outlined/visibility.svg';
+import home from '@material-symbols/svg-400/outlined/home.svg';
+import doc from '@material-symbols/svg-400/outlined/description.svg';
+import circleDown from '@material-symbols/svg-400/outlined/arrow_drop_down_circle.svg';
 
 export const icons = {
   search, undo, redo, print, formatPaint, attachMoney, percent, decimalDecrease, decimalIncrease,
@@ -161,5 +164,6 @@ export const icons = {
   bolt, drafts, flag, pin, shield, sweep, swap, notifications, lightbulb, eventAvailable, folder, sync, editSquare,
   call, calendar, cloud, addBox, groupAdd, meet,
   dockLeft, clockIcon, globe, board, share, eye,
+  home, doc, circleDown,
 };
 export type IconName = keyof typeof icons;

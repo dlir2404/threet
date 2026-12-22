@@ -66,6 +66,15 @@ export const ticketMark: Mark = {
     '<path d="M5 10.8h6.4c1 0 1.8.8 1.8 1.8V19a3.3 3.3 0 0 1-3.3-3.3v-1.6H8.3A3.3 3.3 0 0 1 5 10.8z" fill="#fff"/>',
 };
 
+/** A letter on the front of a white block. */
+export const pageMark: Mark = {
+  viewBox: '0 0 24 24',
+  body:
+    '<path d="M2 3.6 16.3 2.4c1-.1 1.5 0 2.2.5l3 2.2c.6.5.8.7.8 1.4v13c0 1.1-.5 1.7-1.7 1.8L6.9 22.2c-.9.1-1.4-.1-1.9-.8L2.3 18c-.5-.7-.7-1.2-.7-1.8V5.1c0-.8.2-1.4.4-1.5z" fill="#fff" stroke="#191919" stroke-width="1.3" stroke-linejoin="round"/>' +
+    '<path d="M2.3 4.2 6 7.2l15.7-1" fill="none" stroke="#191919" stroke-width="1.3"/><path d="M6 7.2v14.5" stroke="#191919" stroke-width="1.3"/>' +
+    '<path d="M10.5 18.5V10.3l6.8 7.7V9.7M9 10.3h2.4M15.8 9.7h3M9.2 18.5h2.7" fill="none" stroke="#191919" stroke-width="1.5"/>',
+};
+
 /** Tab icon: the mark centred in a square, as a data URL. */
 export function markIcon({ viewBox, body }: Mark): string {
   const [, , w, h] = viewBox.split(' ').map(Number);

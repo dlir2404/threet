@@ -14,6 +14,8 @@ import { TeamsApp } from './teams/App';
 import teamsCss from './teams/teams.css';
 import { JiraApp } from './jira/App';
 import jiraCss from './jira/jira.css';
+import { NotionApp } from './notion/App';
+import notionCss from './notion/notion.css';
 import type { JSX } from 'preact';
 import type { State } from '../store';
 import type { SheetModel } from '../sheet';
@@ -59,3 +61,5 @@ skins.github = { ...skins.github, App: GithubApp, css: githubCss };
 skins.teams = { ...skins.teams, App: TeamsApp, css: teamsCss };
 
 skins.jira = { ...skins.jira, App: JiraApp, css: jiraCss };
+
+skins.notion = { ...skins.notion, App: NotionApp, css: notionCss };

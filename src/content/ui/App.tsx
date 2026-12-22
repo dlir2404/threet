@@ -2,11 +2,13 @@ import { useMemo } from 'preact/hooks';
 import { actions } from '../actions';
 import { buildModel } from '../sheet';
 import { store, type State } from '../store';
-import { skins } from '../skins';
+import { skins, type SkinId } from '../skins';
 import { Guide } from './Guide';
 import { UpdateDialog } from './Update';
 import { DirectVideo, VideoMirror } from './Video';
 import { I, useStore, type MenuItem } from './common';
+
+const OWN_PROGRESS: SkinId[] = ['outlook', 'github', 'teams', 'jira', 'notion'];
 
 export function App() {
   const s = useStore();
@@ -27,8 +29,8 @@ export function App() {
     >
       <skin.App s={s} model={model} />
       {s.menu && <Menu />}
-      {/* Outlook shows its own progress line instead. */}
-      {s.toast && !s.boss && !(s.toast === 'Working…' && s.settings.skin === 'outlook') && <div class="toast">{s.toast}</div>}
+      {/* These skins show a progress line instead. */}
+      {s.toast && !s.boss && !(s.toast === 'Working…' && OWN_PROGRESS.includes(s.settings.skin)) && <div class="toast">{s.toast}</div>}
       {s.help && <Guide s={s} />}
       {s.updateOpen && s.update && !s.boss && <UpdateDialog info={s.update} current={chrome.runtime.getManifest().version} />}
       {s.lightbox && <Lightbox lb={s.lightbox} />}

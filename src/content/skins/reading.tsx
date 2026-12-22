@@ -6,6 +6,7 @@ import { buildModel, textColumn, type SheetModel } from '../sheet';
 import type { State } from '../store';
 import { useWaiting } from '../ui/Loading';
 import { withoutTitle } from '../ui/PostBody';
+import { subjectOf } from './gmail/mail';
 import { personKey, Picture } from './slack/avatars';
 import { BOSS_WORK } from './work';
 
@@ -49,6 +50,8 @@ export function headline(post: Post): { title: string; rest: string } {
   const at = cut > 60 ? cut : TITLE_MAX;
   return { title: `${text.slice(0, at)}…`, rest: text.slice(at).trim() };
 }
+/** Title of an open item: shorter than in the list, as the whole text follows. */
+export const heading = (post: Post) => subjectOf(post).subject || headline(post).title;
 function tagsOf(p: Post): string[] {
   const tags: string[] = [];
   if (p.media.some((m) => m.kind === 'video')) tags.push('recording');

@@ -12,7 +12,7 @@ import { SkinMenu, SkinTitle } from '../../ui/SkinControls';
 import { useSelScroll } from '../../ui/useSelScroll';
 import { I } from '../../ui/common';
 import type { IconName } from '../../ui/icons';
-import { Face, headline, itemsOf, likesOf, LoadMore, numberOf, peopleOf, useReading, useThread, type Item } from '../reading';
+import { Face, heading, itemsOf, likesOf, LoadMore, numberOf, peopleOf, useReading, useThread, type Item } from '../reading';
 import { ago, fullTime, shortDate } from '../when';
 
 const TYPES = [
@@ -221,7 +221,7 @@ function Issue({ s, model, title, opener, toList }: { s: State; model: SheetMode
           </div>
           <div class="ji-cols">
             <div class="ji-content">
-              <h1>{first ? headline(first.post).title : title}</h1>
+              <h1>{first ? heading(first.post) : title}</h1>
               <span class="ji-plus"><I n="add" /></span>
               {first && (
                 <section key={first.key} {...first.attrs} class={`ji-description ${first.attrs.class}`}>
