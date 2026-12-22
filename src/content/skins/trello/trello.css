@@ -1,26 +1,43 @@
-/* Board, lists and cards measured on a public Trello board; the open card after Atlassian's pictures of the new card back. */
+/* Board, lists and cards measured on a public Trello board; inbox and navigation bar after Atlassian's help pages; the open card after Atlassian's pictures of the new card back. */
 .skin-trello { --ui-font: 'Atlassian Sans', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif; --sel: #1868db; --tr-line: #dddee1; --tr-soft: #505258; font: 14px/20px var(--ui-font); color: #292a2e; background: #fff; }
 .skin-trello svg { width: 18px; height: 18px; flex: none; }
-.tr-top { height: 48px; flex: none; padding: 0 12px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--tr-line); color: var(--tr-soft); }
+.tr-top { height: 52px; flex: none; padding: 0 12px; display: flex; align-items: center; gap: 8px; color: var(--tr-soft); }
 .skin-trello .tr-mark { width: 24px; height: 24px; margin-left: 4px; }
-.tr-top b { font-size: 18px; font-weight: 700; color: #292a2e; }
-.tr-top > i { flex: 0 1 8%; }
-.tr-search { flex: 1; min-width: 60px; height: 32px; margin-left: 8%; padding: 0 8px; display: flex; align-items: center; gap: 8px; border: 1px solid #8c8f97; border-radius: 6px; color: #6b6e76; }
+.tr-search { flex: 1; min-width: 60px; height: 32px; margin-left: 32px; padding: 0 8px; display: flex; align-items: center; gap: 8px; border: 1px solid #8c8f97; border-radius: 6px; color: #6b6e76; }
+.tr-create + svg { margin: 0 7px 0 8px; }
 .tr-create { height: 32px; padding: 0 12px; border-radius: 6px; background: #1868db; color: #fff; font-weight: 500; line-height: 32px; }
 .tr-top > button:not(.tr-search) { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 6px; }
 .tr-top > button:not(.tr-search):hover { background: #f0f1f2; }
 .tr-me { width: 28px; height: 28px; flex: none; border-radius: 50%; background: linear-gradient(135deg, #8b9bd8, #c79bd0); }
 
+/* ---------- Panels ---------- */
+.tr-main { position: relative; flex: 1; min-height: 0; padding: 4px 12px 12px; display: flex; gap: 12px; }
+.tr-inbox { width: 272px; flex: none; padding: 0 8px 8px; display: flex; flex-direction: column; gap: 8px; border-radius: 12px; background: linear-gradient(160deg, #e9f2fe, #cfe1fd); box-shadow: 0 0 0 1px var(--tr-line); overflow: hidden; }
+.tr-inbox h2 { height: 56px; flex: none; margin: 0 -8px 4px; padding: 0 16px; display: flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, .4); font-size: 14px; font-weight: 700; }
+.tr-inbox > p { flex: none; margin: 0; padding: 8px 12px; border-radius: 8px; background: #fff; box-shadow: 0 1px 1px rgba(30, 31, 33, .25), 0 0 1px rgba(30, 31, 33, .31); }
+.tr-inbox > .tr-add { color: #6b6e76; }
+.tr-inbox > i { flex: 1; }
+.tr-inbox > div { flex: none; padding: 8px; display: flex; justify-content: space-between; border-radius: 12px; background: #f1f2f4; }
+.tr-inbox > div span { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #fff; color: #1868db; box-shadow: 0 1px 1px rgba(30, 31, 33, .25), 0 0 1px rgba(30, 31, 33, .31); }
+.tr-nav { position: absolute; z-index: 10; left: 50%; bottom: 4px; height: 48px; padding: 0 8px; display: flex; align-items: center; gap: 6px; border-radius: 12px; background: #fff; box-shadow: 0 8px 12px rgba(30, 31, 33, .15), 0 0 1px rgba(30, 31, 33, .31); font-weight: 500; white-space: nowrap; transform: translateX(-50%); }
+.skin-trello .tr-nav > :is(button, span) { position: relative; height: 32px; padding: 0 10px; display: flex; align-items: center; gap: 6px; border-radius: 6px; font-size: 14px; font-weight: 500; }
+.skin-trello .tr-nav > button:hover { background: #f0f1f2; }
+.skin-trello .tr-nav > .on { background: #e9f2fe; color: #1868db; }
+.tr-nav > .on::after { content: ''; position: absolute; left: 50%; bottom: -1px; width: 12px; height: 2px; margin-left: -6px; border-radius: 2px; background: #1868db; }
+.tr-nav > i { width: 1px; height: 20px; background: var(--tr-line); }
+
 /* ---------- Board ---------- */
-.tr-board { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; background: #3179ba; }
+.tr-board { position: relative; flex: 1; min-width: 0; min-height: 0; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; background: #3179ba; }
 .tr-head { height: 56px; flex: none; padding: 0 12px; display: flex; align-items: center; gap: 6px; background: rgba(0, 0, 60, .24); color: #fff; white-space: nowrap; }
 .tr-head > i { flex: 1; }
 .skin-trello .skin-title { max-width: 260px; font-size: 18px; line-height: 24px; font-weight: 700; }
 .tr-tab, .tr-tool, .tr-head .skin-switch { height: 32px; padding: 0 8px; display: flex; align-items: center; border-radius: 6px; }
+.tr-view { gap: 2px; }
 .tr-tab { max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
 .tr-head :is(button.tr-tool, .tr-tab, .skin-switch):hover, .tr-tab.on { background: rgba(255, 255, 255, .22); }
 .tr-share { height: 32px; padding: 0 12px 0 8px; display: flex; align-items: center; gap: 6px; border-radius: 6px; background: #dddee1; color: #292a2e; font-weight: 500; }
 .tr-scroll { flex: 1; min-width: 0; min-height: 0; padding: 0 12px; overflow: hidden auto; outline: none; }
+.tr-scroll > div { padding-bottom: 56px; }
 .tr-lists { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; }
 .tr-list { flex: 0 1 272px; min-width: 0; padding: 0 8px 8px; border-radius: 12px; background: #f1f2f4; box-shadow: 0 1px 1px rgba(30, 31, 33, .25), 0 0 1px rgba(30, 31, 33, .31); }
 .tr-list h2 { margin: 0; padding: 14px 8px 10px 12px; display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; font-weight: 650; }
@@ -45,6 +62,8 @@
 .tr-badges .face { width: 24px; height: 24px; }
 .tr-badges .face b { font-size: 9px; }
 .tr-new { margin: 0; padding: 6px 8px; display: flex; align-items: center; gap: 8px; color: var(--tr-soft); font-weight: 500; }
+.tr-another { flex: 0 1 272px; min-width: 0; height: 44px; margin: 0; padding: 0 12px; display: flex; align-items: center; gap: 8px; border-radius: 12px; background: rgba(255, 255, 255, .24); color: #fff; font-weight: 500; white-space: nowrap; overflow: hidden; }
+.tr-lists:has(> :nth-child(5)) .tr-another { display: none; }
 .tr-empty { width: 420px; margin: 12px 0; padding: 8px; }
 
 /* ---------- Open card ---------- */
@@ -87,4 +106,4 @@
 .skin-trello .post-link { color: #1868db; }
 .skin-trello .post-media img { max-height: 360px; }
 .skin-trello .reader-load { margin: 0 0 12px; padding: 6px 14px; border: 0; border-radius: 6px; background: #f1f2f4; color: #292a2e; font-weight: 500; }
-@media (max-width: 860px) { .tr-shade { padding: 12px; } .tr-panes { flex-direction: column; } .tr-left { flex: 0 1 auto; max-height: 45%; } .tr-right { flex: 1; border-left: 0; border-top: 1px solid var(--tr-line); } .tr-share, .tr-top > i { display: none; } .tr-search { margin-left: 0; } }
+@media (max-width: 860px) { .tr-shade { padding: 12px; } .tr-panes { flex-direction: column; } .tr-left { flex: 0 1 auto; max-height: 45%; } .tr-right { flex: 1; border-left: 0; border-top: 1px solid var(--tr-line); } .tr-share, .tr-view { display: none; } .tr-search { margin-left: 0; } }

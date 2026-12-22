@@ -1,43 +1,53 @@
-/* Layout and colours after public screenshots of Zalo on the computer; sizes estimated. */
-.skin-zalo { --ui-font: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif; --sel: #005ae0; --sel-hdr: #dbebff; --sel-hdr-ink: #005ae0; --za-line: #d6dbe1; --za-soft: #7589a3; font: 14px/20px var(--ui-font); color: #081c36; background: #fff; }
+/* Colours of both themes and most sizes from the web app's own stylesheet. */
+.skin-zalo { --ui-font: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif; --sel: #005ae0; --sel-hdr: #e5f1ff; --sel-hdr-ink: #005ae0; --za-line: #d9d9d9; --za-soft: #5a6981; font: 14px/20px var(--ui-font); color: #081b3a; background: #fff; }
 .skin-zalo svg { width: 22px; height: 22px; flex: none; }
+.skin-zalo .za-i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.za-i-chat .cut { stroke: #0045a9; stroke-width: 1.6; }
+.za-i-panel .fill { fill: currentColor; opacity: .25; stroke: none; }
 .za-frame { position: relative; flex: 1; min-height: 0; display: flex; }
 
 /* ---------- Rail ---------- */
-.za-rail { width: 64px; flex: none; padding: 26px 8px 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; background: #005ae0; color: #fff; }
-.za-me { width: 48px; height: 48px; margin-bottom: 12px; border: 1px solid #fff; border-radius: 50%; background: linear-gradient(135deg, #8b9bd8, #c79bd0); }
+.za-rail { width: 64px; flex: none; padding: 16px 6px 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; background: #005ae0; color: #fff; }
+.za-me { width: 40px; height: 40px; margin-bottom: 12px; border: 1px solid #fff; border-radius: 50%; background: linear-gradient(135deg, #8b9bd8, #c79bd0); }
 .za-rail > i { flex: 1; }
-.za-app, .za-rail .skin-switch { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
-.skin-zalo .za-rail svg { width: 26px; height: 26px; }
-.za-app:hover, .za-app.on, .za-rail .skin-switch:hover { background: rgba(0, 0, 80, .26); }
+.za-app, .za-rail .skin-switch { width: 52px; height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
+.skin-zalo .za-rail svg { width: 25px; height: 25px; }
+.za-app:hover, .za-rail .skin-switch:hover { background: rgba(0, 0, 0, .15); }
+.za-app.on { background: rgba(0, 0, 0, .25); }
 
 /* ---------- Conversations ---------- */
 .za-list { width: 344px; flex: none; display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--za-line); }
-.za-find { height: 58px; flex: none; padding: 10px 12px 0 16px; display: flex; align-items: center; gap: 8px; color: #44566c; }
+.za-find { height: 58px; flex: none; padding: 10px 12px 0 16px; display: flex; align-items: center; gap: 8px; color: #081b3a; }
 .za-find button { flex: 1; height: 32px; padding: 0 10px; display: flex; align-items: center; gap: 8px; border-radius: 6px; background: #ebecf0; color: var(--za-soft); text-align: left; }
 .skin-zalo .za-find button svg { width: 18px; height: 18px; }
 .za-find span { width: 30px; display: flex; justify-content: center; }
-.za-tabs { height: 36px; flex: none; padding: 0 12px 0 16px; display: flex; align-items: stretch; gap: 14px; border-bottom: 1px solid var(--za-line); overflow: hidden; font-size: 13px; white-space: nowrap; color: #44566c; }
+.za-tabs { height: 34px; flex: none; padding: 0 12px 0 16px; display: flex; align-items: stretch; gap: 14px; border-bottom: 1px solid var(--za-line); overflow: hidden; font-size: 14px; font-weight: 500; white-space: nowrap; color: var(--za-soft); }
 .za-tabs > * { display: flex; align-items: center; }
 .za-tabs > button { min-width: 30px; overflow: hidden; text-overflow: ellipsis; }
 .za-tabs > i { flex: 1; }
+.za-tabs > i ~ span { font-weight: 400; color: #081b3a; gap: 6px; }
 .skin-zalo .za-tabs svg { width: 18px; height: 18px; }
 .za-tabs .on { font-weight: 600; color: #005ae0; box-shadow: inset 0 -2px #005ae0; }
 .za-scroll { flex: 1; min-width: 0; min-height: 0; overflow: hidden auto; outline: none; }
-.skin-zalo .za-chat { height: 74px; padding: 0 14px 0 16px; display: flex; align-items: center; gap: 12px; background: none; box-shadow: none; cursor: pointer; }
-.skin-zalo .za-chat:hover { background: #f3f5f6; }
+.skin-zalo .za-chat { height: 66px; margin: 4px 8px 8px; padding: 0 8px; border-radius: 6px; display: flex; align-items: center; gap: 12px; background: none; box-shadow: none; cursor: pointer; }
+.skin-zalo .za-chat:hover { background: #f1f2f4; }
 .skin-zalo .za-chat.found { background: #fff3c4; }
-.skin-zalo .za-chat.selected { background: #dbebff; }
+.skin-zalo .za-chat.selected { background: #e5f1ff; }
 .za-chat .face { width: 48px; height: 48px; }
 .za-chat .face b { font-size: 16px; }
 .za-chat > div { flex: 1; min-width: 0; }
-.za-chat p { margin: 0; display: flex; align-items: center; gap: 8px; line-height: 24px; }
+.za-chat p { margin: 0; display: flex; align-items: center; gap: 5px; line-height: 24px; }
+.skin-zalo .za-chat .za-i { width: 16px; height: 16px; color: var(--za-soft); }
+.skin-zalo .za-chat .za-i-mute { width: 13px; height: 13px; stroke-width: 2; }
+.skin-zalo .za-chat .za-i-mention { width: 15px; height: 15px; color: #005ae0; stroke-width: 2; }
 .za-chat p :is(b, span) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.za-chat p b { font-size: 16px; font-weight: 400; }
+.za-chat p b { font-size: 16px; font-weight: 500; }
 .za-chat p span, .za-chat time { color: var(--za-soft); }
 .za-chat time { font-size: 12px; }
-.za-chat.fresh p :is(b, span) { font-weight: 600; color: #081c36; }
-.za-chat em { min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #c31818; color: #fff; font-size: 11px; line-height: 16px; font-style: normal; text-align: center; }
+.za-chat.fresh p b { font-weight: 600; }
+.za-chat.fresh :is(p span, time) { color: #081b3a; }
+.za-chat em { min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #c31818; color: #fff; font-size: 11px; line-height: 16px; font-style: normal; font-weight: 600; text-align: center; }
+.za-chat .quiet { background: #8b96a7; }
 
 /* ---------- Conversation ---------- */
 .za-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -47,8 +57,15 @@
 .za-head > div { flex: 1; min-width: 0; }
 .za-head h1 { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 18px; line-height: 26px; font-weight: 600; }
 .za-head p { margin: 0; font-size: 13px; line-height: 18px; color: var(--za-soft); }
-.za-head > span:not(.face) { width: 32px; display: flex; justify-content: center; color: #44566c; }
-.za-back { width: 32px; height: 32px; margin: 0 -4px 0 -6px; display: none; align-items: center; justify-content: center; border-radius: 6px; color: #44566c; }
+.za-head p { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.skin-zalo .za-head p .za-i { width: 16px; height: 16px; }
+.za-head p u { width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
+.za-head p s { width: 1px; height: 12px; margin: 0 3px; background: var(--za-line); }
+.za-head > :is(span:not(.face), button:not(.za-back)) { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 4px; color: #081b3a; }
+.za-head > button:not(.za-back):hover { background: #ebecf0; }
+.skin-zalo .za-head .za-toggle.on { background: #e5f1ff; color: #005ae0; }
+.za-toggle.on .fill { opacity: 1; }
+.za-back { width: 32px; height: 32px; margin: 0 -4px 0 -6px; display: none; align-items: center; justify-content: center; border-radius: 6px; color: #081b3a; }
 .za-main.reading .za-back { display: flex; }
 .za-back:hover { background: #ebecf0; }
 .za-talk { background: #ebecf0; }
@@ -65,11 +82,11 @@
 .za-message.found .za-bubble { background: #fff3c4; }
 .za-name { margin: 0 0 2px; font-size: 12px; line-height: 16px; color: var(--za-soft); }
 .za-bubble h4 { margin: 2px 0 4px; font-size: 15px; line-height: 21px; font-weight: 600; user-select: text; }
-.skin-zalo .za-bubble :is(blockquote, .qblock) { display: block; margin: 4px 0 8px; padding: 6px 10px; border: 0; border-left: 2px solid #005ae0; border-radius: 4px; background: rgba(0, 60, 140, .06); color: var(--za-soft); font-size: 13px; line-height: 18px; }
-.za-bubble :is(blockquote, .qblock) b { display: block; font-weight: 600; color: #081c36; }
+.skin-zalo .za-bubble :is(blockquote, .qblock) { display: block; margin: 4px 0 8px; padding: 6px 10px; border: 0; border-left: 3px solid #005ae0; border-radius: 0; background: #ebecf0; color: var(--za-soft); font-size: 13px; line-height: 18px; }
+.za-bubble :is(blockquote, .qblock) b { display: block; font-weight: 600; color: #081b3a; }
 .za-bubble blockquote span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .za-bubble > time { display: block; margin-top: 6px; font-size: 12px; line-height: 16px; color: var(--za-soft); }
-.za-react { position: absolute; right: 8px; bottom: -9px; height: 20px; padding: 0 7px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--za-line); font-size: 11px; line-height: 20px; color: var(--za-soft); }
+.za-react { position: absolute; right: 8px; bottom: -10px; height: 20px; padding: 0 7px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--za-line); font-size: 11px; line-height: 20px; color: var(--za-soft); }
 .za-more { display: block; margin: 0 0 0 48px; color: #005ae0; font-weight: 600; }
 .za-more:hover { text-decoration: underline; }
 .skin-zalo .post-body { font-size: 15px; line-height: 21px; }
@@ -78,8 +95,29 @@
 .skin-zalo .post-media img { max-height: 340px; }
 .skin-zalo .reader-load { padding: 6px 16px; border: 1px solid var(--za-line); border-radius: 4px; background: #fff; }
 .za-compose { flex: none; border-top: 1px solid var(--za-line); }
-.za-compose > div { height: 40px; padding: 0 12px; display: flex; align-items: center; gap: 18px; border-bottom: 1px solid var(--za-line); color: #44566c; }
+.za-compose > div { height: 40px; padding: 0 12px; display: flex; align-items: center; gap: 19px; border-bottom: 1px solid var(--za-line); color: #081b3a; }
+.skin-zalo .za-compose > div .za-i { width: 23px; height: 23px; }
+.za-compose p .za-i { color: #081b3a; }
+.za-compose p i { font-size: 20px; font-style: normal; }
 .za-compose p { height: 50px; margin: 0; padding: 0 16px; display: flex; align-items: center; gap: 16px; font-size: 15px; color: var(--za-soft); white-space: nowrap; }
 .za-compose p > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Info pane ---------- */
+.za-info { width: 330px; flex: none; display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--za-line); }
+.za-info h2 { height: 68px; flex: none; margin: 0; border-bottom: 1px solid var(--za-line); font-size: 18px; line-height: 67px; font-weight: 600; text-align: center; }
+.za-info section { padding: 14px 16px; border-bottom: 8px solid #ebecf0; }
+.za-info section:last-child { border: 0; }
+.za-who { display: flex; flex-direction: column; align-items: center; }
+.za-who .face { width: 56px; height: 56px; }
+.za-who > b { max-width: 100%; margin: 10px 0 14px; overflow: hidden; text-overflow: ellipsis; font-size: 18px; line-height: 24px; font-weight: 600; }
+.skin-zalo .za-who > p { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); align-items: start; gap: 4px; font-size: 12px; line-height: 17px; text-align: center; }
+.za-who i { width: 32px; height: 32px; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #e5e7eb; }
+.skin-zalo .za-who i .za-i { width: 18px; height: 18px; }
+.za-info h3 { margin: 0; display: flex; justify-content: space-between; align-items: center; font-size: 16px; line-height: 24px; font-weight: 600; }
+.skin-zalo .za-info h3 .za-i { width: 16px; height: 16px; color: var(--za-soft); }
+.za-info section > p { margin: 14px 0 4px; display: flex; align-items: center; gap: 10px; }
+.za-info .za-none { color: var(--za-soft); font-size: 13px; }
+.za-shots { margin-top: 10px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.za-shots img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--za-line); border-radius: 4px; }
 @media (max-width: 1080px) { .za-list { width: 280px; } }
 @media (max-width: 800px) { .za-list { flex: 1; border: 0; } .za-main:not(.reading), .za-list:has(+ .za-main.reading) { display: none; } }

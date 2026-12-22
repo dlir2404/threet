@@ -126,7 +126,7 @@ header .switch::after {
 header .switch:checked::after {
   transform: translateX(20px);
 }
-:is(.switch, .open-names, .back, footer button):focus-visible {
+:is(.switch, .names > button, footer button):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -138,24 +138,24 @@ header .switch:checked::after {
 /* ---------- Skins and names ---------- */
 /* Chrome shows at most 600px of a popup before it scrolls. */
 section {
-  padding: 12px 16px;
+  padding: 10px 16px 12px;
 }
 h2 {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   font-size: 13px;
   line-height: 18px;
   font-weight: 600;
 }
 .skin-cards {
   grid-template-columns: repeat(6, 1fr);
-  gap: 12px 8px;
+  gap: 6px 8px;
   margin: 0;
 }
 .skin-card {
   font-size: 11.5px;
 }
 .skin-name {
-  margin-inline: -4px;
+  margin: 5px -4px 0;
 }
 .theme {
   display: flex;
@@ -246,67 +246,80 @@ h2 {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-/* A row that opens the names of Slack in a view of its own. */
-.open-names {
+/* The names of Slack: a card that unfolds in place. */
+.names {
+  margin-top: 10px;
+  border-radius: 8px;
+  background: var(--field);
+}
+.names > button {
   display: flex;
   align-items: center;
   gap: 6px;
   width: 100%;
-  margin-top: 10px;
-  padding: 8px 8px 8px 12px;
-  border: 0;
-  border-radius: 8px;
-  background: var(--field);
-  font-weight: 600;
-  cursor: pointer;
-}
-.open-names span {
-  margin-left: auto;
-  font-weight: 400;
-}
-.open-names :is(span, svg) {
-  color: var(--muted);
-}
-.open-names:hover :is(span, svg) {
-  color: var(--ink);
-}
-.back {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  flex: none;
-  padding: 0;
+  padding: 8px 10px 8px 12px;
   border: 0;
   border-radius: 8px;
   background: none;
+  font-weight: 600;
   cursor: pointer;
 }
-.back:hover {
-  background: var(--field);
+.names > button span {
+  margin-left: auto;
+  font-weight: 400;
 }
-.back svg {
-  width: 20px;
-  height: 20px;
+.names > button :is(span, svg) {
+  color: var(--muted);
+}
+.names > button:hover :is(span, svg) {
+  color: var(--ink);
+}
+.names .chevron {
+  transition: transform 0.18s;
+}
+.names.open .chevron {
   transform: rotate(180deg);
 }
-.names {
+.names-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.18s;
+}
+.names.open .names-fold {
+  grid-template-rows: 1fr;
+}
+.names-fold > div {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 0 10px;
+  min-height: 0;
+  padding: 0 10px;
+  overflow: hidden;
 }
 .names .field {
   margin: 0;
+  font-size: 11.5px;
+  line-height: 16px;
+  color: var(--muted);
 }
 .names textarea {
-  height: 270px;
-  line-height: 22px;
+  height: 62px;
+  margin: 2px 0 8px;
+  padding: 3px 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 20px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .names :is(.chevron, .names-fold) {
+    transition: none;
+  }
 }
 
 /* ---------- Footer ---------- */
 footer {
-  padding: 12px 16px 14px;
+  padding: 10px 16px;
   border-top: 1px solid var(--line);
 }
 .row {
@@ -315,10 +328,16 @@ footer {
   justify-content: space-between;
   gap: 12px;
 }
-.row + .row {
-  margin-top: 10px;
+.row {
   font-size: 12px;
   color: var(--muted);
+}
+.row label {
+  display: flex;
+  align-items: center;
+  gap: 6px 8px;
+  margin-left: auto;
+  cursor: pointer;
 }
 footer button {
   padding: 0;

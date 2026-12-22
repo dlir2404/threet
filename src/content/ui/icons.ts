@@ -69,6 +69,9 @@ import addToDrive from '@material-symbols/svg-400/outlined/add_to_drive.svg';
 import article from '@material-symbols/svg-400/outlined/article.svg';
 import person from '@material-symbols/svg-400/outlined/person.svg';
 import transform from '@material-symbols/svg-400/outlined/change_circle.svg';
+import campaign from '@material-symbols/svg-400/outlined/campaign.svg';
+import viewColumn from '@material-symbols/svg-400/outlined/view_column.svg';
+import kanban from '@material-symbols/svg-400/outlined/view_kanban.svg';
 import inbox from '@material-symbols/svg-400/outlined/inbox.svg';
 import inboxFill from '@material-symbols/svg-400/outlined/inbox-fill.svg';
 import snooze from '@material-symbols/svg-400/outlined/schedule.svg';
@@ -168,7 +171,7 @@ export const icons = {
   videocam, star, driveMove, cloudDone, lock, dropDown, add, menu, chevronLeft, chevronRight, remove,
   check, close, image, playCircle, openInNew, keyboard, refresh, arrowBack, formatColorText, arrowRight, playArrow, pause, volumeOff, volumeUp, firstPage, lastPage,
   spellcheck, underline, highlighter, lineSpacing, checklist, listBulleted, listNumbered, moreVert, edit, domain, addToDrive, article, person, transform,
-  inbox, inboxFill, snooze, send, draft, shoppingBag, tag, group, info, archive,
+  campaign, viewColumn, kanban, inbox, inboxFill, snooze, send, draft, shoppingBag, tag, group, info, archive,
   report, trash, markUnread, moveTo, tune, settings, help, apps, reply, replyAll,
   forward, mood, unfoldLess, label, checkbox, attach,
   contentPaste, contentCut, contentCopy, textIncrease, textDecrease, valignTop, valignCenter, alignCenter, alignRight, indentDecrease,

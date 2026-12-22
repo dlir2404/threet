@@ -121,7 +121,8 @@ export const palettes: Partial<Record<SkinId, Palette>> = {
     base: '#242528',
     ink: '#cecfd2',
     map: { ...atlassian, '#f1f2f4': '#18191a', '#9f8fef': '#8f7ee7', '#f8f8f8': '#1f1f21' },
-    extra: `.skin-trello, .tr-top { background: #1f1f21; } .tr-create { color: #1f1f21; } .tr-share { background: #cecfd2; color: #1f1f21; }
+    extra: `.skin-trello, .tr-top { background: #1f1f21; } .tr-inbox { background: linear-gradient(160deg, #1c2b42, #123263); } .tr-inbox h2 { background: rgba(0, 0, 0, .16); }
+      .tr-nav { background: #2b2c2f; } .tr-create { color: #1f1f21; } .tr-share { background: #cecfd2; color: #1f1f21; }
       .tr-open { background: #2b2c2f; } .skin-trello .tr-body.selected { background: #303134; }`,
   },
   // Read from public pictures of the dark theme.
@@ -135,16 +136,16 @@ export const palettes: Partial<Record<SkinId, Palette>> = {
     extra: `.cg-side-top > svg { filter: invert(1); } .cg-compose { background: #303030; } .cg-compose i { background: #ffffff; color: #0d0d0d; }
       .skin-chatgpt .cg-part.selected { background: #282828; } .skin-chatgpt { --sel: #ffffff; }`,
   },
-  // Estimated: no reference for a dark mode of the web app.
+  // From the dark theme in the web app's own stylesheet.
   zalo: {
     base: '#22262b',
-    ink: '#e6eaef',
+    ink: '#dfe2e7',
     map: {
-      '#ebecf0': '#16191d', '#f3f5f6': '#2b3036', '#dbebff': '#1d3a63', '#d6dbe1': '#3a3f46', '#7589a3': '#96a0ad', '#44566c': '#b6c0cc', '#081c36': '#e6eaef',
-      'ink:#005ae0': '#6aa5ff',
+      '#ebecf0': '#16191d', '#f1f2f4': '#2d3136', '#e5f1ff': '#1f344d', '#dbebff': '#1f344d', '#d9d9d9': '#3c4045', '#5a6981': '#9facbc', '#8b96a7': '#596473',
+      '#081b3a': '#dfe2e7', '#e5e7eb': '#38404a', 'ink:#005ae0': '#66a6ff',
     },
-    extra: `.za-rail { background: #10408c; } .za-day span { background: rgba(255, 255, 255, 0.14); } .skin-zalo .za-bubble :is(blockquote, .qblock) { background: rgba(130, 175, 255, 0.12); }
-      .za-tabs .on { box-shadow: inset 0 -2px #6aa5ff; }`,
+    extra: `.za-rail { background: #121416; } .za-app.on { background: rgba(255, 255, 255, 0.08); } .za-i-chat .cut { stroke: #121416; } .za-day span { background: rgba(255, 255, 255, 0.14); }
+      .skin-zalo .post-body { color: #dfe2e7; }`,
   },
   // Read from public pictures of the dark theme.
   linear: {

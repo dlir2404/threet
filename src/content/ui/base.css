@@ -170,7 +170,7 @@ table.cols .tri { display: inline-block; width: 0; height: 0; border-left: 7px s
 .vm { position: relative; display: flex; flex-direction: column; background: #000; border-radius: 4px; overflow: hidden; }
 .vm video { display: block; max-width: 80vw; max-height: 70vh; min-width: 320px; min-height: 180px; background: #000; cursor: pointer; }
 .vm.compact video { max-width: 324px; max-height: 260px; min-width: 0; min-height: 120px; width: 324px; }
-.vm-status { position: absolute; inset: 0 0 auto 0; padding: 8px; color: #fff; font: 12px var(--ui-font); background: linear-gradient(rgba(0,0,0,.55), transparent); }
+.vm-status { text-align: left; position: absolute; inset: 0 0 auto 0; padding: 8px; color: #fff; font: 12px var(--ui-font); background: linear-gradient(rgba(0,0,0,.55), transparent); }
 .vm-bar { display: flex; align-items: center; gap: 6px; padding: 4px 8px; background: #202124; color: #e8eaed; }
 .vm-btn { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #e8eaed; flex: none; }
 .vm-btn:hover { background: rgba(255,255,255,.12); }

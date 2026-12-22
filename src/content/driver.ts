@@ -1,5 +1,5 @@
 import type { Post } from '../shared/types';
-import { videoFor } from './media';
+import { lookingUp, pageHeld, videoFor } from './media';
 import { site } from './site';
 import { routeOf, store, tabTitle, type Route } from './store';
 import { log } from './log';
@@ -7,6 +7,7 @@ import type { FindQuery } from './find';
 import { buildModel } from './sheet';
 import { hardNavigate } from './cache';
 import { closeFrame, frameFor, openFrame, scanFrame } from './frames';
+import { itemsOn, noteItems } from './items';
 
 /**
  * Drives the real Threads page underneath the overlay: watches the DOM for posts,
@@ -68,9 +69,6 @@ export function scheduleScan(delay = 150) {
   scanTimer = window.setTimeout(scan, delay);
 }
 
-/** Per page: post code -> index of its item in the (virtualised) list, to scroll it back into view. */
-const itemIndex = new Map<string, Map<string, number>>();
-
 export function scan() {
   const route = routeOf(location.pathname);
   // The pager is only in the DOM once the page has been parsed (scan also runs at document_start).
@@ -79,11 +77,7 @@ export function scan() {
     notePage(route.path, document);
   }
   const list = site().findList(document);
-  if (list) {
-    const m = itemIndex.get(route.path) ?? new Map<string, number>();
-    for (const [code, idx] of site().indexItems(list)) m.set(code, idx);
-    itemIndex.set(route.path, m);
-  }
+  noteItems(route.path, list);
   if (route.kind === 'feed' || route.kind === 'profile') {
     const groups = site().parseGroups(document, list);
     store.mergeList(route.path, groups);
@@ -171,7 +165,7 @@ function storedCount(): number {
 export async function loadMore(byItself = false, path = store.state.active) {
   if (store.state.loading) return;
   const a = autoOf(path);
-  if (byItself && (Date.now() < a.nextAt || a.streak >= MAX_AUTO_STREAK)) return;
+  if (byItself && (Date.now() < a.nextAt || a.streak >= MAX_AUTO_STREAK || pageHeld())) return;
   a.streak = byItself ? a.streak + 1 : 0;
   if (site().mode === 'pages') {
     // One page at a time, like the site: nothing loads by itself; "load more" = next page.
@@ -187,7 +181,11 @@ export async function loadMore(byItself = false, path = store.state.active) {
     const replies = site().replyMetric;
     if (focal && replies && !focal.counts[replies] && store.state.threads[route.code].length <= 2) return;
   }
-  const { scan, stale, count } = src;
+  const { scan, count } = src;
+  // A video started meanwhile needs the page to stay put; asked for by hand, loading goes first.
+  const held = pageHeld();
+  let stopped = false;
+  const stale = () => src.stale() || (stopped ||= !held && pageHeld());
   const sc = findScroller(src.doc);
   const before = count();
   // A page of a feed can hold just a post or two that are new: go on until there is a screenful.
@@ -232,7 +230,7 @@ export async function loadMore(byItself = false, path = store.state.active) {
     for (let page = 0; page < 5 && count() < enough && (await nextPage()); page++) await walkDown();
     scan();
   } finally {
-    finishLoading(path, count() > before);
+    finishLoading(path, count() > before || stopped);
   }
 }
 
@@ -288,7 +286,7 @@ async function navigateFresh(path: string) {
   let a = findAnchor(path);
   let how = 'click';
   const code = routeOf(path).code;
-  const idx = code ? itemIndex.get(routeOf(location.pathname).path)?.get(code) : undefined;
+  const idx = code ? itemsOn(routeOf(location.pathname).path)?.get(code) : undefined;
   if (!a && idx != null) {
     how = 'reveal';
     site().findList(document)?.children[idx]?.scrollIntoView({ block: 'center' });
@@ -482,7 +480,7 @@ export async function coverage() {
   if (!list) return { error: 'no list' };
   const sc = findScroller();
   const keep = sc.scrollTop;
-  const known = new Map(itemIndex.get(route.path) ?? []); // snapshot: scans keep adding while we look
+  const known = new Map(itemsOn(route.path) ?? []); // snapshot: scans keep adding while we look
   const indexed = new Set(known.values());
   const stored = new Set(
     route.kind === 'thread' && route.code
@@ -508,29 +506,57 @@ export async function coverage() {
 }
 
 /**
- * The live <video> for a media key, so the sheet can mirror it. If Threads has unmounted it
- * (virtualised list), scroll the real page (hidden under the sheet) to the post so Threads
- * mounts and loads it again.
+ * The live <video> for a media key, so the sheet can mirror it. If the site has unmounted it
+ * (virtualised list), scroll the real page (hidden under the sheet) to the post so the site
+ * mounts and loads it again; failing that, look through the whole page for it.
  */
-export async function liveVideo(vkey: string, code: string): Promise<HTMLVideoElement | null> {
+export const liveVideo = (vkey: string, code: string) => lookingUp(() => findVideo(vkey, code));
+
+async function findVideo(vkey: string, code: string): Promise<HTMLVideoElement | null> {
   const active = store.state.active;
-  const frame = frameFor(active);
-  const doc = frame?.el.contentDocument ?? document;
-  let el = videoFor(vkey, doc);
-  if (el) return el;
-  const pagePath = frame ? active : routeOf(location.pathname).path;
-  const idx = itemIndex.get(pagePath)?.get(code);
-  const list = site().findList(doc);
-  const target = idx != null ? list?.children[idx] : doc.querySelector(`a[href*="/post/${code}"] time, article a[href$="/status/${code}"]`);
-  if (!target) return null;
-  target.scrollIntoView({ block: 'center' });
-  for (let t = 0; t < 30 && !el; t++) {
-    await sleep(100);
-    if (frame) scanFrame(active);
-    else scan();
-    el = videoFor(vkey, doc);
+  // The frame of a thread may be replaced or still loading: look it up each time.
+  const page = () => (frameFor(active) ? frameFor(active)!.el.contentDocument : document);
+  const look = async (tries: number) => {
+    for (let t = 0; ; t++) {
+      const el = videoFor(vkey, page());
+      if (el || t >= tries) return el;
+      await sleep(100);
+      if (frameFor(active)) scanFrame(active);
+      else scan();
+    }
+  };
+  const now = await look(0);
+  if (now) return now;
+  const pagePath = frameFor(active) ? active : routeOf(location.pathname).path;
+  const idx = itemsOn(pagePath)?.get(code);
+  const doc = page();
+  const list = doc && site().findList(doc);
+  const target =
+    doc?.querySelector(`a[href*="/post/${code}"] time, article a[href$="/status/${code}"]`) ?? (idx != null ? list?.children[idx] : undefined);
+  if (target) {
+    target.scrollIntoView({ block: 'center' });
+    const el = await look(30);
+    if (el) return el;
   }
-  return el;
+  if (doc && !list) {
+    // Still loading.
+    const el = await look(60);
+    if (el) return el;
+  }
+  const at = page();
+  if (!at?.body || store.state.active !== active) return null;
+  const sc = findScroller(at);
+  const keep = sc.scrollTop;
+  sc.scrollTop = 0;
+  for (let step = 0; step < 60 && store.state.active === active; step++) {
+    const el = await look(3);
+    if (el) return el;
+    const was = sc.scrollTop;
+    sc.scrollTop = was + sc.clientHeight * 0.8;
+    if (sc.scrollTop <= was) break;
+  }
+  sc.scrollTop = keep;
+  return null;
 }
 
 /*

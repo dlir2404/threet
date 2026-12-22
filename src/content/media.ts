@@ -36,3 +36,33 @@ export function registerVideo(vkey: string, el: HTMLVideoElement) {
   const others = (videoEls.get(vkey) ?? []).filter((r) => r.deref()?.isConnected && r.deref() !== el);
   videoEls.set(vkey, [...others, new WeakRef(el)]);
 }
+
+/** The player that mirrors a video of the page, while it plays. */
+let player: HTMLElement | undefined;
+let lookups = 0;
+
+/** Returns what to call when it stops. */
+export function playing(el: HTMLElement): () => void {
+  player = el;
+  return () => {
+    if (player === el) player = undefined;
+  };
+}
+
+/** Marks that a video is being looked for, which scrolls the page. */
+export async function lookingUp<T>(work: () => Promise<T>): Promise<T> {
+  lookups++;
+  try {
+    return await work();
+  } finally {
+    lookups--;
+  }
+}
+
+/** Whether the page has to stay where it is: scrolling it away would unmount the video being watched. */
+export function pageHeld(): boolean {
+  if (lookups) return true;
+  if (!player?.isConnected) return false;
+  const r = player.getBoundingClientRect();
+  return r.bottom > 0 && r.top < innerHeight;
+}

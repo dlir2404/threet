@@ -67,11 +67,9 @@ function TextSetting({
     />
   );
 }
-/** Stable, so that it runs only when the view opens. */
-const focusOnce = (b: HTMLButtonElement | null) => b?.focus();
 const Chevron = () => (
   <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true">
-    <path d="M6 3.5 10.5 8 6 12.5" />
+    <path d="M3.5 6 8 10.5 12.5 6" />
   </svg>
 );
 function Popup() {
@@ -129,31 +127,6 @@ function Popup() {
     return () => chrome.storage.onChanged.removeListener(changed);
   }, []);
   const skin = settings.skin;
-  if (naming)
-    return (
-      <main>
-        <header>
-          <button class="back" aria-label="Quay lại" title="Quay lại" ref={focusOnce} onClick={() => setNaming(false)}>
-            <Chevron />
-          </button>
-          <div>
-            <h1>Channel và tin nhắn riêng</h1>
-            <p class="status">Mỗi dòng một tên, tự lưu khi bấm ra ngoài</p>
-          </div>
-        </header>
-        <section class="names">
-          <label class="field">
-            Channels
-            <TextSetting multiline value={settings.slackChannels.join('\n')} onCommit={(value) => save({ slackChannels: value.split('\n') })} />
-          </label>
-          <label class="field">
-            Direct messages
-            <TextSetting multiline value={settings.slackDMs.join('\n')} onCommit={(value) => save({ slackDMs: value.split('\n') })} />
-          </label>
-        </section>
-        {error && <p role="alert">{error}</p>}
-      </main>
-    );
   return (
     <main>
       <header>
@@ -207,28 +180,31 @@ function Popup() {
           />
         </label>
         {skin === 'slack' && (
-          <button class="open-names" onClick={() => setNaming(true)}>
-            Channel và tin nhắn riêng
-            <span>
-              {settings.slackChannels.length} channel, {settings.slackDMs.length} DM
-            </span>
-            <Chevron />
-          </button>
+          <div class={`names ${naming ? 'open' : ''}`}>
+            <button aria-expanded={naming} aria-controls="names" onClick={() => setNaming(!naming)}>
+              Channel và tin nhắn riêng
+              <span>
+                {naming ? 'Mỗi dòng một tên' : `${settings.slackChannels.length} channel, ${settings.slackDMs.length} DM`}
+              </span>
+              <Chevron />
+            </button>
+            <div id="names" class="names-fold" inert={!naming}>
+              <div>
+                <label class="field">
+                  Channels
+                  <TextSetting multiline value={settings.slackChannels.join('\n')} onCommit={(value) => save({ slackChannels: value.split('\n') })} />
+                </label>
+                <label class="field">
+                  Direct messages
+                  <TextSetting multiline value={settings.slackDMs.join('\n')} onCommit={(value) => save({ slackDMs: value.split('\n') })} />
+                </label>
+              </div>
+            </div>
+          </div>
         )}
         </section>
       </fieldset>
       <footer>
-        <label class="row">
-          Tự kiểm tra cập nhật
-          <input
-            type="checkbox"
-            role="switch"
-            class="switch"
-            disabled={!ready}
-            checked={settings.checkUpdates}
-            onChange={(e) => save({ checkUpdates: e.currentTarget.checked })}
-          />
-        </label>
         <div class="row">
           <button disabled={!status} onClick={() => void message('threet:help')}>
             Hướng dẫn
@@ -241,6 +217,17 @@ function Popup() {
               <kbd>⌥T</kbd> bật/tắt
             </span>
           </span>
+          <label>
+            Tự kiểm tra cập nhật
+            <input
+              type="checkbox"
+              role="switch"
+              class="switch"
+              disabled={!ready}
+              checked={settings.checkUpdates}
+              onChange={(e) => save({ checkUpdates: e.currentTarget.checked })}
+            />
+          </label>
           <span>v{chrome.runtime.getManifest().version}</span>
         </div>
       </footer>

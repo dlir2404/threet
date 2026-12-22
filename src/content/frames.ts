@@ -1,6 +1,7 @@
 import { site } from './site';
 import { routeOf, store } from './store';
 import { log } from './log';
+import { noteItems } from './items';
 
 /**
  * Thread sheets are backed by a same-origin <iframe> of the thread page, so opening a thread or
@@ -142,6 +143,7 @@ export function scanFrame(f: Frame | string) {
     window.clearInterval(fr.poll);
     fr.poll = window.setInterval(() => scanFrame(fr), 3000);
   }
+  noteItems(fr.path, site().findList(doc));
   store.applyThread(routeOf(fr.path), rows);
 }
 

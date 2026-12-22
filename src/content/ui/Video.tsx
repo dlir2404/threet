@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { liveVideo } from '../driver';
+import { playing } from '../media';
 import { I } from './common';
 
 /**
@@ -95,6 +96,7 @@ export function VideoMirror({ vkey, code, poster, compact }: { vkey: string; cod
       return;
     }
     src.setAttribute(HOLD, '');
+    const stopped = ref.current ? playing(ref.current) : undefined;
     let last = src.currentTime;
     let still = 0;
     const keep = () => {
@@ -115,6 +117,7 @@ export function VideoMirror({ vkey, code, poster, compact }: { vkey: string; cod
     src.addEventListener('loadeddata', reloaded);
     const id = window.setInterval(keep, 500);
     return () => {
+      stopped?.();
       src.removeEventListener('loadeddata', reloaded);
       window.clearInterval(id);
     };
@@ -143,8 +146,11 @@ export function VideoMirror({ vkey, code, poster, compact }: { vkey: string; cod
   return (
     <div class={`vm ${compact ? 'compact' : ''}`} onClick={stop} onMouseDown={stop}>
       <video ref={ref} poster={poster} muted playsInline onClick={toggle} />
-      {status !== 'ready' && (
-        <div class="vm-status">{status === 'loading' ? 'Loading video…' : 'Video not available here, open the thread to play it'}</div>
+      {status === 'loading' && <div class="vm-status">Đang tải video…</div>}
+      {status === 'missing' && (
+        <button class="vm-status" onClick={(e) => { stop(e); setStatus('loading'); setLookup((n) => n + 1); }}>
+          Chưa lấy được video. Bấm để thử lại, hoặc bấm ⌥T để xem ở trang gốc.
+        </button>
       )}
       {status === 'ready' && stuck && <div class="vm-status">Video đang tải chậm hoặc bị trang gốc chặn. Bấm ⌥T để xem ở trang gốc.</div>}
       {status === 'ready' && (

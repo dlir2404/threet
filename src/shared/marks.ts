@@ -84,13 +84,12 @@ export const knotMark: Mark = {
     '</g>',
 };
 
-/** The name in a speech bubble. */
+/** The name in a speech bubble that nearly fills a blue tile. */
 export const bubbleMark: Mark = {
   viewBox: '0 0 24 24',
   body:
-    '<rect x=".5" y=".5" width="23" height="23" rx="5.5" fill="#0068ff"/><path d="M7 3.2h13.5v17.3H7.8c-1.2.9-2.6 1.2-4.3 1 .9-.7 1.3-1.5 1.3-2.4A9.5 9.5 0 0 1 7 3.2z" fill="#fff"/>' +
-    '<path d="M6.2 9.2h3.9l-3.9 5.6h4M14.6 11.2v3.6M16.4 8.8v6" fill="none" stroke="#0068ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>' +
-    '<circle cx="12.9" cy="13" r="1.7" fill="none" stroke="#0068ff" stroke-width="1.3"/><circle cx="19" cy="13" r="1.5" fill="none" stroke="#0068ff" stroke-width="1.3"/>',
+    '<rect x=".5" y=".5" width="23" height="23" rx="7" fill="#0068ff"/><path d="M12.9.5c7.700 0 10.600 2.900 10.600 10.600S20.600 22 12.900 22c-2.300 0-4.200-.3-5.700-.9-1.200.8-2.700 1.100-4.500.9 1-.8 1.500-1.700 1.500-2.700-1.300-1.800-1.900-4.500-1.900-8.200C2.300 3.400 5.200.5 12.900.5z" fill="#fff"/>' +
+    '<g fill="none" stroke="#0068ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.200 8.300h3.900l-3.900 5.900h4M13.500 10.700v3.500M15.500 7.900v6.300"/><circle cx="11.800" cy="12.400" r="1.700"/><circle cx="18.900" cy="12.400" r="1.800"/></g>',
 };
 
 /** Two facing waves on a blue tile. */
@@ -115,12 +114,12 @@ export const columnsMark: Mark = {
   body: '<rect x=".5" y=".5" width="23" height="23" rx="5.5" fill="#1868db"/><rect x="5" y="5" width="5.8" height="13.5" rx="1.3" fill="#fff"/><rect x="13.2" y="5" width="5.8" height="8.5" rx="1.3" fill="#fff"/>',
 };
 
-/** A hall with columns on a red seal. */
+/** A hall with leaning columns inside a red ring. */
 export const columnsHallMark: Mark = {
   viewBox: '0 0 24 24',
   body:
-    '<circle cx="12" cy="12" r="11.5" fill="#c9252b"/><circle cx="12" cy="12" r="9.6" fill="none" stroke="#fff" stroke-width=".9"/>' +
-    '<path d="M12 5.4l5.6 3.3H6.4zM7.3 9.6h1.9v5.6H7.3zm3.75 0h1.9v5.6h-1.9zm3.75 0h1.9v5.6h-1.9zM6.2 16h11.6v1.7H6.2z" fill="#fff"/>',
+    '<circle cx="12" cy="12" r="11.6" fill="#d8202a"/><circle cx="12" cy="12" r="9.9" fill="none" stroke="#fff" stroke-width="1.500" stroke-dasharray=".9 1"/><circle cx="12" cy="12" r="8.100" fill="#fff"/>' +
+    '<g fill="#d8202a"><path d="M7.200 7h9.600l.5 1.500H6.700z"/><path d="M8.900 9.100h1.400L9.500 15H7.300zM11.100 9.100h1.800V15h-1.800zM13.700 9.100h1.400l1.600 5.900h-2.200z"/><path d="M6.300 15.700h11.400l.5 1.500H5.800z"/></g>',
 };
 
 /** Tab icon: the mark centred in a square, as a data URL. */

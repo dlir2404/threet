@@ -19,12 +19,11 @@ function TopBar() {
     <header class="tr-top">
       <I n="apps" />
       <svg class="tr-mark" viewBox={columnsMark.viewBox} dangerouslySetInnerHTML={{ __html: columnsMark.body }} />
-      <b>Trello</b>
       <button class="tr-search" onClick={() => actions.openFind()}>
         <I n="search" /> Search
       </button>
       <span class="tr-create">Create</span>
-      <i />
+      <I n="campaign" />
       <button title="Refresh" aria-label="Refresh" onClick={() => actions.refresh()}><I n="notifications" /></button>
       <button title="Help" aria-label="Help" onClick={() => actions.toggleHelp()}><I n="help" /></button>
       <span class="tr-me" />
@@ -34,15 +33,67 @@ function TopBar() {
 
 const LISTS = ['To do', 'In progress', 'In review', 'Waiting', 'Done', 'Later'];
 /** As many lists as fit side by side. */
-const fitting = () => Math.max(1, Math.min(LISTS.length, Math.floor((innerWidth - 12) / 284)));
-function useColumns() {
-  const [n, set] = useState(fitting);
+const fitting = (inbox: boolean) => Math.max(1, Math.min(LISTS.length, Math.floor((innerWidth - 36 - (inbox ? INBOX : 0)) / 284)));
+/** Width of the inbox with the gap after it. */
+const INBOX = 284;
+const roomy = () => innerWidth >= 900;
+/** Kept while the page is open, also when another skin is used in between. */
+let inboxOpen = true;
+function useLayout() {
+  const [, redraw] = useState(0);
   useEffect(() => {
-    const fit = () => set(fitting());
+    const fit = () => redraw((n) => n + 1);
     addEventListener('resize', fit);
     return () => removeEventListener('resize', fit);
   }, []);
-  return n;
+  const inbox = inboxOpen && roomy();
+  const toggle = () => {
+    inboxOpen = !inboxOpen;
+    redraw((n) => n + 1);
+  };
+  return { inbox, toggle, columns: fitting(inbox) };
+}
+
+/** Made-up errands: the feed itself is on the board. */
+const ERRANDS = ['Review the weekly report', 'Approve leave requests', 'Update the onboarding guide', 'Prepare slides for Monday', 'Reply to the vendor'];
+function Inbox() {
+  return (
+    <aside class="tr-inbox">
+      <h2>
+        <I n="inbox" /> Inbox
+      </h2>
+      <p class="tr-add">Add a card</p>
+      {ERRANDS.map((x) => (
+        <p key={x}>{x}</p>
+      ))}
+      <i />
+      <div>
+        <span><I n="drafts" /></span>
+        <span><I n="chat" /></span>
+        <span><I n="groupAdd" /></span>
+        <span><I n="call" /></span>
+      </div>
+    </aside>
+  );
+}
+function Nav({ s, inbox, toggle }: { s: State; inbox: boolean; toggle: () => void }) {
+  return (
+    <nav class="tr-nav">
+      <button class={inbox ? 'on' : ''} aria-pressed={inbox} onClick={toggle}>
+        <I n="inbox" /> Inbox
+      </button>
+      <span>
+        <I n="calendar" /> Planner
+      </span>
+      <span class="on">
+        <I n="viewColumn" /> Board
+      </span>
+      <i />
+      <SkinMenu s={s} above>
+        <I n="kanban" /> Switch boards
+      </SkinMenu>
+    </nav>
+  );
 }
 const LABELS: Record<string, string> = { screenshot: 'green', recording: 'purple', reference: 'blue', planning: 'blue', bug: 'red', enhancement: 'green', documentation: 'yellow', operations: 'purple', performance: 'red' };
 
@@ -91,6 +142,9 @@ function Lists({ s, view, items, columns }: { s: State; view: View; items: Item[
           </p>
         </section>
       ))}
+      <p class="tr-another">
+        <I n="add" /> Add another list
+      </p>
     </div>
   );
 }
@@ -99,6 +153,7 @@ function BoardHead({ s, view }: { s: State; view: View }) {
   return (
     <div class="tr-head">
       <SkinTitle s={s} />
+      <span class="tr-tool tr-view"><I n="viewColumn" /><I n="chevronDown" /></span>
       {view.lists.length > 1 &&
         view.lists.map((t) => (
           <button key={t.id} class={`tr-tab ${t.id === view.listId ? 'on' : ''}`} onClick={() => t.id !== s.active && actions.activateTab(t.id)}>
@@ -108,6 +163,7 @@ function BoardHead({ s, view }: { s: State; view: View }) {
       <i />
       <button class="tr-tool" title="Filter" aria-label="Filter" onClick={() => actions.openFind()}><I n="filterViews" /></button>
       <span class="tr-tool"><I n="star" /></span>
+      <span class="tr-tool"><I n="group" /></span>
       <span class="tr-share">
         <I n="personAdd" /> Share
       </span>
@@ -230,10 +286,12 @@ function Card({ s, model, title, list, opener }: { s: State; model: SheetModel; 
 export function TrelloApp({ s, model }: { s: State; model: SheetModel }) {
   const view = useReading(s, model);
   const items = itemsOf(s, view.listModel);
-  const columns = useColumns();
+  const { inbox, toggle, columns } = useLayout();
   return (
     <>
       <TopBar />
+      <div class="tr-main">
+      {inbox && <Inbox />}
       <div class="tr-board">
         <BoardHead s={s} view={view} />
         {view.reading ? (
@@ -244,6 +302,8 @@ export function TrelloApp({ s, model }: { s: State; model: SheetModel }) {
         ) : (
           <Board key={s.boss ? '__boss' : s.active} s={s} model={model} view={view} items={items} columns={columns} />
         )}
+      </div>
+        <Nav s={s} inbox={inbox} toggle={toggle} />
         {view.reading && <Card key={s.active} s={s} model={model} title={view.tab.title} list={LISTS[Math.max(0, view.selected - 1) % columns]} opener={view.opener} />}
         {s.find && !s.boss && <FindBar s={s} />}
       </div>
