@@ -138,6 +138,12 @@ import cloud from '@material-symbols/svg-400/outlined/cloud.svg';
 import addBox from '@material-symbols/svg-400/outlined/add_box.svg';
 import groupAdd from '@material-symbols/svg-400/outlined/group_add.svg';
 import meet from '@material-symbols/svg-400/outlined/graphic_eq.svg';
+import dockLeft from '@material-symbols/svg-400/outlined/dock_to_left.svg';
+import clockIcon from '@material-symbols/svg-400/outlined/schedule.svg';
+import globe from '@material-symbols/svg-400/outlined/language.svg';
+import board from '@material-symbols/svg-400/outlined/view_kanban.svg';
+import share from '@material-symbols/svg-400/outlined/share.svg';
+import eye from '@material-symbols/svg-400/outlined/visibility.svg';
 
 export const icons = {
   search, undo, redo, print, formatPaint, attachMoney, percent, decimalDecrease, decimalIncrease,
@@ -154,5 +160,6 @@ export const icons = {
   gridView, chat, iosShare, moreHoriz,
   bolt, drafts, flag, pin, shield, sweep, swap, notifications, lightbulb, eventAvailable, folder, sync, editSquare,
   call, calendar, cloud, addBox, groupAdd, meet,
+  dockLeft, clockIcon, globe, board, share, eye,
 };
 export type IconName = keyof typeof icons;

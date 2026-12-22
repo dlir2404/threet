@@ -12,6 +12,8 @@ import { GithubApp } from './github/App';
 import githubCss from './github/github.css';
 import { TeamsApp } from './teams/App';
 import teamsCss from './teams/teams.css';
+import { JiraApp } from './jira/App';
+import jiraCss from './jira/jira.css';
 import type { JSX } from 'preact';
 import type { State } from '../store';
 import type { SheetModel } from '../sheet';
@@ -55,3 +57,5 @@ skins.slack = { ...skins.slack, App: SlackApp, css: slackCss };
 skins.github = { ...skins.github, App: GithubApp, css: githubCss };
 
 skins.teams = { ...skins.teams, App: TeamsApp, css: teamsCss };
+
+skins.jira = { ...skins.jira, App: JiraApp, css: jiraCss };

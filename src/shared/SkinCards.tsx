@@ -171,6 +171,34 @@ const thumbs: Record<SkinId, () => JSX.Element> = {
       <rect x="42" y="52" width="50" height="5" rx="1.2" fill="none" stroke="#d1d1d1" stroke-width=".8" />
     </>
   ),
+  jira: () => (
+    <>
+      <rect width="96" height="60" fill="#fff" />
+      <rect x="4" y="2.5" width="5" height="5" rx="1.3" fill="#1868db" />
+      <rect x="28" y="2.5" width="36" height="5" rx="1" fill="none" stroke="#c7cad1" stroke-width=".8" />
+      <rect x="67" y="2.5" width="11" height="5" rx="1" fill="#1868db" />
+      <path d="M0 10h96M22 10v50" stroke="#dddee1" stroke-width=".8" />
+      <rect x="2" y="26" width="18" height="6" rx="1" fill="#e9f2fe" />
+      {lines(5, [15, 21, 28, 36, 42], [11, 9, 12, 10, 11], '#a9afb9')}
+      <rect x="26" y="13.5" width="4.5" height="4.5" rx="1" fill="#6e5dc6" />
+      {lines(33, [14.7], [22], '#292a2e')}
+      {lines(26, [23], [8], '#a9afb9')}
+      {lines(38, [23], [7], '#1868db')}
+      {lines(50, [23], [9], '#a9afb9')}
+      <path d="M22 28h74" stroke="#dddee1" stroke-width=".8" />
+      <path d="M37 27.3h9" stroke="#1868db" stroke-width="1.4" />
+      <path d="M26 32h70M26 38h70M26 46h70M26 54h70M68 32v28M80 32v28" stroke="#dddee1" stroke-width=".8" fill="none" />
+      {[42, 50, 58].map((y, i) => (
+        <g key={y}>
+          <rect x="28" y={y - 1.7} width="3.4" height="3.4" rx=".8" fill={['#1868db', '#c9372c', '#6a9a23'][i]} />
+          {lines(34, [y - 1], [6], '#1868db')}
+          {lines(42, [y - 1], [[22, 17, 20][i]], '#6b6e76')}
+          <circle cx="74" cy={y} r="2" fill={['#c98b6b', '#7aa5d2', '#8dbb8a'][i]} />
+          <rect x="83" y={y - 1.8} width="10" height="3.6" rx=".8" fill={['#cfe1fd', '#dddee1', '#baf3db'][i]} />
+        </g>
+      ))}
+    </>
+  ),
   law: () => (
     <>
       <rect width="96" height="60" fill="#fff" />

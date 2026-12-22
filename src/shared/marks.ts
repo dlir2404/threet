@@ -57,6 +57,15 @@ export const teamMark: Mark = {
     '<rect x=".5" y="6.2" width="12.5" height="12.5" rx="1.6" fill="url(#tm-m1)"/><path d="M3.5 9.7h6.5M6.75 9.7v6" stroke="#fff" stroke-width="1.7" fill="none"/>',
 };
 
+/** Two stepped corners on a blue tile. */
+export const ticketMark: Mark = {
+  viewBox: '0 0 24 24',
+  body:
+    '<rect x=".5" y=".5" width="23" height="23" rx="5.5" fill="#1868db"/>' +
+    '<path d="M10.8 5h6.4c1 0 1.8.8 1.8 1.8v6.4a3.3 3.3 0 0 1-3.3-3.3V8.3h-1.6A3.3 3.3 0 0 1 10.8 5z" fill="#fff"/>' +
+    '<path d="M5 10.8h6.4c1 0 1.8.8 1.8 1.8V19a3.3 3.3 0 0 1-3.3-3.3v-1.6H8.3A3.3 3.3 0 0 1 5 10.8z" fill="#fff"/>',
+};
+
 /** Tab icon: the mark centred in a square, as a data URL. */
 export function markIcon({ viewBox, body }: Mark): string {
   const [, , w, h] = viewBox.split(' ').map(Number);
